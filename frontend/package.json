@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "powershell -Command \"Set-Location 'C:\\Users\\hp\\Desktop\\LMS+CRM\\UOP\\frontend'; cross-env NODE_OPTIONS=--max-old-space-size=4096 next dev --webpack\"",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node init && cross-env NODE_OPTIONS=--max-old-space-size=4096 next dev --webpack",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "lint": "eslint",
     "clean": "rimraf .next"
   },
