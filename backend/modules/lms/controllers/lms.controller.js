@@ -264,11 +264,55 @@ const getMyAttendanceSummary = async (req, res, next) => { try { res.json({ succ
 const uploadCourseDocument = async (req, res, next) => { try { const doc = await lmsService.uploadCourseDocument(req.tenantId, req.params.courseId, req.file, req.body, req.user._id, req.user.role); res.status(201).json({ success: true, data: doc }); } catch (e) { next(e); } };
 const getCourseDocuments   = async (req, res, next) => { try { res.json({ success: true, data: await lmsService.getCourseDocuments(req.tenantId, req.params.courseId, req.user.role, req.user._id) }); } catch (e) { next(e); } };
 const deleteCourseDocument = async (req, res, next) => { try { await lmsService.deleteCourseDocument(req.tenantId, req.params.id, req.user._id, req.user.role); res.json({ success: true, message: 'Document deleted.' }); } catch (e) { next(e); } };
-const getCourseDocumentAccess = async (req, res, next) => { 
-  try { 
-    const docData = await lmsService.getCourseDocumentAccess(req.tenantId, req.params.id, req.user._id, req.user.role);
+// const getCourseDocumentAccess = async (req, res, next) => { 
+//   try { 
+//     const docData = await lmsService.getCourseDocumentAccess(req.tenantId, req.params.id, req.user._id, req.user.role);
+//     proxyDownload(docData.url, docData.fileName || 'document', res, next);
+//   } catch (e) { next(e); } 
+// };
+
+const getCourseDocumentAccess = async (req, res, next) => {
+  try {
+    const docData = await lmsService.getCourseDocumentAccess(
+      req.tenantId,
+      req.params.id,
+      req.user._id,
+      req.user.role
+    );
+
+    if (docData.provider === 'r2') {
+      if (req.query.format === 'json') {
+        return res.json({
+          success: true,
+          url: docData.url,
+          expiresIn: docData.expiresIn,
+          fileName: docData.fileName,
+        });
+      }
+
+      // Stream directly from the 5-minute R2 presigned GET URL so existing frontend download works seamlessly
+      https.get(docData.url, (r2Res) => {
+        if (r2Res.statusCode === 404) {
+          return res.status(404).json({ success: false, message: 'PDF file not found in storage.' });
+        }
+        if (r2Res.statusCode === 403) {
+          return res.status(410).json({ success: false, message: 'Download link expired or unauthorized.' });
+        }
+        if (r2Res.statusCode !== 200) {
+          return res.status(502).json({ success: false, message: 'Failed to retrieve PDF from storage.' });
+        }
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(docData.fileName)}"`);
+        r2Res.pipe(res);
+      }).on('error', (e) => next(e));
+      return;
+    }
+
+    // Legacy Cloudinary fallback
     proxyDownload(docData.url, docData.fileName || 'document', res, next);
-  } catch (e) { next(e); } 
+  } catch (e) {
+    next(e);
+  }
 };
 
 // ── Assignment Grading ─────────────────────────────────────────────────────────

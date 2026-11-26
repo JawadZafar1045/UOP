@@ -15,12 +15,23 @@ const Major   = require('../models/major.model');
 const VideoLecture = require('../models/videoLecture.model');
 const certificateGenerator = require('../utils/certificateGenerator');
 const { uploadFile, deleteFile } = require('../../shared/services/fileService');
+const r2Storage = require('../../shared/services/r2Storage.service');
 const { sendNotification } = require('../../shared/services/notification.service');
 const { logActivity } = require('../../shared/services/activityLogger.service');
 const { generateQuizTemplate, parseAndValidateQuizExcel } = require('../utils/quizExcelParser');
 
 // ── Helper ─────────────────────────────────────────────────────────────────────
 const err = (msg, code = 400) => Object.assign(new Error(msg), { statusCode: code });
+
+const isValidPdfFile = (file) => {
+  if (!file || !file.buffer) return false;
+  const hasPdfMimeOrExt =
+    file.mimetype === 'application/pdf' ||
+    (file.originalname && file.originalname.toLowerCase().endsWith('.pdf'));
+  if (!hasPdfMimeOrExt) return false;
+  const header = file.buffer.subarray(0, 5).toString('ascii');
+  return header === '%PDF-';
+};
 
 const checkOwnership = (course, userId, role) => {
   if (role === 'teacher' && course.instructor && course.instructor.toString() !== userId.toString()) {
@@ -547,18 +558,87 @@ const overrideAttendance = async (tenantId, sessionId, studentId, status, reason
 };
 
 // ── LMS Documents ──────────────────────────────────────────────────────────────
+// const uploadCourseDocument = async (tenantId, courseId, file, data, userId, role) => {
+//   const course = await Course.findOne({ _id: courseId, tenantId });
+//   if (!course) throw err('Course not found.', 404);
+//   if (role !== 'admin' && course.instructor.toString() !== userId.toString()) {
+//     throw err('You do not have permission to upload documents for this course.', 403);
+//   }
+
+//   const { url, publicId, resourceType } = await uploadFile(file, 'lms_documents');
+//   return LmsDocument.create({
+//     tenantId, courseId, uploadedBy: userId,
+//     fileUrl: url, publicId, resourceType,
+//     fileSize: file.size,
+//     ...data,
+//   });
+// };
+
 const uploadCourseDocument = async (tenantId, courseId, file, data, userId, role) => {
   const course = await Course.findOne({ _id: courseId, tenantId });
   if (!course) throw err('Course not found.', 404);
   if (role !== 'admin' && course.instructor.toString() !== userId.toString()) {
     throw err('You do not have permission to upload documents for this course.', 403);
   }
+  if (!file) throw err('File is required.', 400);
+
+  const isPdfClaimed =
+    file.mimetype === 'application/pdf' ||
+    (file.originalname && file.originalname.toLowerCase().endsWith('.pdf'));
+
+  if (isPdfClaimed) {
+    if (!isValidPdfFile(file)) {
+      throw err('Invalid PDF file content. File header must be a valid PDF.', 400);
+    }
+
+    const r2Key = `notes/${courseId}/${uuidv4()}.pdf`;
+    const uploadedR2 = await r2Storage.uploadFile({
+      body: file.buffer,
+      key: r2Key,
+      contentType: 'application/pdf',
+      size: file.size,
+    });
+
+    try {
+      return await LmsDocument.create({
+        tenantId,
+        courseId,
+        uploadedBy: userId,
+        fileSize: file.size,
+        fileType: 'pdf',
+        storage: {
+          provider: uploadedR2.provider,
+          bucket: uploadedR2.bucket,
+          key: uploadedR2.key,
+          contentType: uploadedR2.contentType,
+          size: file.size,
+        },
+        ...data,
+      });
+    } catch (dbError) {
+      try {
+        await r2Storage.deleteFile(uploadedR2.key);
+      } catch (cleanupErr) {
+        console.error('[LMS] Failed to rollback R2 object after DB error:', uploadedR2.key, cleanupErr.message);
+      }
+      throw dbError;
+    }
+  }
 
   const { url, publicId, resourceType } = await uploadFile(file, 'lms_documents');
   return LmsDocument.create({
-    tenantId, courseId, uploadedBy: userId,
-    fileUrl: url, publicId, resourceType,
+    tenantId,
+    courseId,
+    uploadedBy: userId,
+    fileUrl: url,
+    publicId,
+    resourceType,
     fileSize: file.size,
+    storage: {
+      provider: 'cloudinary',
+      contentType: file.mimetype,
+      size: file.size,
+    },
     ...data,
   });
 };
@@ -575,6 +655,21 @@ const getCourseDocuments = async (tenantId, courseId, userRole, userId) => {
   return LmsDocument.find(filter).sort({ createdAt: -1 });
 };
 
+// const deleteCourseDocument = async (tenantId, documentId, userId, role) => {
+//   const doc = await LmsDocument.findOne({ _id: documentId, tenantId });
+//   if (!doc) throw err('Document not found.', 404);
+
+//   const course = await Course.findOne({ _id: doc.courseId, tenantId });
+//   if (!course) throw err('Course associated with document not found.', 404);
+//   if (role !== 'admin' && course.instructor.toString() !== userId.toString()) {
+//     throw err('You do not have permission to delete this document.', 403);
+//   }
+
+//   await deleteFile(doc.publicId);
+//   await doc.deleteOne();
+//   await logActivity({ userId, tenantId, action: 'DELETE_LMS_DOCUMENT', entityType: 'LmsDocument', entityId: documentId });
+// };
+
 const deleteCourseDocument = async (tenantId, documentId, userId, role) => {
   const doc = await LmsDocument.findOne({ _id: documentId, tenantId });
   if (!doc) throw err('Document not found.', 404);
@@ -585,7 +680,12 @@ const deleteCourseDocument = async (tenantId, documentId, userId, role) => {
     throw err('You do not have permission to delete this document.', 403);
   }
 
-  await deleteFile(doc.publicId);
+  if (doc.storage?.provider === 'r2' && doc.storage?.key) {
+    await r2Storage.deleteFile(doc.storage.key);
+  } else if (doc.publicId) {
+    await deleteFile(doc.publicId, doc.resourceType || 'raw');
+  }
+
   await doc.deleteOne();
   await logActivity({ userId, tenantId, action: 'DELETE_LMS_DOCUMENT', entityType: 'LmsDocument', entityId: documentId });
 };
@@ -655,10 +755,41 @@ const getLmsDocumentById = async (tenantId, documentId) => {
   return LmsDocument.findOne({ _id: documentId, tenantId });
 };
 
+// const getCourseDocumentAccess = async (tenantId, documentId, userId, role) => {
+//   const doc = await getLmsDocumentById(tenantId, documentId);
+//   if (!doc) throw err('Document not found.', 404);
+  
+//   const course = await Course.findOne({ _id: doc.courseId, tenantId });
+//   if (!course) throw err('Course associated with document not found.', 404);
+//   if (role === 'student') {
+//     if (!course.enrolledStudents.map(String).includes(String(userId))) {
+//       throw err('You are not enrolled in this course.', 403);
+//     }
+//     if (!doc.visibleToStudents) {
+//       throw err('This document is not visible to students.', 403);
+//     }
+//   }
+  
+//   const cloudinary = require('../../../config/cloudinary');
+//   const isRaw = doc.fileUrl.includes('/raw/');
+
+//   if (!isRaw) {
+//     return { url: doc.fileUrl };
+//   }
+
+//   const url = cloudinary.utils.url(doc.publicId, {
+//     resource_type: 'raw',
+//     sign_url: true,
+//     secure: true
+//   });
+
+//   return { url, fileName: doc.fileName || doc.title || 'document' };
+// };
+
 const getCourseDocumentAccess = async (tenantId, documentId, userId, role) => {
   const doc = await getLmsDocumentById(tenantId, documentId);
   if (!doc) throw err('Document not found.', 404);
-  
+
   const course = await Course.findOne({ _id: doc.courseId, tenantId });
   if (!course) throw err('Course associated with document not found.', 404);
   if (role === 'student') {
@@ -669,21 +800,43 @@ const getCourseDocumentAccess = async (tenantId, documentId, userId, role) => {
       throw err('This document is not visible to students.', 403);
     }
   }
-  
+
+  const safeTitle = (doc.title || 'document').endsWith('.pdf')
+    ? doc.title
+    : `${doc.title || 'document'}.pdf`;
+
+  // 1. Primary R2 Delivery (5-minute presigned URL)
+  if (doc.storage?.provider === 'r2') {
+    if (!doc.storage?.key) {
+      throw err('Storage object key is missing for this document.', 404);
+    }
+    const { url, expiresIn } = await r2Storage.getDownloadUrl({
+      key: doc.storage.key,
+      expiresIn: 300,
+      fileName: safeTitle,
+    });
+    return { provider: 'r2', url, expiresIn, fileName: safeTitle };
+  }
+
+  // 2. Legacy Cloudinary Fallback during migration
+  if (!doc.fileUrl) {
+    throw err('Document file URL not found.', 404);
+  }
+
   const cloudinary = require('../../../config/cloudinary');
   const isRaw = doc.fileUrl.includes('/raw/');
 
   if (!isRaw) {
-    return { url: doc.fileUrl };
+    return { provider: 'cloudinary', url: doc.fileUrl, fileName: doc.fileName || doc.title || 'document' };
   }
 
   const url = cloudinary.utils.url(doc.publicId, {
     resource_type: 'raw',
     sign_url: true,
-    secure: true
+    secure: true,
   });
 
-  return { url, fileName: doc.fileName || doc.title || 'document' };
+  return { provider: 'cloudinary', url, fileName: doc.fileName || doc.title || 'document' };
 };
 
 // ── Assignment Grading ─────────────────────────────────────────────────────────

@@ -50,38 +50,98 @@ const updateLifecycle = async (req, res, next) => {
   } catch (e) { next(e); }
 };
 
+// const getPresignedUrl = async (req, res, next) => {
+//   try {
+//     const doc = await docService.getDocumentById(req.tenantId, req.params.id, req.user._id, req.user.role);
+//     if (!doc) return res.status(404).json({ success: false, message: 'Document not found' });
+
+//     const cloudinary = require('../../../config/cloudinary');
+//     const resourceType = doc.resourceType || (doc.mimeType === 'application/pdf' ? 'image' : 'raw');
+    
+//     const archiveUrl = cloudinary.utils.download_archive_url({
+//       public_ids: [doc.publicId],
+//       resource_type: resourceType,
+//       flatten_folders: true,
+//       target_filename: doc.fileName || doc.title || 'document'
+//     });
+
+//     console.log(`[Proxy] Generated Archive URL for doc ${doc._id}: ${archiveUrl}`);
+    
+//     const getter = archiveUrl.startsWith('https') ? https : http;
+//     getter.get(archiveUrl, (cloudRes) => {
+//       if (cloudRes.statusCode !== 200) {
+//         console.error(`[Proxy] Archive fetch failed with status ${cloudRes.statusCode}`);
+//         return res.status(502).json({ success: false, message: 'Failed to fetch file from storage.' });
+//       }
+//       res.setHeader('Content-Type', 'application/zip');
+//       res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(doc.title || 'document')}.zip"`);
+//       cloudRes.pipe(res);
+//     }).on('error', (e) => {
+//       console.error('Proxy download error:', e);
+//       next(e);
+//     });
+//   } catch (e) { next(e); }
+// };
+
 const getPresignedUrl = async (req, res, next) => {
   try {
-    const doc = await docService.getDocumentById(req.tenantId, req.params.id, req.user._id, req.user.role);
-    if (!doc) return res.status(404).json({ success: false, message: 'Document not found' });
+    const docData = await docService.getDocumentPresignedUrl(
+      req.tenantId,
+      req.params.id,
+      req.user._id,
+      req.user.role
+    );
 
+    if (docData.provider === 'r2') {
+      if (req.query.format === 'json') {
+        return res.json({
+          success: true,
+          url: docData.url,
+          expiresIn: docData.expiresIn,
+          fileName: docData.fileName,
+        });
+      }
+
+      https.get(docData.url, (r2Res) => {
+        if (r2Res.statusCode === 404) {
+          return res.status(404).json({ success: false, message: 'PDF file not found in storage.' });
+        }
+        if (r2Res.statusCode !== 200) {
+          return res.status(502).json({ success: false, message: 'Failed to fetch PDF from storage.' });
+        }
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(docData.fileName)}"`);
+        r2Res.pipe(res);
+      }).on('error', (e) => next(e));
+      return;
+    }
+
+    // Legacy Cloudinary fallback
+    const doc = await docService.getDocumentById(req.tenantId, req.params.id, req.user._id, req.user.role);
     const cloudinary = require('../../../config/cloudinary');
     const resourceType = doc.resourceType || (doc.mimeType === 'application/pdf' ? 'image' : 'raw');
-    
+
     const archiveUrl = cloudinary.utils.download_archive_url({
       public_ids: [doc.publicId],
       resource_type: resourceType,
       flatten_folders: true,
-      target_filename: doc.fileName || doc.title || 'document'
+      target_filename: doc.fileName || doc.title || 'document',
     });
 
-    console.log(`[Proxy] Generated Archive URL for doc ${doc._id}: ${archiveUrl}`);
-    
     const getter = archiveUrl.startsWith('https') ? https : http;
     getter.get(archiveUrl, (cloudRes) => {
       if (cloudRes.statusCode !== 200) {
-        console.error(`[Proxy] Archive fetch failed with status ${cloudRes.statusCode}`);
         return res.status(502).json({ success: false, message: 'Failed to fetch file from storage.' });
       }
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(doc.title || 'document')}.zip"`);
       cloudRes.pipe(res);
-    }).on('error', (e) => {
-      console.error('Proxy download error:', e);
-      next(e);
-    });
-  } catch (e) { next(e); }
+    }).on('error', (e) => next(e));
+  } catch (e) {
+    next(e);
+  }
 };
+
 
 const deleteDocument = async (req, res, next) => {
   try {

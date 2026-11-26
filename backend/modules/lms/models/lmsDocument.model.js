@@ -9,9 +9,21 @@ const lmsDocumentSchema = new mongoose.Schema(
     description:       { type: String },
 
     // ── Cloudinary asset info ────────────────────────────────────────────────────
-    fileUrl:           { type: String, required: true },
-    publicId:          { type: String, required: true }, // Cloudinary public ID
+    // fileUrl:           { type: String, required: true },
+    fileUrl:           { type: String },
+
+    // publicId:          { type: String, required: true }, // Cloudinary public ID
+    publicId:          { type: String }, // Cloudinary public ID
     resourceType:      { type: String, enum: ['image', 'raw', 'video', 'auto'], default: 'raw' },
+
+    // ── Provider-neutral storage metadata (R2 / Cloudinary) ──────────────────────
+    storage: {
+      provider:    { type: String, enum: ['cloudinary', 'r2'] },
+      bucket:      { type: String },
+      key:         { type: String },
+      contentType: { type: String },
+      size:        { type: Number },
+    },
 
     // ── File metadata ────────────────────────────────────────────────────────────
     fileType:          { type: String, enum: ['pdf', 'docx', 'pptx', 'mp4', 'image', 'other'] },
