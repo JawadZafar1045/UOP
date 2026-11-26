@@ -10,12 +10,24 @@ const documentSchema = new mongoose.Schema(
     category:    { type: String, enum: ['contract', 'policy', 'invoice', 'report', 'material', 'assignment', 'other'], default: 'other' },
 
     // ── File Info ────────────────────────────────────────────────────────────────
-    fileUrl:    { type: String, required: true },
-    publicId:   { type: String, required: true },  // Cloudinary public ID for deletion
+    // fileUrl:    { type: String, required: true },
+    fileUrl:    { type: String },
+
+    // publicId:   { type: String, required: true },  // Cloudinary public ID for deletion
+    publicId:   { type: String },
     fileSize:   { type: Number },                  // bytes
     mimeType:   { type: String },
     fileName:   { type: String },
     resourceType: { type: String, enum: ['image', 'raw', 'video', 'auto'], default: 'raw' },
+
+     // ── Provider-neutral storage metadata (R2 / Cloudinary) ──────────────────────
+    storage: {
+      provider:    { type: String, enum: ['cloudinary', 'r2'] },
+      bucket:      { type: String },
+      key:         { type: String },
+      contentType: { type: String },
+      size:        { type: Number },
+    },
 
     // ── Ownership ────────────────────────────────────────────────────────────────
     uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },

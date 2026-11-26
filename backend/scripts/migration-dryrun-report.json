@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "timestamp": "2026-11-29T13:14:32.299Z",
+    "dryRun": true,
+    "totalEvaluated": 0,
+    "migrated": 0,
+    "wouldMigrateDryRun": 0,
+    "skippedNonPdf": 0,
+    "failed": 0
+  },
+  "results": []
+}
