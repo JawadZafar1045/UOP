@@ -50,10 +50,10 @@ interface AcademicNode {
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 const levelColors: Record<string, string> = {
-  undergraduate: "bg-green-50 text-green-800 border-green-200",
-  postgraduate:  "bg-emerald-50 text-emerald-800 border-emerald-200",
-  diploma:       "bg-amber-50 text-amber-800 border-amber-200",
-  certificate:   "bg-teal-50 text-teal-800 border-teal-200",
+  undergraduate: "bg-[#EAF9C8] text-[#2F4A10] border-[#C6E870]",
+  postgraduate:  "bg-white text-[#2F4A10] border-[#4A6B1A]",
+  diploma:       "bg-[#FFC31F] text-[#1A1A1A] border-[#FFC31F]",
+  certificate:   "bg-white text-[#2F4A10] border-[#C6E870]",
   other:         "bg-slate-100 text-slate-600 border-slate-200",
 };
 
@@ -223,18 +223,18 @@ export default function AcademicProgramsPage() {
           <div className="mb-2">
             <Link
               href="/lms"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 hover:text-green-800 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A6B1A] hover:text-[#2F4A10] transition-colors"
             >
               ← Back to Learning Hub
             </Link>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-2.5 sm:gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-br from-green-600 to-green-800 rounded-xl flex items-center justify-center shadow-lg shadow-green-700/20 shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#4A6B1A] rounded-xl flex items-center justify-center shadow-sm shrink-0">
               <GraduationCap className="w-5 h-5 text-white" />
             </div>
             Academic Structure
           </h1>
-          <p className="text-slate-500 mt-1 text-xs sm:text-sm">
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">
             {isAdmin
               ? "Manage degree programs, majors, and subject hierarchy"
               : "Explore degree programs, majors, and academic hierarchy"}
@@ -244,12 +244,12 @@ export default function AcademicProgramsPage() {
           <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
             <button onClick={() => setMajorModal({ open: true, editing: emptyMajor(programs[0]?._id || ""), defaultProgramId: programs[0]?._id || "" })}
               disabled={programs.length === 0}
-              className="flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-green-800 bg-green-50 border border-green-200 hover:bg-green-100 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              className="flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-[#2F4A10] bg-white border border-[#C6E870] hover:bg-[#EAF9C8] rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
               <Plus className="w-4 h-4 shrink-0" />
               <span>Add Major</span>
             </button>
             <button onClick={() => setProgModal({ open: true, editing: emptyProg() })}
-              className="flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-green-700 hover:bg-green-800 active:scale-[0.98] rounded-xl transition-all shadow-md shadow-green-700/25 hover:shadow-lg">
+              className="flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] active:scale-[0.98] rounded-xl transition-all shadow-md hover:shadow-lg">
               <Plus className="w-4 h-4 shrink-0" />
               <span>Add Program</span>
             </button>
@@ -267,11 +267,11 @@ export default function AcademicProgramsPage() {
       {/* ── Stats Row ── */}
       <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {[
-          { label: "Programs", value: programs.length, icon: <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />, bg: "bg-green-50", text: "text-green-700" },
-          { label: "Majors", value: totalMajors, icon: <Layers className="w-4 h-4 sm:w-5 sm:h-5" />, bg: "bg-emerald-50", text: "text-emerald-700" },
-          { label: "Subjects", value: totalSubjects, icon: <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />, bg: "bg-teal-50", text: "text-teal-700" },
+          { label: "Programs", value: programs.length, icon: <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />, bg: "bg-[#EAF9C8]", text: "text-[#4A6B1A]" },
+          { label: "Majors", value: totalMajors, icon: <Layers className="w-4 h-4 sm:w-5 sm:h-5" />, bg: "bg-[#EAF9C8]", text: "text-[#4A6B1A]" },
+          { label: "Subjects", value: totalSubjects, icon: <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />, bg: "bg-[#EAF9C8]", text: "text-[#4A6B1A]" },
         ].map(s => (
-          <div key={s.label} className="bg-white border border-slate-200 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 shadow-xs hover:shadow-md transition-all">
+          <div key={s.label} className="bg-white border border-[#C6E870] rounded-xl sm:rounded-2xl p-2.5 sm:p-4 shadow-xs hover:shadow-md transition-all">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
               <div className={`w-8 h-8 sm:w-10 sm:h-10 ${s.bg} rounded-lg sm:rounded-xl flex items-center justify-center ${s.text} shrink-0`}>
                 {s.icon}
@@ -289,7 +289,7 @@ export default function AcademicProgramsPage() {
       <div className="relative w-full max-w-sm">
         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input value={search} onChange={e => setSearch(e.target.value)}
-          className="w-full pl-9 pr-4 py-2 sm:py-2.5 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400 bg-white"
+          className="w-full pl-9 pr-4 py-2 sm:py-2.5 text-xs sm:text-sm border border-[#C6E870] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] bg-white"
           placeholder="Search programs, majors..." />
       </div>
 
@@ -297,10 +297,10 @@ export default function AcademicProgramsPage() {
       {loading ? (
         <div className="flex justify-center py-20"><Loader size="md" text="Loading academic structure..." /></div>
       ) : filteredTree.length === 0 ? (
-        <div className="text-center py-16 sm:py-20 border-2 border-dashed border-slate-200 rounded-2xl bg-white px-4">
-          <GraduationCap className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+        <div className="text-center py-16 sm:py-20 border-2 border-dashed border-[#C6E870] rounded-2xl bg-white px-4">
+          <GraduationCap className="w-12 h-12 text-[#C6E870] mx-auto mb-4" />
           <p className="text-slate-700 font-semibold">{isAdmin ? "No programs found." : "No Enrolled Academic Programs"}</p>
-          <p className="text-slate-400 text-xs mt-1">
+          <p className="text-slate-600 text-xs mt-1">
             {isAdmin
               ? "Create a new degree program to start structuring majors and courses."
               : "You are not currently enrolled in any academic programs or majors. Please contact your teacher or administrator."}
@@ -308,7 +308,7 @@ export default function AcademicProgramsPage() {
           {isAdmin && (
             <div className="mt-4 flex items-center justify-center gap-3">
               <button onClick={() => setProgModal({ open: true, editing: emptyProg() })}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-white bg-green-700 hover:bg-green-800 active:scale-[0.98] rounded-xl transition-all shadow-md shadow-green-700/20">
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] active:scale-[0.98] rounded-xl transition-all shadow-md">
                 <Plus className="w-4 h-4" />
                 Add Program
               </button>
@@ -320,7 +320,7 @@ export default function AcademicProgramsPage() {
           {filteredTree.map(program => {
             const isExpanded = expandedPrograms.has(program._id);
             return (
-              <div key={program._id} className="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden hover:shadow-md transition-all">
+              <div key={program._id} className="bg-white border border-[#C6E870] rounded-2xl shadow-xs overflow-hidden hover:shadow-md transition-all">
                 {/* Program Header */}
                 <div className="p-3.5 sm:p-5">
                   <div
@@ -328,21 +328,21 @@ export default function AcademicProgramsPage() {
                     onClick={() => toggleExpand(program._id)}
                   >
                     {program.thumbnail ? (
-                      <div className="w-12 h-10 sm:w-16 sm:h-12 rounded-lg sm:rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-slate-50">
+                      <div className="w-12 h-10 sm:w-16 sm:h-12 rounded-lg sm:rounded-xl overflow-hidden border border-[#C6E870] shrink-0 bg-white">
                         <img src={program.thumbnail} alt={program.name} className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border border-green-100">
-                        <School className="w-5 h-5 sm:w-6 sm:h-6 text-green-700" />
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#EAF9C8] rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border border-[#C6E870]">
+                        <School className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A6B1A]" />
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-green-800 transition-colors">
+                        <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#4A6B1A] transition-colors">
                           {program.name}
                         </h2>
                         {program.code && (
-                          <span className="text-[10px] sm:text-xs font-bold font-mono bg-slate-100 text-slate-600 px-1.5 sm:px-2 py-0.5 rounded-md border border-slate-200">
+                          <span className="text-[10px] sm:text-xs font-bold font-mono bg-[#EAF9C8] text-[#2F4A10] px-1.5 sm:px-2 py-0.5 rounded-md border border-[#C6E870]">
                             {program.code}
                           </span>
                         )}
@@ -352,20 +352,20 @@ export default function AcademicProgramsPage() {
                           </span>
                         )}
                         {program.status === "archived" && (
-                          <span className="text-[10px] sm:text-xs font-bold bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full border border-slate-200">
+                          <span className="text-[10px] sm:text-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full border border-slate-200">
                             Archived
                           </span>
                         )}
                       </div>
                       {program.school && (
-                        <p className="text-xs sm:text-sm text-slate-500 mt-0.5 truncate">{program.school}</p>
+                        <p className="text-xs sm:text-sm text-slate-600 mt-0.5 truncate">{program.school}</p>
                       )}
                       <div className="flex items-center gap-2.5 sm:gap-4 mt-1">
-                        <span className="text-[11px] sm:text-xs text-slate-400 font-medium">
+                        <span className="text-[11px] sm:text-xs text-slate-600 font-medium">
                           {program.majors.length} major{program.majors.length !== 1 ? 's' : ''}
                         </span>
-                        <span className="text-slate-300">•</span>
-                        <span className="text-[11px] sm:text-xs text-slate-400 font-medium">
+                        <span className="text-[#C6E870]">•</span>
+                        <span className="text-[11px] sm:text-xs text-slate-600 font-medium">
                           {program.commonSubjects.length} common subject{program.commonSubjects.length !== 1 ? 's' : ''}
                         </span>
                       </div>
@@ -377,7 +377,7 @@ export default function AcademicProgramsPage() {
                         <>
                           <Link href={`/lms/programs/${program._id}/performance`}
                             onClick={e => e.stopPropagation()}
-                            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors">
+                            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#2F4A10] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors">
                             <BarChart3 className="w-3.5 h-3.5" />Performance
                           </Link>
                           <button onClick={async e => {
@@ -394,37 +394,37 @@ export default function AcademicProgramsPage() {
                               }
                             } catch {}
                           }}
-                            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-green-800 bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg transition-colors">
+                            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#2F4A10] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors">
                             <Users className="w-3.5 h-3.5" />Enroll Student
                           </button>
                           <button onClick={e => { e.stopPropagation(); setMajorModal({ open: true, editing: emptyMajor(program._id), defaultProgramId: program._id }); }}
-                            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-green-700 bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg transition-colors">
+                            className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#2F4A10] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors">
                             <Plus className="w-3.5 h-3.5" />Major
                           </button>
                           <button onClick={e => { e.stopPropagation(); setProgModal({ open: true, editing: { ...program } }); }}
-                            className="p-1.5 text-slate-400 hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 hover:text-[#4A6B1A] hover:bg-[#EAF9C8] rounded-lg transition-colors"
                             title="Edit Program">
                             <Pencil className="w-4 h-4" />
                           </button>
                           <button onClick={e => { e.stopPropagation(); setConfirmDelete({ type: "program", id: program._id, label: program.name }); }}
-                            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                             title="Delete Program">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </>
                       )}
-                      <div className="p-1 text-slate-400 group-hover:text-slate-600 transition-colors">
+                      <div className="p-1 text-slate-500 group-hover:text-slate-700 transition-colors">
                         {isExpanded
-                          ? <ChevronDown className="w-5 h-5 text-green-700" />
+                          ? <ChevronDown className="w-5 h-5 text-[#4A6B1A]" />
                           : <ChevronRight className="w-5 h-5" />
                         }
                       </div>
                     </div>
 
                     {/* Mobile Chevron toggle */}
-                    <div className="lg:hidden shrink-0 text-slate-400 p-1">
+                    <div className="lg:hidden shrink-0 text-slate-500 p-1">
                       {isExpanded
-                        ? <ChevronDown className="w-5 h-5 text-green-700" />
+                        ? <ChevronDown className="w-5 h-5 text-[#4A6B1A]" />
                         : <ChevronRight className="w-5 h-5" />
                       }
                     </div>
@@ -432,11 +432,11 @@ export default function AcademicProgramsPage() {
 
                   {/* Mobile Action Bar (below header on screens < lg) */}
                   {isAdmin && (
-                    <div className="lg:hidden mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="lg:hidden mt-3 pt-2.5 border-t border-[#C6E870]/60 flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <Link href={`/lms/programs/${program._id}/performance`}
                           onClick={e => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors">
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#2F4A10] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors">
                           <BarChart3 className="w-3.5 h-3.5" />
                           <span>Performance</span>
                         </Link>
@@ -454,12 +454,12 @@ export default function AcademicProgramsPage() {
                             }
                           } catch {}
                         }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-green-800 bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg transition-colors">
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#2F4A10] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors">
                           <Users className="w-3.5 h-3.5" />
                           <span>Enroll</span>
                         </button>
                         <button onClick={e => { e.stopPropagation(); setMajorModal({ open: true, editing: emptyMajor(program._id), defaultProgramId: program._id }); }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-green-700 bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg transition-colors">
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#2F4A10] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors">
                           <Plus className="w-3.5 h-3.5" />
                           <span>Major</span>
                         </button>
@@ -467,12 +467,12 @@ export default function AcademicProgramsPage() {
 
                       <div className="flex items-center gap-1">
                         <button onClick={e => { e.stopPropagation(); setProgModal({ open: true, editing: { ...program } }); }}
-                          className="p-1.5 text-slate-500 hover:text-green-700 bg-slate-50 hover:bg-green-50 border border-slate-200 rounded-lg transition-colors"
+                          className="p-1.5 text-slate-600 hover:text-[#4A6B1A] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors"
                           title="Edit Program">
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
                         <button onClick={e => { e.stopPropagation(); setConfirmDelete({ type: "program", id: program._id, label: program.name }); }}
-                          className="p-1.5 text-slate-500 hover:text-red-600 bg-slate-50 hover:bg-red-50 border border-slate-200 rounded-lg transition-colors"
+                          className="p-1.5 text-slate-600 hover:text-red-600 bg-white hover:bg-red-50 border border-[#C6E870] rounded-lg transition-colors"
                           title="Delete Program">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -483,25 +483,25 @@ export default function AcademicProgramsPage() {
 
                 {/* Expanded Content */}
                 {isExpanded && (
-                  <div className="border-t border-slate-100 bg-slate-50/50 p-3 sm:p-5 space-y-4">
+                  <div className="border-t border-[#C6E870]/60 bg-[#EAF9C8]/30 p-3 sm:p-5 space-y-4">
                     {/* Common Subjects */}
                     {program.commonSubjects.length > 0 && (
                       <div>
                         <div className="flex items-center gap-2 mb-2">
-                          <div className="w-5 h-5 bg-emerald-100 rounded flex items-center justify-center shrink-0">
-                            <BookOpen className="w-3 h-3 text-emerald-600" />
+                          <div className="w-5 h-5 bg-[#EAF9C8] rounded flex items-center justify-center shrink-0">
+                            <BookOpen className="w-3 h-3 text-[#4A6B1A]" />
                           </div>
-                          <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Common Subjects</span>
-                          <span className="text-xs text-slate-400">({program.commonSubjects.length})</span>
+                          <span className="text-xs font-bold text-[#2F4A10] uppercase tracking-wider">Common Subjects</span>
+                          <span className="text-xs text-slate-600">({program.commonSubjects.length})</span>
                         </div>
                         <div className="flex flex-wrap gap-1.5 sm:gap-2 pl-0 sm:pl-7">
                           {program.commonSubjects.map((s: any) => (
-                            <div key={s._id} className="flex items-center gap-1 bg-white border border-slate-200 rounded-lg pl-2.5 pr-1.5 py-1 text-xs font-medium text-slate-700 hover:border-green-300 transition-all max-w-full">
-                              <Link href={`/lms/courses/${s._id}`} className="flex items-center gap-1.5 hover:text-green-700 min-w-0">
-                                <BookOpen className="w-3 h-3 text-green-600 shrink-0" />
+                            <div key={s._id} className="flex items-center gap-1 bg-white border border-[#C6E870] rounded-lg pl-2.5 pr-1.5 py-1 text-xs font-medium text-slate-700 hover:border-[#4A6B1A] transition-all max-w-full">
+                              <Link href={`/lms/courses/${s._id}`} className="flex items-center gap-1.5 hover:text-[#4A6B1A] min-w-0">
+                                <BookOpen className="w-3 h-3 text-[#4A6B1A] shrink-0" />
                                 <span className="truncate">{s.title}</span>
-                                {s.courseCode && <span className="font-mono text-slate-400 shrink-0">{s.courseCode}</span>}
-                                {s.creditHours && <span className="text-slate-400 shrink-0">{s.creditHours} Cr</span>}
+                                {s.courseCode && <span className="font-mono text-slate-600 shrink-0">{s.courseCode}</span>}
+                                {s.creditHours && <span className="text-slate-600 shrink-0">{s.creditHours} Cr</span>}
                               </Link>
                               {isAdmin && (
                                 <button
@@ -517,7 +517,7 @@ export default function AcademicProgramsPage() {
                                       }
                                     }
                                   }}
-                                  className="p-1 text-slate-300 hover:text-red-600 rounded transition-colors shrink-0"
+                                  className="p-1 text-slate-500 hover:text-red-600 rounded transition-colors shrink-0"
                                   title="Delete Course"
                                 >
                                   <Trash2 className="w-3 h-3" />
@@ -533,37 +533,37 @@ export default function AcademicProgramsPage() {
                     {program.majors.length > 0 ? (
                       <div className="space-y-3">
                         {program.majors.map(major => (
-                          <div key={major._id} className="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-xs">
+                          <div key={major._id} className="bg-white border border-[#C6E870] rounded-xl p-3 sm:p-4 shadow-xs">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
                               <div className="flex items-center gap-2 flex-wrap min-w-0">
-                                <div className="w-7 h-7 bg-green-50 rounded-lg flex items-center justify-center shrink-0">
-                                  <FolderOpen className="w-3.5 h-3.5 text-green-700" />
+                                <div className="w-7 h-7 bg-[#EAF9C8] rounded-lg flex items-center justify-center shrink-0">
+                                  <FolderOpen className="w-3.5 h-3.5 text-[#4A6B1A]" />
                                 </div>
                                 <span className="font-bold text-slate-800 text-sm break-words">{major.name}</span>
                                 {major.code && (
-                                  <span className="text-xs font-mono font-bold bg-green-50 text-green-800 px-1.5 py-0.5 rounded border border-green-100">
+                                  <span className="text-xs font-mono font-bold bg-[#EAF9C8] text-[#2F4A10] px-1.5 py-0.5 rounded border border-[#C6E870]">
                                     {major.code}
                                   </span>
                                 )}
-                                <span className="text-xs text-slate-400">({major.subjects.length} subjects)</span>
+                                <span className="text-xs text-slate-600">({major.subjects.length} subjects)</span>
                               </div>
                               {isAdmin && (
                                 <div className="flex items-center gap-1.5 flex-wrap self-start sm:self-auto">
                                   <Link
                                     href={`/lms/courses/new?programId=${program._id}&majorId=${major._id}&title=${encodeURIComponent(major.name)}`}
-                                    className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-green-800 bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg transition-colors"
+                                    className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#2F4A10] bg-white hover:bg-[#EAF9C8] border border-[#C6E870] rounded-lg transition-colors"
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
                                     Add/Edit Content
                                   </Link>
                                   <button onClick={() => setMajorModal({ open: true, editing: { ...(major as any) }, defaultProgramId: program._id })}
-                                    className="p-1 text-slate-400 hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors"
+                                    className="p-1 text-slate-500 hover:text-[#4A6B1A] hover:bg-[#EAF9C8] rounded-lg transition-colors"
                                     title="Rename Major"
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
                                   </button>
                                   <button onClick={() => setConfirmDelete({ type: "major", id: major._id, label: major.name })}
-                                    className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                    className="p-1 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                                     title="Delete Major"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -574,12 +574,12 @@ export default function AcademicProgramsPage() {
                             {major.subjects.length > 0 ? (
                               <div className="flex flex-wrap gap-1.5 sm:gap-2 pl-0 sm:pl-9">
                                 {major.subjects.map((s: any) => (
-                                  <div key={s._id} className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg pl-2.5 pr-1.5 py-1 text-xs font-medium text-slate-700 hover:border-green-300 transition-all max-w-full">
-                                    <Link href={`/lms/courses/${s._id}`} className="flex items-center gap-1.5 hover:text-green-700 min-w-0">
-                                      <BookOpen className="w-3 h-3 text-green-600 shrink-0" />
+                                  <div key={s._id} className="flex items-center gap-1 bg-[#EAF9C8]/40 border border-[#C6E870] rounded-lg pl-2.5 pr-1.5 py-1 text-xs font-medium text-slate-700 hover:border-[#4A6B1A] transition-all max-w-full">
+                                    <Link href={`/lms/courses/${s._id}`} className="flex items-center gap-1.5 hover:text-[#4A6B1A] min-w-0">
+                                      <BookOpen className="w-3 h-3 text-[#4A6B1A] shrink-0" />
                                       <span className="truncate">{s.title}</span>
-                                      {s.courseCode && <span className="font-mono text-slate-400 shrink-0">{s.courseCode}</span>}
-                                      {s.creditHours && <span className="text-slate-400 shrink-0">{s.creditHours} Cr</span>}
+                                      {s.courseCode && <span className="font-mono text-slate-600 shrink-0">{s.courseCode}</span>}
+                                      {s.creditHours && <span className="text-slate-600 shrink-0">{s.creditHours} Cr</span>}
                                     </Link>
                                     {isAdmin && (
                                       <button
@@ -595,7 +595,7 @@ export default function AcademicProgramsPage() {
                                             }
                                           }
                                         }}
-                                        className="p-1 text-slate-300 hover:text-red-600 rounded transition-colors shrink-0"
+                                        className="p-1 text-slate-500 hover:text-red-600 rounded transition-colors shrink-0"
                                         title="Delete Course"
                                       >
                                         <Trash2 className="w-3 h-3" />
@@ -605,13 +605,13 @@ export default function AcademicProgramsPage() {
                                 ))}
                               </div>
                             ) : (
-                              <p className="text-xs text-slate-400 pl-0 sm:pl-9">No subjects assigned yet.</p>
+                              <p className="text-xs text-slate-600 pl-0 sm:pl-9">No subjects assigned yet.</p>
                             )}
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-slate-400 italic">No majors defined yet.</p>
+                      <p className="text-xs text-slate-600 italic">No majors defined yet.</p>
                     )}
                   </div>
                 )}
@@ -623,14 +623,14 @@ export default function AcademicProgramsPage() {
 
       {/* ═══════════════ PROGRAM MODAL ═══════════════ */}
       {progModal.open && progModal.editing && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 flex flex-col max-h-[90vh]">
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 shrink-0">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg border border-[#C6E870] flex flex-col max-h-[90vh]">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#C6E870]/60 shrink-0">
               <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-green-700 shrink-0" />
+                <GraduationCap className="w-5 h-5 text-[#4A6B1A] shrink-0" />
                 <span>{progModal.editing._id ? "Edit Program" : "New Academic Program"}</span>
               </h3>
-              <button onClick={() => setProgModal({ open: false, editing: null })} className="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600">
+              <button onClick={() => setProgModal({ open: false, editing: null })} className="p-1 hover:bg-[#EAF9C8] rounded-lg text-slate-500 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -640,19 +640,19 @@ export default function AcademicProgramsPage() {
                   <div className="col-span-1 sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Program Name *</label>
                     <input required value={progModal.editing.name || ""} onChange={e => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, name: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]"
                       placeholder="e.g. BSc Agriculture" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Code</label>
                     <input value={progModal.editing.code || ""} onChange={e => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, code: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400 font-mono uppercase"
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] font-mono uppercase"
                       placeholder="BSC-AGRI" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Degree Level</label>
                     <select value={progModal.editing.degreeLevel || "undergraduate"} onChange={e => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, degreeLevel: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]">
                       {["undergraduate", "postgraduate", "diploma", "certificate", "other"].map(l => (
                         <option key={l} value={l}>{l.charAt(0).toUpperCase() + l.slice(1)}</option>
                       ))}
@@ -661,51 +661,51 @@ export default function AcademicProgramsPage() {
                   <div className="col-span-1 sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">School / Faculty</label>
                     <input value={progModal.editing.school || ""} onChange={e => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, school: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]"
                       placeholder="e.g. School of Agriculture" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Total Credit Hours</label>
                     <input type="number" min={0} value={progModal.editing.totalCreditHours ?? 120} onChange={e => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, totalCreditHours: +e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400" />
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Passing Grade (%)</label>
                     <input type="number" min={0} max={100} value={progModal.editing.passingGradePercent ?? 60} onChange={e => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, passingGradePercent: +e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400" />
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]" />
                   </div>
                   <div className="col-span-1 sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Description</label>
                     <textarea rows={2} value={progModal.editing.description || ""} onChange={e => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, description: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400 resize-none"
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] resize-none"
                       placeholder="Brief description..." />
                   </div>
 
                   {/* Thumbnail & Homepage display for Program */}
-                  <div className="col-span-1 sm:col-span-2 p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
+                  <div className="col-span-1 sm:col-span-2 p-3 bg-[#EAF9C8]/50 border border-[#C6E870] rounded-xl space-y-2.5">
                     <div>
                       <label className="block text-xs font-bold text-slate-600 mb-1.5">Program Thumbnail (Cloudinary)</label>
                       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                         {progModal.editing.thumbnail ? (
-                          <div className="relative w-24 h-16 rounded-lg overflow-hidden border-2 border-emerald-500 shadow-xs shrink-0 bg-white">
+                          <div className="relative w-24 h-16 rounded-lg overflow-hidden border-2 border-[#4A6B1A] shadow-xs shrink-0 bg-white">
                             <img src={progModal.editing.thumbnail} alt="Thumbnail preview" className="w-full h-full object-cover" />
                             <button
                               type="button"
                               onClick={() => setProgModal(prev => ({ ...prev, editing: { ...prev.editing!, thumbnail: "" } }))}
-                              className="absolute top-1 right-1 bg-black/70 text-white rounded-full p-1 hover:bg-red-600 transition-colors shadow-xs"
+                              className="absolute top-1 right-1 bg-slate-700 text-white rounded-full p-1 hover:bg-red-600 transition-colors shadow-xs"
                               title="Remove thumbnail"
                             >
                               <X className="w-3 h-3" />
                             </button>
                           </div>
                         ) : (
-                          <div className="w-24 h-16 rounded-lg border-2 border-dashed border-slate-300 flex flex-col items-center justify-center bg-white text-slate-400 text-[10px] shrink-0">
+                          <div className="w-24 h-16 rounded-lg border-2 border-dashed border-[#C6E870] flex flex-col items-center justify-center bg-white text-slate-500 text-[10px] shrink-0">
                             <ImageIcon className="w-5 h-5 mb-0.5" />
                             <span>No Image</span>
                           </div>
                         )}
                         <div className="flex-1 min-w-0">
-                          <label className={`inline-flex items-center gap-2 px-3.5 py-2 text-white text-xs font-semibold rounded-lg cursor-pointer transition-all shadow-xs ${isUploadingProgThumb ? 'bg-green-600/70 cursor-wait' : 'bg-green-700 hover:bg-green-800'}`}>
+                          <label className={`inline-flex items-center gap-2 px-3.5 py-2 text-[#1A1A1A] text-xs font-semibold rounded-lg cursor-pointer transition-all shadow-xs ${isUploadingProgThumb ? 'bg-[#FFC31F]/70 cursor-wait' : 'bg-[#FFC31F] hover:bg-[#F0B000]'}`}>
                             {isUploadingProgThumb ? <Loader size="sm" /> : <Upload className="w-3.5 h-3.5" />}
                             <span>{isUploadingProgThumb ? "Uploading..." : progModal.editing.thumbnail ? "Change Image" : "Upload Thumbnail"}</span>
                             <input
@@ -738,7 +738,7 @@ export default function AcademicProgramsPage() {
                               }}
                             />
                           </label>
-                          <p className="text-[11px] text-slate-400 mt-1">
+                          <p className="text-[11px] text-slate-600 mt-1">
                             {progModal.editing.thumbnail ? "✓ Uploaded & ready. Click 'Save Changes' to apply." : "Select JPG or PNG to upload to Cloudinary."}
                           </p>
                         </div>
@@ -747,13 +747,13 @@ export default function AcademicProgramsPage() {
                   </div>
                 </div>
               </div>
-              <div className="flex gap-2.5 sm:gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100 shrink-0">
+              <div className="flex gap-2.5 sm:gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#C6E870]/60 shrink-0">
                 <button type="button" onClick={() => setProgModal({ open: false, editing: null })}
-                  className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                  className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#2F4A10] bg-white border border-[#C6E870] hover:bg-[#EAF9C8] rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" disabled={saving}
-                  className="flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-green-700 hover:bg-green-800 active:scale-[0.98] rounded-xl transition-all disabled:opacity-50 shadow-md shadow-green-700/20">
+                  className="flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] active:scale-[0.98] rounded-xl transition-all disabled:opacity-50 shadow-md">
                   {saving ? <Loader size="sm" /> : <Check className="w-4 h-4" />}
                   <span>{progModal.editing._id ? "Save Changes" : "Create Program"}</span>
                 </button>
@@ -765,14 +765,14 @@ export default function AcademicProgramsPage() {
 
       {/* ═══════════════ MAJOR MODAL ═══════════════ */}
       {majorModal.open && majorModal.editing && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-slate-200">
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md border border-[#C6E870]">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#C6E870]/60">
               <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                <Layers className="w-5 h-5 text-green-700 shrink-0" />
+                <Layers className="w-5 h-5 text-[#4A6B1A] shrink-0" />
                 <span>{(majorModal.editing as any)._id ? "Edit Major" : "New Major / Specialization"}</span>
               </h3>
-              <button onClick={() => setMajorModal({ open: false, editing: null, defaultProgramId: "" })} className="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600">
+              <button onClick={() => setMajorModal({ open: false, editing: null, defaultProgramId: "" })} className="p-1 hover:bg-[#EAF9C8] rounded-lg text-slate-500 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -781,7 +781,7 @@ export default function AcademicProgramsPage() {
                 <div>
                   <label className="block text-xs font-bold text-slate-600 mb-1.5">Program (Degree) *</label>
                   <select required value={majorModal.editing.programId || ""} onChange={e => setMajorModal(prev => ({ ...prev, editing: { ...prev.editing!, programId: e.target.value } }))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
+                    className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]">
                     <option value="">Select program...</option>
                     {programs.map(p => (
                       <option key={p._id} value={p._id}>{p.name}</option>
@@ -792,19 +792,19 @@ export default function AcademicProgramsPage() {
                   <div className="col-span-1 sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Major Name *</label>
                     <input required value={majorModal.editing.name || ""} onChange={e => setMajorModal(prev => ({ ...prev, editing: { ...prev.editing!, name: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400"
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]"
                       placeholder="e.g. Agronomy" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Code</label>
                     <input value={majorModal.editing.code || ""} onChange={e => setMajorModal(prev => ({ ...prev, editing: { ...prev.editing!, code: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400 font-mono uppercase"
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] font-mono uppercase"
                       placeholder="AGRON" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Status</label>
                     <select value={majorModal.editing.status || "active"} onChange={e => setMajorModal(prev => ({ ...prev, editing: { ...prev.editing!, status: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400">
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A]">
                       <option value="active">Active</option>
                       <option value="archived">Archived</option>
                     </select>
@@ -812,18 +812,18 @@ export default function AcademicProgramsPage() {
                   <div className="col-span-1 sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-600 mb-1.5">Description</label>
                     <textarea rows={2} value={majorModal.editing.description || ""} onChange={e => setMajorModal(prev => ({ ...prev, editing: { ...prev.editing!, description: e.target.value } }))}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400 resize-none"
+                      className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] resize-none"
                       placeholder="Brief description..." />
                   </div>
                 </div>
               </div>
-              <div className="flex gap-2.5 sm:gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100">
+              <div className="flex gap-2.5 sm:gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#C6E870]/60">
                 <button type="button" onClick={() => setMajorModal({ open: false, editing: null, defaultProgramId: "" })}
-                  className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                  className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#2F4A10] bg-white border border-[#C6E870] hover:bg-[#EAF9C8] rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" disabled={saving}
-                  className="flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-green-700 hover:bg-green-800 rounded-xl transition-all disabled:opacity-50 shadow-md shadow-green-700/20">
+                  className="flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] rounded-xl transition-all disabled:opacity-50 shadow-md">
                   {saving ? <Loader size="sm" /> : <Check className="w-4 h-4" />}
                   <span>{(majorModal.editing as any)._id ? "Save Changes" : "Create Major"}</span>
                 </button>
@@ -835,14 +835,14 @@ export default function AcademicProgramsPage() {
 
       {/* ═══════════════ ENROLL STUDENT IN PROGRAM MODAL ═══════════════ */}
       {enrollModal.open && enrollModal.program && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-slate-200">
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md border border-[#C6E870]">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#C6E870]/60">
               <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                <Users className="w-5 h-5 text-green-700 shrink-0" />
+                <Users className="w-5 h-5 text-[#4A6B1A] shrink-0" />
                 <span>Enroll Student in Program</span>
               </h3>
-              <button onClick={() => setEnrollModal({ open: false, program: null })} className="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600">
+              <button onClick={() => setEnrollModal({ open: false, program: null })} className="p-1 hover:bg-[#EAF9C8] rounded-lg text-slate-500 hover:text-slate-700">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -894,15 +894,15 @@ export default function AcademicProgramsPage() {
 
                 return (
                   <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-3.5 sm:space-y-4">
-                    <div className="p-3 bg-green-50 rounded-xl border border-green-100">
-                      <span className="text-xs font-bold text-green-700 uppercase tracking-wider block">Target Program</span>
+                    <div className="p-3 bg-[#EAF9C8] rounded-xl border border-[#C6E870]">
+                      <span className="text-xs font-bold text-[#2F4A10] uppercase tracking-wider block">Target Program</span>
                       <span className="text-sm font-bold text-slate-900">{enrollModal.program.name}</span>
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
                         <label className="block text-xs font-bold text-slate-600">Select Approved Student *</label>
-                        <span className="text-[11px] text-slate-400 font-medium">
+                        <span className="text-[11px] text-slate-600 font-medium">
                           {students.length} student{students.length !== 1 ? 's' : ''} available
                         </span>
                       </div>
@@ -910,7 +910,7 @@ export default function AcademicProgramsPage() {
                         required
                         value={selectedStudentId}
                         onChange={e => setSelectedStudentId(e.target.value)}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-green-400 bg-white"
+                        className="w-full px-3 py-2 border border-[#C6E870] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] bg-white"
                       >
                         <option value="">Select student...</option>
                         {requestedThisProgram.length > 0 && (
@@ -935,27 +935,27 @@ export default function AcademicProgramsPage() {
                     </div>
 
                     {selectedStudent && (
-                      <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
+                      <div className="p-3.5 bg-[#EAF9C8]/50 rounded-xl border border-[#C6E870] text-xs space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-500 font-medium">Student Name:</span>
+                          <span className="text-slate-600 font-medium">Student Name:</span>
                           <span className="text-slate-900 font-bold">{selectedStudent.name}</span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-500 font-medium">Email Address:</span>
+                          <span className="text-slate-600 font-medium">Email Address:</span>
                           <span className="text-slate-900 font-semibold">{selectedStudent.email}</span>
                         </div>
                         {(selectedStudent.whatsappNumber || selectedStudent.phone) && (
                           <div className="flex items-center justify-between">
-                            <span className="text-slate-500 font-medium">Contact:</span>
+                            <span className="text-slate-600 font-medium">Contact:</span>
                             <span className="text-slate-700">{selectedStudent.whatsappNumber || selectedStudent.phone}</span>
                           </div>
                         )}
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-500 font-medium">Status:</span>
+                          <span className="text-slate-600 font-medium">Status:</span>
                           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             selectedStudent.isApproved === false
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-green-100 text-green-800'
+                              ? 'bg-[#FFC31F] text-[#1A1A1A]'
+                              : 'bg-[#EAF9C8] text-[#2F4A10]'
                           }`}>
                             {selectedStudent.isApproved === false ? 'Pending Approval (Will approve & activate)' : 'Approved & Active'}
                           </span>
@@ -965,13 +965,13 @@ export default function AcademicProgramsPage() {
                   </div>
                 );
               })()}
-              <div className="flex gap-2.5 sm:gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100">
+              <div className="flex gap-2.5 sm:gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#C6E870]/60">
                 <button type="button" onClick={() => setEnrollModal({ open: false, program: null })}
-                  className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                  className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#2F4A10] bg-white border border-[#C6E870] hover:bg-[#EAF9C8] rounded-xl transition-colors">
                   Cancel
                 </button>
                 <button type="submit" disabled={enrolling}
-                  className="flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-green-700 hover:bg-green-800 rounded-xl transition-all disabled:opacity-50 shadow-md shadow-green-700/20">
+                  className="flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] rounded-xl transition-all disabled:opacity-50 shadow-md">
                   {enrolling ? <Loader size="sm" /> : <Check className="w-4 h-4" />}
                   <span>{enrolling ? "Enrolling..." : "Enroll Student"}</span>
                 </button>
@@ -983,20 +983,20 @@ export default function AcademicProgramsPage() {
 
       {/* ═══════════════ DELETE CONFIRM ═══════════════ */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-4 sm:p-6 border border-slate-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-4 sm:p-6 border border-[#C6E870]">
             <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-3 sm:mb-4 mx-auto">
               <Trash2 className="w-6 h-6 text-red-600" />
             </div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 text-center mb-1.5 sm:mb-2">Delete {confirmDelete.type === "program" ? "Program" : "Major"}?</h3>
-            <p className="text-xs sm:text-sm text-slate-500 text-center mb-5 sm:mb-6">
+            <p className="text-xs sm:text-sm text-slate-600 text-center mb-5 sm:mb-6">
               Delete <strong>&quot;{confirmDelete.label}&quot;</strong>?
               {confirmDelete.type === "program"
                 ? " This will also delete all majors under it. Courses will be unlinked."
                 : " Courses under this major will be unlinked."}
             </p>
             <div className="flex gap-2.5 sm:gap-3">
-              <button onClick={() => setConfirmDelete(null)} className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">Cancel</button>
+              <button onClick={() => setConfirmDelete(null)} className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[#2F4A10] bg-white border border-[#C6E870] hover:bg-[#EAF9C8] rounded-xl transition-colors">Cancel</button>
               <button onClick={handleDelete} disabled={saving} className="flex-1 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-colors disabled:opacity-50">
                 {saving ? "Deleting..." : "Delete"}
               </button>

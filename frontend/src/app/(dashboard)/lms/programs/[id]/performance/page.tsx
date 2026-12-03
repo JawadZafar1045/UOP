@@ -70,9 +70,9 @@ interface StudentPerfData {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const scoreColor = (score: number) => {
-  if (score >= 80) return "text-emerald-700 bg-emerald-50 border-emerald-200";
-  if (score >= 60) return "text-blue-700 bg-blue-50 border-blue-200";
-  if (score >= 40) return "text-amber-700 bg-amber-50 border-amber-200";
+  if (score >= 80) return "text-[#2F4A10] bg-[#EAF9C8] border-[#C6E870]";
+  if (score >= 60) return "text-[#2F4A10] bg-white border-[#4A6B1A]";
+  if (score >= 40) return "text-[#1A1A1A] bg-[#FFC31F] border-[#FFC31F]";
   return "text-red-700 bg-red-50 border-red-200";
 };
 
@@ -82,9 +82,10 @@ const ScoreBadge = ({ score, size = "sm" }: { score: number; size?: "sm" | "lg" 
   </span>
 );
 
-const MiniBar = ({ value, max = 100, color = "indigo" }: { value: number; max?: number; color?: string }) => (
-  <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden w-full">
-    <div className={`h-full bg-${color}-500 rounded-full transition-all`} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} />
+// color is now a plain colour value (hex), applied as an inline style
+const MiniBar = ({ value, max = 100, color = "#4A6B1A" }: { value: number; max?: number; color?: string }) => (
+  <div className="h-1.5 bg-[#EAF9C8] rounded-full overflow-hidden w-full">
+    <div className="h-full rounded-full transition-all" style={{ width: `${Math.min(100, (value / max) * 100)}%`, backgroundColor: color }} />
   </div>
 );
 
@@ -159,17 +160,17 @@ export default function ProgramPerformancePage() {
       {/* ── Header ── */}
       <div className="flex items-center gap-4">
         <Link href="/lms/programs"
-          className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors">
+          className="p-2 text-slate-500 hover:text-[#2F4A10] hover:bg-[#EAF9C8] rounded-xl transition-colors">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div className="flex-1">
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-            <div className="w-9 h-9 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-xl flex items-center justify-center shadow">
+            <div className="w-9 h-9 bg-[#4A6B1A] rounded-xl flex items-center justify-center shadow-sm">
               <BarChart3 className="w-5 h-5 text-white" />
             </div>
             {isStudent ? "My Degree Performance" : "Program Performance Overview"}
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="text-sm text-slate-600 mt-0.5">
             {isStudent
               ? "Your academic performance breakdown across all courses"
               : "Multi-level weighted performance across all enrolled students"
@@ -200,29 +201,29 @@ export default function ProgramPerformancePage() {
 
             {/* Student list (admin/teacher only) */}
             {!isStudent && overviewData && (
-              <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-                <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <div className="bg-white border border-[#C6E870] rounded-2xl shadow-sm overflow-hidden">
+                <div className="px-5 py-4 border-b border-[#C6E870]/60 flex items-center justify-between">
                   <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-indigo-500" />
+                    <Users className="w-4 h-4 text-[#4A6B1A]" />
                     Students
                   </h3>
-                  <span className="text-xs text-slate-400">{overviewData.students.length} enrolled</span>
+                  <span className="text-xs text-slate-600">{overviewData.students.length} enrolled</span>
                 </div>
-                <div className="divide-y divide-slate-50 max-h-[480px] overflow-y-auto">
+                <div className="divide-y divide-[#C6E870]/40 max-h-[480px] overflow-y-auto">
                   {overviewData.students.length === 0 ? (
-                    <p className="text-sm text-slate-400 text-center py-8">No students enrolled.</p>
+                    <p className="text-sm text-slate-600 text-center py-8">No students enrolled.</p>
                   ) : (
                     overviewData.students.map(s => (
                       <button key={s.studentId}
                         onClick={() => handleDrillStudent(s)}
-                        className={`w-full flex items-center gap-3 px-5 py-3.5 text-left hover:bg-slate-50 transition-colors ${selectedStudent?.studentId === s.studentId ? "bg-indigo-50 border-l-2 border-indigo-500" : ""}`}>
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center text-indigo-700 font-bold text-xs shrink-0">
+                        className={`w-full flex items-center gap-3 px-5 py-3.5 text-left hover:bg-[#EAF9C8]/30 transition-colors ${selectedStudent?.studentId === s.studentId ? "bg-[#EAF9C8]/60 border-l-2 border-[#4A6B1A]" : ""}`}>
+                        <div className="w-8 h-8 rounded-full bg-[#EAF9C8] border border-[#C6E870] flex items-center justify-center text-[#2F4A10] font-bold text-xs shrink-0">
                           {s.name?.[0]?.toUpperCase() || "S"}
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold text-slate-800 truncate">{s.name}</p>
-                          {s.rollNumber && <p className="text-xs text-slate-400 font-mono">{s.rollNumber}</p>}
-                          <MiniBar value={s.degreePerformance} color={s.degreePerformance >= 60 ? "emerald" : "red"} />
+                          {s.rollNumber && <p className="text-xs text-slate-600 font-mono">{s.rollNumber}</p>}
+                          <MiniBar value={s.degreePerformance} color={s.degreePerformance >= 60 ? "#4A6B1A" : "#DC2626"} />
                         </div>
                         <div className="shrink-0">
                           <ScoreBadge score={s.degreePerformance} />
@@ -249,10 +250,10 @@ export default function ProgramPerformancePage() {
               />
             )}
             {!drillLoading && !displayData && !isStudent && (
-              <div className="flex flex-col items-center justify-center h-64 border-2 border-dashed border-slate-200 rounded-2xl text-center">
-                <Users className="w-10 h-10 text-slate-300 mb-3" />
-                <p className="text-slate-500 font-medium">Select a student</p>
-                <p className="text-slate-400 text-sm mt-1">Click a student to view their detailed degree performance</p>
+              <div className="flex flex-col items-center justify-center h-64 border-2 border-dashed border-[#C6E870] rounded-2xl text-center">
+                <Users className="w-10 h-10 text-[#C6E870] mb-3" />
+                <p className="text-slate-700 font-medium">Select a student</p>
+                <p className="text-slate-600 text-sm mt-1">Click a student to view their detailed degree performance</p>
               </div>
             )}
           </div>
@@ -267,7 +268,7 @@ function StudentKPICards({ data }: { data: StudentPerfData }) {
   return (
     <div className="space-y-3">
       {/* Degree Performance */}
-      <div className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl p-5 text-white shadow-lg">
+      <div className="bg-[#4A6B1A] rounded-2xl p-5 text-white shadow-md">
         <div className="flex items-center gap-2 mb-3">
           <GraduationCap className="w-5 h-5 opacity-80" />
           <span className="text-sm font-semibold opacity-80">{data.program.name}</span>
@@ -275,49 +276,49 @@ function StudentKPICards({ data }: { data: StudentPerfData }) {
         <div className="flex items-end justify-between">
           <div>
             <p className="text-4xl font-black">{data.degreePerformance.toFixed(1)}%</p>
-            <p className="text-sm opacity-70 mt-1">Overall Degree Performance</p>
+            <p className="text-sm opacity-80 mt-1">Overall Degree Performance</p>
           </div>
-          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${data.isPassing ? "bg-emerald-500/30 text-emerald-100" : "bg-red-500/30 text-red-100"}`}>
+          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${data.isPassing ? "bg-white text-[#2F4A10]" : "bg-red-600 text-white"}`}>
             {data.isPassing ? <CheckCircle className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
             {data.isPassing ? "Passing" : "Failing"}
           </div>
         </div>
-        <div className="mt-4 bg-white/20 rounded-full h-2">
-          <div className="h-full bg-white rounded-full" style={{ width: `${Math.min(100, data.degreePerformance)}%` }} />
+        <div className="mt-4 bg-[#3A5614] rounded-full h-2">
+          <div className="h-full bg-[#FFC31F] rounded-full" style={{ width: `${Math.min(100, data.degreePerformance)}%` }} />
         </div>
         {data.program.passingGradePercent && (
-          <p className="text-xs opacity-60 mt-1">Passing threshold: {data.program.passingGradePercent}%</p>
+          <p className="text-xs opacity-80 mt-1">Passing threshold: {data.program.passingGradePercent}%</p>
         )}
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         {data.majorPerformance !== null && (
-          <div className="bg-purple-50 border border-purple-200 rounded-xl p-4">
+          <div className="bg-white border border-[#C6E870] rounded-xl p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Layers className="w-4 h-4 text-purple-600" />
-              <span className="text-xs font-bold text-purple-700 uppercase tracking-wide">Major</span>
+              <Layers className="w-4 h-4 text-[#4A6B1A]" />
+              <span className="text-xs font-bold text-[#2F4A10] uppercase tracking-wide">Major</span>
             </div>
-            <p className="text-2xl font-black text-purple-800">{data.majorPerformance.toFixed(1)}%</p>
+            <p className="text-2xl font-black text-[#2F4A10]">{data.majorPerformance.toFixed(1)}%</p>
           </div>
         )}
         {data.commonSubjectsPerformance !== null && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+          <div className="bg-[#EAF9C8] border border-[#C6E870] rounded-xl p-4">
             <div className="flex items-center gap-2 mb-2">
-              <BookOpen className="w-4 h-4 text-emerald-600" />
-              <span className="text-xs font-bold text-emerald-700 uppercase tracking-wide">Common</span>
+              <BookOpen className="w-4 h-4 text-[#4A6B1A]" />
+              <span className="text-xs font-bold text-[#2F4A10] uppercase tracking-wide">Common</span>
             </div>
-            <p className="text-2xl font-black text-emerald-800">{data.commonSubjectsPerformance.toFixed(1)}%</p>
+            <p className="text-2xl font-black text-[#2F4A10]">{data.commonSubjectsPerformance.toFixed(1)}%</p>
           </div>
         )}
       </div>
 
       {/* Weighted Formula Explainer */}
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+      <div className="bg-white border border-[#FFC31F] rounded-xl p-4">
         <div className="flex items-center gap-2 mb-2">
-          <Calculator className="w-4 h-4 text-amber-600" />
-          <span className="text-xs font-bold text-amber-700 uppercase tracking-wide">Weighted Calculation</span>
+          <Calculator className="w-4 h-4 text-[#4A6B1A]" />
+          <span className="text-xs font-bold text-[#2F4A10] uppercase tracking-wide">Weighted Calculation</span>
         </div>
-        <p className="text-xs text-amber-800 leading-relaxed">
+        <p className="text-xs text-slate-700 leading-relaxed">
           Each course score = 40% Quizzes + 40% Assignments + 20% Attendance<br />
           Degree Performance = Σ(Course Score × Credit Hours) ÷ Σ(Credit Hours)
         </p>
@@ -333,25 +334,25 @@ function AdminKPICards({ data }: { data: OverviewData }) {
 
   return (
     <div className="space-y-3">
-      <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-5 text-white shadow-lg">
-        <p className="text-sm font-semibold opacity-60 mb-1">{data.program.name}</p>
-        {data.program.school && <p className="text-xs opacity-40 mb-3">{data.program.school}</p>}
+      <div className="bg-[#EAF9C8] border border-[#C6E870] rounded-2xl p-5 text-[#2F4A10] shadow-sm">
+        <p className="text-sm font-semibold opacity-80 mb-1">{data.program.name}</p>
+        {data.program.school && <p className="text-xs opacity-70 mb-3">{data.program.school}</p>}
         <p className="text-4xl font-black">{data.classAvgPerformance.toFixed(1)}%</p>
-        <p className="text-sm opacity-60 mt-1">Class Average Performance</p>
-        <div className="mt-4 bg-white/10 rounded-full h-2">
-          <div className="h-full bg-white rounded-full" style={{ width: `${Math.min(100, data.classAvgPerformance)}%` }} />
+        <p className="text-sm opacity-80 mt-1">Class Average Performance</p>
+        <div className="mt-4 bg-white rounded-full h-2">
+          <div className="h-full bg-[#4A6B1A] rounded-full" style={{ width: `${Math.min(100, data.classAvgPerformance)}%` }} />
         </div>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {[
-          { label: "Students", value: data.totalStudents, icon: <Users className="w-4 h-4" />, color: "blue" },
-          { label: "Passing", value: passing, icon: <CheckCircle className="w-4 h-4" />, color: "emerald" },
-          { label: "Failing", value: failing, icon: <XCircle className="w-4 h-4" />, color: "red" },
+          { label: "Students", value: data.totalStudents, icon: <Users className="w-4 h-4" />, box: "bg-white border-[#C6E870]", iconCls: "text-[#4A6B1A]", valCls: "text-[#2F4A10]", labelCls: "text-[#3A5614]" },
+          { label: "Passing", value: passing, icon: <CheckCircle className="w-4 h-4" />, box: "bg-[#EAF9C8] border-[#C6E870]", iconCls: "text-[#4A6B1A]", valCls: "text-[#2F4A10]", labelCls: "text-[#3A5614]" },
+          { label: "Failing", value: failing, icon: <XCircle className="w-4 h-4" />, box: "bg-red-50 border-red-100", iconCls: "text-red-600", valCls: "text-red-800", labelCls: "text-red-600" },
         ].map(s => (
-          <div key={s.label} className={`bg-${s.color}-50 border border-${s.color}-100 rounded-xl p-3 text-center`}>
-            <div className={`flex justify-center text-${s.color}-600 mb-1`}>{s.icon}</div>
-            <p className={`text-xl font-black text-${s.color}-800`}>{s.value}</p>
-            <p className={`text-[10px] font-bold text-${s.color}-600 uppercase`}>{s.label}</p>
+          <div key={s.label} className={`${s.box} border rounded-xl p-3 text-center`}>
+            <div className={`flex justify-center ${s.iconCls} mb-1`}>{s.icon}</div>
+            <p className={`text-xl font-black ${s.valCls}`}>{s.value}</p>
+            <p className={`text-[10px] font-bold ${s.labelCls} uppercase`}>{s.label}</p>
           </div>
         ))}
       </div>
@@ -375,19 +376,19 @@ function PerformanceDetailPanel({
     <>
       {/* Student header (admin view) */}
       {!isStudent && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center text-indigo-700 font-black text-xl shrink-0">
+        <div className="bg-white border border-[#C6E870] rounded-2xl p-5 shadow-sm flex items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-[#EAF9C8] border border-[#C6E870] flex items-center justify-center text-[#2F4A10] font-black text-xl shrink-0">
             {data.student.name?.[0]?.toUpperCase() || "S"}
           </div>
           <div className="flex-1">
             <h3 className="font-bold text-slate-900 text-lg">{data.student.name}</h3>
-            <p className="text-sm text-slate-500">{data.student.email}</p>
-            {data.student.rollNumber && <p className="text-xs font-mono text-slate-400">{data.student.rollNumber}</p>}
+            <p className="text-sm text-slate-600">{data.student.email}</p>
+            {data.student.rollNumber && <p className="text-xs font-mono text-slate-600">{data.student.rollNumber}</p>}
           </div>
           <div className="text-right">
             <ScoreBadge score={data.degreePerformance} size="lg" />
-            <p className="text-xs text-slate-400 mt-1">Degree Performance</p>
-            <span className={`text-xs font-bold ${data.isPassing ? "text-emerald-600" : "text-red-600"}`}>
+            <p className="text-xs text-slate-600 mt-1">Degree Performance</p>
+            <span className={`text-xs font-bold ${data.isPassing ? "text-[#4A6B1A]" : "text-red-600"}`}>
               {data.isPassing ? "✓ Passing" : "✗ Failing"}
             </span>
           </div>
@@ -396,14 +397,14 @@ function PerformanceDetailPanel({
 
       {/* Message if no data */}
       {data.message && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-700">{data.message}</div>
+        <div className="bg-white border border-[#FFC31F] rounded-xl p-4 text-sm text-[#2F4A10]">{data.message}</div>
       )}
 
       {/* Common Subjects */}
       {data.commonCourses && data.commonCourses.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-emerald-600" />
+        <div className="bg-white border border-[#C6E870] rounded-2xl shadow-sm overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#C6E870]/60 flex items-center gap-2">
+            <BookOpen className="w-4 h-4 text-[#4A6B1A]" />
             <h3 className="font-bold text-slate-800">Common Subjects</h3>
             {data.commonSubjectsPerformance !== null && (
               <ScoreBadge score={data.commonSubjectsPerformance} />
@@ -415,25 +416,25 @@ function PerformanceDetailPanel({
 
       {/* Majors */}
       {data.majorBreakdown && data.majorBreakdown.length > 0 && data.majorBreakdown.map(major => (
-        <div key={String(major.majorId)} className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div key={String(major.majorId)} className="bg-white border border-[#C6E870] rounded-2xl shadow-sm overflow-hidden">
           <button onClick={() => toggleMajor(String(major.majorId))}
-            className="w-full flex items-center gap-3 px-5 py-4 border-b border-slate-100 hover:bg-slate-50 transition-colors">
-            <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center shrink-0">
-              <Layers className="w-4 h-4 text-purple-600" />
+            className="w-full flex items-center gap-3 px-5 py-4 border-b border-[#C6E870]/60 hover:bg-[#EAF9C8]/30 transition-colors">
+            <div className="w-8 h-8 bg-[#EAF9C8] rounded-lg flex items-center justify-center shrink-0">
+              <Layers className="w-4 h-4 text-[#4A6B1A]" />
             </div>
             <div className="flex-1 text-left">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-slate-800">{major.majorName}</span>
                 {major.majorCode && (
-                  <span className="text-xs font-mono font-bold bg-purple-50 text-purple-600 px-1.5 py-0.5 rounded border border-purple-100">{major.majorCode}</span>
+                  <span className="text-xs font-mono font-bold bg-[#EAF9C8] text-[#2F4A10] px-1.5 py-0.5 rounded border border-[#C6E870]">{major.majorCode}</span>
                 )}
               </div>
-              <p className="text-xs text-slate-400">{major.courses.length} subjects</p>
+              <p className="text-xs text-slate-600">{major.courses.length} subjects</p>
             </div>
             <ScoreBadge score={major.performance} />
             {expandedMajors.has(String(major.majorId))
-              ? <ChevronDown className="w-4 h-4 text-slate-400" />
-              : <ChevronRight className="w-4 h-4 text-slate-400" />
+              ? <ChevronDown className="w-4 h-4 text-slate-500" />
+              : <ChevronRight className="w-4 h-4 text-slate-500" />
             }
           </button>
           {expandedMajors.has(String(major.majorId)) && (
@@ -444,10 +445,10 @@ function PerformanceDetailPanel({
 
       {/* All courses fallback if no breakdown */}
       {(!data.majorBreakdown || data.majorBreakdown.length === 0) && data.courses && data.courses.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100">
+        <div className="bg-white border border-[#C6E870] rounded-2xl shadow-sm overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#C6E870]/60">
             <h3 className="font-bold text-slate-800 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-indigo-600" />All Courses
+              <BookOpen className="w-4 h-4 text-[#4A6B1A]" />All Courses
             </h3>
           </div>
           <CourseTable courses={data.courses} />
@@ -462,49 +463,49 @@ function CourseTable({ courses }: { courses: CoursePerf[] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="bg-slate-50 border-b border-slate-100">
+        <thead className="bg-[#EAF9C8]/60 border-b border-[#C6E870]/60">
           <tr>
             {["Subject", "Code", "Credits", "Quizzes", "Assignments", "Attendance", "Score"].map(h => (
-              <th key={h} className="text-left px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">{h}</th>
+              <th key={h} className="text-left px-4 py-3 text-xs font-bold text-slate-600 uppercase tracking-wider whitespace-nowrap">{h}</th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-50">
+        <tbody className="divide-y divide-[#C6E870]/40">
           {courses.map(c => (
-            <tr key={c._id} className="hover:bg-slate-50/50 transition-colors">
+            <tr key={c._id} className="hover:bg-[#EAF9C8]/30 transition-colors">
               <td className="px-4 py-3">
                 <div className="font-semibold text-slate-800 text-sm">{c.title}</div>
                 {!c.dataAvailable && (
-                  <span className="text-[10px] text-amber-600 font-medium">No assessment data</span>
+                  <span className="text-[10px] text-slate-600 font-medium">No assessment data</span>
                 )}
               </td>
-              <td className="px-4 py-3 font-mono text-xs text-slate-500">{c.courseCode || "—"}</td>
+              <td className="px-4 py-3 font-mono text-xs text-slate-600">{c.courseCode || "—"}</td>
               <td className="px-4 py-3 text-center">
-                <span className="font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md text-xs">{c.creditHours} Cr</span>
+                <span className="font-bold text-slate-700 bg-[#EAF9C8] px-2 py-0.5 rounded-md text-xs">{c.creditHours} Cr</span>
               </td>
               <td className="px-4 py-3">
                 {c.quizAvg !== null ? (
                   <div className="space-y-1">
                     <span className="text-xs font-semibold">{c.quizAvg.toFixed(1)}%</span>
-                    <MiniBar value={c.quizAvg} color="indigo" />
+                    <MiniBar value={c.quizAvg} color="#4A6B1A" />
                   </div>
-                ) : <span className="text-slate-300 text-xs">—</span>}
+                ) : <span className="text-slate-500 text-xs">—</span>}
               </td>
               <td className="px-4 py-3">
                 {c.assignAvg !== null ? (
                   <div className="space-y-1">
                     <span className="text-xs font-semibold">{c.assignAvg.toFixed(1)}%</span>
-                    <MiniBar value={c.assignAvg} color="purple" />
+                    <MiniBar value={c.assignAvg} color="#FFC31F" />
                   </div>
-                ) : <span className="text-slate-300 text-xs">—</span>}
+                ) : <span className="text-slate-500 text-xs">—</span>}
               </td>
               <td className="px-4 py-3">
                 {c.attendPct !== null ? (
                   <div className="space-y-1">
                     <span className="text-xs font-semibold">{c.attendPct.toFixed(1)}%</span>
-                    <MiniBar value={c.attendPct} color="teal" />
+                    <MiniBar value={c.attendPct} color="#C6E870" />
                   </div>
-                ) : <span className="text-slate-300 text-xs">—</span>}
+                ) : <span className="text-slate-500 text-xs">—</span>}
               </td>
               <td className="px-4 py-3">
                 <ScoreBadge score={c.score} />

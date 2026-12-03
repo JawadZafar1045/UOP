@@ -278,23 +278,23 @@ export default function LMSPage() {
 
   if (isLoading || isProgramsLoading) {
     return (
-      <div className="min-h-screen bg-green-50/30 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#EAF9C8]/30 flex items-center justify-center p-6">
         <Loader size="lg" text="Loading program & majors..." />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-green-50/30">
+    <div className="min-h-screen bg-[#EAF9C8]/30">
       <div className="space-y-8 max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
 
         {/* Hero Header */}
-        <div className="relative overflow-hidden bg-white rounded-3xl border border-slate-200/60 shadow-xl shadow-slate-900/5 p-8 sm:p-10">
+        <div className="relative overflow-hidden bg-white rounded-3xl border border-[#C6E870] shadow-md p-8 sm:p-10">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
             <div className="flex-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-green-50 border border-green-100 rounded-full mb-3">
-                <GraduationCap className="w-4 h-4 text-green-600" />
-                <span className="text-xs font-bold text-green-700 tracking-wide uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#EAF9C8] border border-[#C6E870] rounded-full mb-3">
+                <GraduationCap className="w-4 h-4 text-[#4A6B1A]" />
+                <span className="text-xs font-bold text-[#2F4A10] tracking-wide uppercase">
                   Academic Degree Program
                 </span>
               </div>
@@ -312,7 +312,7 @@ export default function LMSPage() {
               {/* Quick Overall Stats */}
               <div className="flex items-center gap-5 mt-5 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-600"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#4A6B1A]"></div>
                   <span className="text-xs sm:text-sm font-semibold text-slate-700">
                     {visibleCourses.length} Enrolled Subject{visibleCourses.length !== 1 ? "s" : ""}
                   </span>
@@ -320,14 +320,14 @@ export default function LMSPage() {
                 {user?.role === "student" ? (
                   <>
                     <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#4A6B1A]"></div>
                       <span className="text-xs sm:text-sm font-semibold text-slate-700">
                         {catalogCourses.length} Available in Catalog
                       </span>
                     </div>
                     {myRequests.length > 0 && (
                       <div className="flex items-center gap-2">
-                        <div className="w-2.5 h-2.5 rounded-full bg-amber-500"></div>
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#4A6B1A]"></div>
                         <span className="text-xs sm:text-sm font-semibold text-slate-700">
                           {myRequests.filter(r => r.status === "pending").length} Pending Application{myRequests.filter(r => r.status === "pending").length !== 1 ? "s" : ""}
                         </span>
@@ -337,13 +337,13 @@ export default function LMSPage() {
                 ) : (
                   <>
                     <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#4A6B1A]"></div>
                       <span className="text-xs sm:text-sm font-semibold text-slate-700">
                         {groupedPrograms.reduce((sum, p) => sum + p.majors.length, 0)} Major{groupedPrograms.reduce((sum, p) => sum + p.majors.length, 0) !== 1 ? "s" : ""}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-blue-500"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#4A6B1A]"></div>
                       <span className="text-xs sm:text-sm font-semibold text-slate-700">
                         {groupedPrograms.length} Program{groupedPrograms.length !== 1 ? "s" : ""}
                       </span>
@@ -356,7 +356,7 @@ export default function LMSPage() {
             <div className="flex items-center gap-3 flex-wrap">
               {isTeacherOrAdmin && (
                 <Link href="/lms/courses/new">
-                  <button className="inline-flex items-center gap-2 px-5 py-3 bg-green-700 text-white text-sm font-bold rounded-xl shadow-md hover:bg-green-800 transition-all">
+                  <button className="inline-flex items-center gap-2 px-5 py-3 bg-[#FFC31F] text-[#1A1A1A] text-sm font-bold rounded-xl shadow-md hover:bg-[#F0B000] transition-all">
                     <Plus className="w-4 h-4" />
                     Add Subject
                     <Sparkles className="w-3.5 h-3.5 ml-0.5" />
@@ -365,7 +365,7 @@ export default function LMSPage() {
               )}
               {isTeacherOrAdmin && (
                 <Link href="/lms/programs">
-                  <button className="inline-flex items-center gap-2 px-4 py-3 bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl hover:bg-slate-100 transition-all">
+                  <button className="inline-flex items-center gap-2 px-4 py-3 bg-white border border-[#C6E870] text-[#2F4A10] text-sm font-semibold rounded-xl hover:bg-[#EAF9C8] transition-all">
                     <FolderTree className="w-4 h-4" />
                     Academic Tree
                   </button>
@@ -376,19 +376,19 @@ export default function LMSPage() {
 
           {/* Student Navigation Tabs */}
           {user?.role === "student" && (
-            <div className="flex items-center gap-2 mt-8 pt-6 border-t border-slate-100 flex-wrap">
+            <div className="flex items-center gap-2 mt-8 pt-6 border-t border-[#C6E870]/60 flex-wrap">
               <button
                 onClick={() => setStudentViewTab("enrolled")}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   studentViewTab === "enrolled"
-                    ? "bg-green-700 text-white shadow-md shadow-green-700/20"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-[#4A6B1A] text-white shadow-md"
+                    : "bg-white border border-[#C6E870] hover:bg-[#EAF9C8] text-[#2F4A10]"
                 }`}
               >
                 <BookOpen className="w-4 h-4" />
                 My Enrolled Courses
                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
-                  studentViewTab === "enrolled" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                  studentViewTab === "enrolled" ? "bg-white text-[#2F4A10]" : "bg-[#EAF9C8] text-[#2F4A10]"
                 }`}>
                   {visibleCourses.length}
                 </span>
@@ -398,14 +398,14 @@ export default function LMSPage() {
                 onClick={() => setStudentViewTab("explore")}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   studentViewTab === "explore"
-                    ? "bg-green-700 text-white shadow-md shadow-green-700/20"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-[#4A6B1A] text-white shadow-md"
+                    : "bg-white border border-[#C6E870] hover:bg-[#EAF9C8] text-[#2F4A10]"
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
                 Explore All Courses
                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
-                  studentViewTab === "explore" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                  studentViewTab === "explore" ? "bg-white text-[#2F4A10]" : "bg-[#EAF9C8] text-[#2F4A10]"
                 }`}>
                   {catalogCourses.length}
                 </span>
@@ -415,17 +415,17 @@ export default function LMSPage() {
                 onClick={() => setStudentViewTab("requests")}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   studentViewTab === "requests"
-                    ? "bg-green-700 text-white shadow-md shadow-green-700/20"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-[#4A6B1A] text-white shadow-md"
+                    : "bg-white border border-[#C6E870] hover:bg-[#EAF9C8] text-[#2F4A10]"
                 }`}
               >
                 <Clock className="w-4 h-4" />
                 My Applications
                 {myRequests.some(r => r.status === "pending") && (
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#FFC31F] animate-pulse" />
                 )}
                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
-                  studentViewTab === "requests" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                  studentViewTab === "requests" ? "bg-white text-[#2F4A10]" : "bg-[#EAF9C8] text-[#2F4A10]"
                 }`}>
                   {myRequests.length}
                 </span>
@@ -454,13 +454,13 @@ export default function LMSPage() {
         ) : user?.role === "student" && studentViewTab === "explore" ? (
           /* ── STUDENT TAB 2: EXPLORE ALL COURSES CATALOG ── */
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-slate-200/70 shadow-sm">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-[#C6E870] shadow-sm">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-green-700" />
+                  <Sparkles className="w-5 h-5 text-[#4A6B1A]" />
                   Course Catalog
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                   Browse all institution courses. Apply to enroll in as many courses as you need.
                 </p>
               </div>
@@ -473,7 +473,7 @@ export default function LMSPage() {
                   placeholder="Search title, code, instructor..."
                   value={exploreSearch}
                   onChange={(e) => setExploreSearch(e.target.value)}
-                  className="w-full pl-10 pr-9 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all"
+                  className="w-full pl-10 pr-9 py-2.5 text-xs bg-white border border-[#C6E870] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all"
                 />
                 {exploreSearch && (
                   <button
@@ -491,10 +491,10 @@ export default function LMSPage() {
                 <Loader size="md" text="Loading course catalog..." />
               </div>
             ) : filteredCatalog.length === 0 ? (
-              <div className="bg-white border border-slate-200/70 rounded-3xl p-16 text-center shadow-sm">
-                <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+              <div className="bg-white border border-[#C6E870] rounded-3xl p-16 text-center shadow-sm">
+                <BookOpen className="w-12 h-12 text-[#C6E870] mx-auto mb-3" />
                 <h3 className="text-lg font-bold text-slate-800 mb-1">No Courses Found</h3>
-                <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto">
+                <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto">
                   {exploreSearch ? "No courses matched your search query. Try different keywords." : "No courses are currently available in the catalog."}
                 </p>
               </div>
@@ -503,36 +503,36 @@ export default function LMSPage() {
                 {filteredCatalog.map((course: any) => (
                   <div
                     key={course._id}
-                    className="bg-white rounded-2xl border border-slate-200/80 hover:border-green-300 shadow-sm hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 overflow-hidden flex flex-col h-full"
+                    className="bg-white rounded-2xl border border-[#C6E870] hover:border-[#4A6B1A] shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col h-full"
                   >
                     {/* Header Banner */}
-                    <div className="relative h-44 bg-gradient-to-br from-green-900/10 via-emerald-800/5 to-slate-100 flex items-center justify-center overflow-hidden border-b border-slate-100">
-                      <PlayCircle className="w-14 h-14 text-green-600/80" />
+                    <div className="relative h-44 bg-[#EAF9C8] flex items-center justify-center overflow-hidden border-b border-[#C6E870]/60">
+                      <PlayCircle className="w-14 h-14 text-[#4A6B1A]" />
 
                       {/* Top Badges Bar */}
                       <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
                         {course.programId?.name ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-white/95 text-green-800 px-2.5 py-1 rounded-lg shadow-xs border border-green-200 backdrop-blur-xs truncate max-w-[65%]">
-                            <Layers className="w-3 h-3 text-green-700 shrink-0" />
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-white text-[#2F4A10] px-2.5 py-1 rounded-lg shadow-xs border border-[#C6E870] truncate max-w-[65%]">
+                            <Layers className="w-3 h-3 text-[#4A6B1A] shrink-0" />
                             <span className="truncate">{course.programId.name}</span>
                           </span>
                         ) : <div />}
 
                         {/* Status Chip */}
                         {course.isEnrolled ? (
-                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow-xs">
+                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#4A6B1A] text-white shadow-xs">
                             Enrolled
                           </span>
                         ) : course.requestStatus === "pending" ? (
-                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500 text-white shadow-xs">
+                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#FFC31F] text-[#1A1A1A] shadow-xs">
                             Application Pending
                           </span>
                         ) : course.requestStatus === "rejected" ? (
-                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-600 text-white shadow-xs">
+                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-red-600 text-white shadow-xs">
                             Rejected
                           </span>
                         ) : (
-                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-700 text-white shadow-xs">
+                          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#2F4A10] text-white shadow-xs">
                             Available
                           </span>
                         )}
@@ -542,21 +542,21 @@ export default function LMSPage() {
                       <div className="absolute bottom-3 inset-x-3 z-10 flex items-center justify-between gap-1.5 pointer-events-none">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {course.courseCode && (
-                            <span className="text-[10px] font-bold bg-white/95 text-slate-700 px-2 py-0.5 rounded shadow-xs border border-slate-200">
+                            <span className="text-[10px] font-bold bg-white text-slate-700 px-2 py-0.5 rounded shadow-xs border border-[#C6E870]">
                               {course.courseCode}
                             </span>
                           )}
                           {course.totalSubjects !== undefined ? (
-                            <span className="text-[10px] font-bold bg-green-50 text-green-800 px-2 py-0.5 rounded shadow-xs border border-green-200">
+                            <span className="text-[10px] font-bold bg-white text-[#2F4A10] px-2 py-0.5 rounded shadow-xs border border-[#C6E870]">
                               {course.totalSubjects} Modules / Subjects
                             </span>
                           ) : course.creditHours ? (
-                            <span className="text-[10px] font-bold bg-green-50 text-green-800 px-2 py-0.5 rounded shadow-xs border border-green-200">
+                            <span className="text-[10px] font-bold bg-white text-[#2F4A10] px-2 py-0.5 rounded shadow-xs border border-[#C6E870]">
                               {course.creditHours} Cr Hrs
                             </span>
                           ) : null}
                           {course.category && (
-                            <span className="text-[10px] font-medium bg-slate-900/80 text-white px-2 py-0.5 rounded backdrop-blur">
+                            <span className="text-[10px] font-medium bg-[#2F4A10] text-white px-2 py-0.5 rounded">
                               {course.category}
                             </span>
                           )}
@@ -570,27 +570,27 @@ export default function LMSPage() {
                         <h4 className="font-bold text-slate-900 text-base leading-snug mb-1.5 line-clamp-2">
                           {course.title || course.name}
                         </h4>
-                        <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-3">
+                        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">
                           {course.description || "Course study material, video lectures, assignments and mock exams."}
                         </p>
                         {course.school && (
                           <p className="text-[11px] text-slate-600 font-medium flex items-center gap-1.5 mb-1">
-                            <span className="text-slate-400">School:</span>
+                            <span className="text-slate-500">School:</span>
                             <span className="font-bold text-slate-800">{course.school}</span>
                           </p>
                         )}
                         {course.instructor?.name && (
                           <p className="text-[11px] text-slate-600 font-medium flex items-center gap-1.5">
-                            <span className="text-slate-400">Instructor:</span>
+                            <span className="text-slate-500">Instructor:</span>
                             <span className="font-bold text-slate-800">{course.instructor.name}</span>
                           </p>
                         )}
                       </div>
 
                       {/* Action Bar */}
-                      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-1.5 text-slate-500">
-                          <Users className="w-3.5 h-3.5 text-green-600" />
+                      <div className="mt-5 pt-4 border-t border-[#C6E870]/60 flex items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-1.5 text-slate-600">
+                          <Users className="w-3.5 h-3.5 text-[#4A6B1A]" />
                           <span>{course.totalSubjects ? `${course.totalSubjects} Subjects` : `${course.enrolledCount || 0} Enrolled`}</span>
                         </div>
 
@@ -602,7 +602,7 @@ export default function LMSPage() {
                                 setSelectedMajorFilter("all");
                                 setStudentViewTab("enrolled");
                               }}
-                              className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl transition-all shadow-xs"
+                              className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] font-bold rounded-xl transition-all shadow-xs"
                             >
                               <span>Study Material</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -610,28 +610,28 @@ export default function LMSPage() {
                           ) : (
                             <Link
                               href={`/lms/courses/${course._id}`}
-                              className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl transition-all shadow-xs"
+                              className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] font-bold rounded-xl transition-all shadow-xs"
                             >
                               <span>Study Material</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
                           )
                         ) : course.requestStatus === "pending" ? (
-                          <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-amber-50 text-amber-800 border border-amber-200 font-bold rounded-xl text-[11px]">
-                            <Clock className="w-3 h-3 text-amber-600 animate-spin" />
+                          <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-white text-[#2F4A10] border border-[#FFC31F] font-bold rounded-xl text-[11px]">
+                            <Clock className="w-3 h-3 text-[#4A6B1A] animate-spin" />
                             Pending Approval
                           </span>
                         ) : course.requestStatus === "rejected" ? (
                           <button
                             onClick={() => setApplyingCourse(course)}
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-xl transition-all"
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold rounded-xl transition-all"
                           >
                             <span>Re-apply</span>
                           </button>
                         ) : (
                           <button
                             onClick={() => setApplyingCourse(course)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl transition-all shadow-sm hover:shadow"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] font-bold rounded-xl transition-all shadow-sm hover:shadow"
                           >
                             <Send className="w-3.5 h-3.5" />
                             <span>Apply to Enroll</span>
@@ -647,20 +647,20 @@ export default function LMSPage() {
         ) : user?.role === "student" && studentViewTab === "requests" ? (
           /* ── STUDENT TAB 3: MY COURSE APPLICATIONS ── */
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-slate-200/70 shadow-sm">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-[#C6E870] shadow-sm">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-green-700" />
+                  <Clock className="w-5 h-5 text-[#4A6B1A]" />
                   My Course Applications
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                   Track the status of your enrollment applications submitted to the administration.
                 </p>
               </div>
 
               <button
                 onClick={() => setStudentViewTab("explore")}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-green-700 hover:bg-green-800 text-white text-xs font-bold rounded-xl shadow-xs transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-xs font-bold rounded-xl shadow-xs transition-all"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Apply for Another Course
@@ -668,25 +668,25 @@ export default function LMSPage() {
             </div>
 
             {myRequests.length === 0 ? (
-              <div className="bg-white border border-slate-200/70 rounded-3xl p-16 text-center shadow-sm">
-                <Send className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+              <div className="bg-white border border-[#C6E870] rounded-3xl p-16 text-center shadow-sm">
+                <Send className="w-12 h-12 text-[#C6E870] mx-auto mb-3" />
                 <h3 className="text-lg font-bold text-slate-800 mb-1">No Applications Yet</h3>
-                <p className="text-slate-500 text-xs sm:text-sm max-w-md mx-auto mb-5">
+                <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto mb-5">
                   You have not submitted any enrollment applications. Explore the course catalog and apply for courses you wish to attend!
                 </p>
                 <button
                   onClick={() => setStudentViewTab("explore")}
-                  className="px-5 py-2.5 bg-green-700 hover:bg-green-800 text-white text-xs font-bold rounded-xl transition-all"
+                  className="px-5 py-2.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-xs font-bold rounded-xl transition-all"
                 >
                   Browse Course Catalog
                 </button>
               </div>
             ) : (
-              <div className="bg-white rounded-3xl border border-slate-200/70 shadow-sm overflow-hidden">
+              <div className="bg-white rounded-3xl border border-[#C6E870] shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-slate-50/80 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                      <tr className="bg-[#EAF9C8]/60 border-b border-[#C6E870]/60 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                         <th className="px-6 py-4">Course</th>
                         <th className="px-6 py-4">Applied Date</th>
                         <th className="px-6 py-4">Your Note</th>
@@ -694,7 +694,7 @@ export default function LMSPage() {
                         <th className="px-6 py-4 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-xs">
+                    <tbody className="divide-y divide-[#C6E870]/40 text-xs">
                       {myRequests.map((req: any) => {
                         const courseTitle = req.programId?.name || req.courseId?.title || "Course";
                         const courseCode = req.programId?.code || req.courseId?.courseCode;
@@ -702,46 +702,46 @@ export default function LMSPage() {
                         const isProgram = Boolean(req.programId);
 
                         return (
-                          <tr key={req._id} className="hover:bg-slate-50/50 transition-colors">
+                          <tr key={req._id} className="hover:bg-[#EAF9C8]/30 transition-colors">
                             <td className="px-6 py-4">
                               <div className="font-bold text-slate-900 text-sm">
                                 {courseTitle}
                               </div>
-                              <div className="flex items-center gap-2 mt-0.5 text-slate-500 text-[11px]">
+                              <div className="flex items-center gap-2 mt-0.5 text-slate-600 text-[11px]">
                                 {courseCode && (
-                                  <span className="font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">
+                                  <span className="font-semibold text-slate-700 bg-[#EAF9C8] px-1.5 py-0.5 rounded">
                                     {courseCode}
                                   </span>
                                 )}
                                 {categoryName && <span>{categoryName}</span>}
                               </div>
                             </td>
-                            <td className="px-6 py-4 text-slate-500 font-medium">
+                            <td className="px-6 py-4 text-slate-600 font-medium">
                               {req.createdAt ? new Date(req.createdAt).toLocaleDateString(undefined, { dateStyle: "medium" }) : "—"}
                             </td>
                             <td className="px-6 py-4 max-w-xs">
                               <p className="text-slate-600 line-clamp-2 italic">
-                                {req.message ? `"${req.message}"` : <span className="text-slate-400 not-italic">No note provided</span>}
+                                {req.message ? `"${req.message}"` : <span className="text-slate-500 not-italic">No note provided</span>}
                               </p>
                               {req.status === "rejected" && req.rejectionReason && (
-                                <p className="mt-1 text-[11px] text-rose-600 font-medium">
+                                <p className="mt-1 text-[11px] text-red-600 font-medium">
                                   Admin reason: {req.rejectionReason}
                                 </p>
                               )}
                             </td>
                             <td className="px-6 py-4">
                               {req.status === "approved" ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#EAF9C8] text-[#2F4A10]">
                                   <CheckCircle2 className="w-3.5 h-3.5" />
                                   Approved & Enrolled
                                 </span>
                               ) : req.status === "rejected" ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">
                                   <XCircle className="w-3.5 h-3.5" />
                                   Rejected
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#FFC31F] text-[#1A1A1A]">
                                   <Clock className="w-3.5 h-3.5" />
                                   Pending Admin Approval
                                 </span>
@@ -756,7 +756,7 @@ export default function LMSPage() {
                                       setSelectedMajorFilter("all");
                                       setStudentViewTab("enrolled");
                                     }}
-                                    className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl transition-all shadow-xs"
+                                    className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] font-bold rounded-xl transition-all shadow-xs"
                                   >
                                     <span>Study Material</span>
                                     <ArrowRight className="w-3.5 h-3.5" />
@@ -764,7 +764,7 @@ export default function LMSPage() {
                                 ) : req.courseId?._id ? (
                                   <Link
                                     href={`/lms/courses/${req.courseId._id}`}
-                                    className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl transition-all shadow-xs"
+                                    className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] font-bold rounded-xl transition-all shadow-xs"
                                   >
                                     <span>Study Material</span>
                                     <ArrowRight className="w-3.5 h-3.5" />
@@ -773,12 +773,12 @@ export default function LMSPage() {
                               ) : req.status === "rejected" ? (
                                 <button
                                   onClick={() => setApplyingCourse(req.programId || req.courseId)}
-                                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-all"
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-[#C6E870] hover:bg-[#EAF9C8] text-[#2F4A10] font-bold rounded-xl transition-all"
                                 >
                                   Re-apply
                                 </button>
                               ) : (
-                                <span className="text-slate-400 font-medium italic">Under Review</span>
+                                <span className="text-slate-500 font-medium italic">Under Review</span>
                               )}
                             </td>
                           </tr>
@@ -791,12 +791,12 @@ export default function LMSPage() {
             )}
           </div>
         ) : groupedPrograms.length === 0 ? (
-          <div className="bg-white border border-slate-200/60 rounded-3xl p-16 text-center shadow-sm">
-            <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+          <div className="bg-white border border-[#C6E870] rounded-3xl p-16 text-center shadow-sm">
+            <BookOpen className="w-12 h-12 text-[#C6E870] mx-auto mb-3" />
             <h3 className="text-xl font-bold text-slate-800 mb-1">
               {user?.role === "student" ? "No Courses Enrolled Yet" : "No Enrolled Program"}
             </h3>
-            <p className="text-slate-500 text-sm max-w-md mx-auto mb-6">
+            <p className="text-slate-600 text-sm max-w-md mx-auto mb-6">
               {user?.role === "student"
                 ? "You are not enrolled in any courses yet. You can explore all available courses in our catalog and apply with one click!"
                 : "You are not currently enrolled in any academic programs."}
@@ -804,7 +804,7 @@ export default function LMSPage() {
             {user?.role === "student" && (
               <button
                 onClick={() => setStudentViewTab("explore")}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-green-700 hover:bg-green-800 text-white text-sm font-bold rounded-xl shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-sm font-bold rounded-xl shadow-md transition-all"
               >
                 <Sparkles className="w-4 h-4" />
                 Explore Available Courses
@@ -816,7 +816,7 @@ export default function LMSPage() {
             {/* Multiple Programs Switcher (if user is enrolled in more than 1 program) */}
             {groupedPrograms.length > 1 && (
               <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-2 shrink-0">Programs:</span>
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-2 shrink-0">Programs:</span>
                 {groupedPrograms.map(p => (
                   <button
                     key={p.id}
@@ -826,8 +826,8 @@ export default function LMSPage() {
                     }}
                     className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                       activeProgram?.id === p.id
-                        ? "bg-green-700 text-white shadow-md"
-                        : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
+                        ? "bg-[#4A6B1A] text-white shadow-md"
+                        : "bg-white text-[#2F4A10] border border-[#C6E870] hover:bg-[#EAF9C8]"
                     }`}
                   >
                     {p.code ? `[${p.code}] ${p.name}` : p.name}
@@ -838,41 +838,41 @@ export default function LMSPage() {
 
             {/* Active Enrolled Program Card */}
             {activeProgram && (
-              <div className="bg-white rounded-3xl border border-slate-200/80 shadow-md overflow-hidden">
+              <div className="bg-white rounded-3xl border border-[#C6E870] shadow-md overflow-hidden">
                 {/* Program Header Banner */}
-                <div className="bg-gradient-to-r from-[#14532D] via-[#166534] to-[#14532D] text-white p-6 sm:p-8">
+                <div className="bg-[#EAF9C8] text-[#2F4A10] p-6 sm:p-8 border-b border-[#C6E870]">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                       <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
                         {activeProgram.code && (
-                          <span className="text-[11px] font-bold bg-white/20 text-white border border-white/20 px-2.5 py-0.5 rounded-md backdrop-blur uppercase tracking-wider">
+                          <span className="text-[11px] font-bold bg-white text-[#2F4A10] border border-[#C6E870] px-2.5 py-0.5 rounded-md uppercase tracking-wider">
                             {activeProgram.code}
                           </span>
                         )}
                         {activeProgram.degreeLevel && (
-                          <span className="text-[11px] font-bold bg-white/20 text-white border border-white/20 px-2.5 py-0.5 rounded-md backdrop-blur uppercase tracking-wider">
+                          <span className="text-[11px] font-bold bg-white text-[#2F4A10] border border-[#C6E870] px-2.5 py-0.5 rounded-md uppercase tracking-wider">
                             {activeProgram.degreeLevel}
                           </span>
                         )}
                         {activeProgram.school && (
-                          <span className="text-xs text-slate-300">
+                          <span className="text-xs text-slate-700">
                             {activeProgram.school}
                           </span>
                         )}
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2F4A10] tracking-tight">
                         {activeProgram.name}
                       </h2>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <div className="px-4 py-2.5 bg-white/10 rounded-2xl backdrop-blur border border-white/10 text-center min-w-[85px]">
-                        <div className="text-[11px] text-slate-300 font-medium">Majors</div>
-                        <div className="text-xl font-black text-white">{activeProgram.majors.length}</div>
+                      <div className="px-4 py-2.5 bg-white rounded-2xl border border-[#C6E870] text-center min-w-[85px]">
+                        <div className="text-[11px] text-slate-600 font-medium">Majors</div>
+                        <div className="text-xl font-black text-[#2F4A10]">{activeProgram.majors.length}</div>
                       </div>
-                      <div className="px-4 py-2.5 bg-white/10 rounded-2xl backdrop-blur border border-white/10 text-center min-w-[85px]">
-                        <div className="text-[11px] text-slate-300 font-medium">Subjects</div>
-                        <div className="text-xl font-black text-white">
+                      <div className="px-4 py-2.5 bg-white rounded-2xl border border-[#C6E870] text-center min-w-[85px]">
+                        <div className="text-[11px] text-slate-600 font-medium">Subjects</div>
+                        <div className="text-xl font-black text-[#2F4A10]">
                           {activeProgram.majors.reduce((sum, m) => sum + m.courses.length, 0)}
                         </div>
                       </div>
@@ -881,15 +881,15 @@ export default function LMSPage() {
                 </div>
 
                 {/* Major Navigation & Filter Pills inside this Program */}
-                <div className="px-6 py-4 bg-slate-100/70 border-b border-slate-200 flex items-center justify-between gap-4 overflow-x-auto">
+                <div className="px-6 py-4 bg-white border-b border-[#C6E870]/60 flex items-center justify-between gap-4 overflow-x-auto">
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wide mr-1">Enrolled Majors:</span>
+                    <span className="text-xs font-bold text-slate-600 uppercase tracking-wide mr-1">Enrolled Majors:</span>
                     <button
                       onClick={() => setSelectedMajorFilter("all")}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                         selectedMajorFilter === "all"
-                          ? "bg-green-700 text-white shadow-sm"
-                          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-green-700"
+                          ? "bg-[#4A6B1A] text-white shadow-sm"
+                          : "bg-white text-[#2F4A10] border border-[#C6E870] hover:bg-[#EAF9C8]"
                       }`}
                     >
                       All ({activeProgram.majors.reduce((sum, m) => sum + m.courses.length, 0)})
@@ -900,30 +900,30 @@ export default function LMSPage() {
                         onClick={() => setSelectedMajorFilter(m.id)}
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                           selectedMajorFilter === m.id
-                            ? "bg-green-700 text-white shadow-sm"
-                            : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-green-700"
+                            ? "bg-[#4A6B1A] text-white shadow-sm"
+                            : "bg-white text-[#2F4A10] border border-[#C6E870] hover:bg-[#EAF9C8]"
                         }`}
                       >
                         <span>{m.name}</span>
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${selectedMajorFilter === m.id ? 'bg-white/25 text-white' : 'bg-green-50 text-green-700 border border-green-200/60'}`}>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${selectedMajorFilter === m.id ? 'bg-white text-[#2F4A10]' : 'bg-[#EAF9C8] text-[#2F4A10] border border-[#C6E870]'}`}>
                           {m.courses.length}
                         </span>
                       </button>
                     ))}
                   </div>
 
-                  <span className="text-xs text-slate-400 font-medium hidden sm:inline shrink-0">
+                  <span className="text-xs text-slate-600 font-medium hidden sm:inline shrink-0">
                     Showing {displayedCourses.length} course{displayedCourses.length !== 1 ? 's' : ''}
                   </span>
                 </div>
 
                 {/* Clean Direct Course Cards Grid under Program */}
-                <div className="p-6 sm:p-8 bg-slate-50/40">
+                <div className="p-6 sm:p-8 bg-white">
                   {displayedCourses.length === 0 ? (
-                    <div className="text-center py-16 text-slate-400 text-sm flex flex-col items-center">
-                      <BookOpen className="w-10 h-10 text-slate-300 mb-2" />
+                    <div className="text-center py-16 text-slate-600 text-sm flex flex-col items-center">
+                      <BookOpen className="w-10 h-10 text-[#C6E870] mb-2" />
                       <p className="font-semibold text-slate-700">No courses or subjects published yet</p>
-                      <p className="text-xs text-slate-400 mt-1 max-w-sm">
+                      <p className="text-xs text-slate-600 mt-1 max-w-sm">
                         You are enrolled in this program track. Your instructors will publish lectures, quizzes, and course modules here soon.
                       </p>
                     </div>
@@ -935,16 +935,16 @@ export default function LMSPage() {
                           key={course._id}
                           className="group"
                         >
-                          <div className="bg-white rounded-2xl border border-slate-200/80 hover:border-green-300 shadow-sm hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 overflow-hidden flex flex-col h-full">
+                          <div className="bg-white rounded-2xl border border-[#C6E870] hover:border-[#4A6B1A] shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col h-full">
                             {/* Subject Header Banner */}
-                            <div className="relative h-44 bg-gradient-to-br from-green-900/10 via-emerald-800/5 to-slate-100 flex items-center justify-center overflow-hidden border-b border-slate-100">
-                              <PlayCircle className="w-14 h-14 text-green-600/80 group-hover:text-green-600 group-hover:scale-110 transition-all duration-300" />
+                            <div className="relative h-44 bg-[#EAF9C8] flex items-center justify-center overflow-hidden border-b border-[#C6E870]/60">
+                              <PlayCircle className="w-14 h-14 text-[#4A6B1A] group-hover:text-[#2F4A10] group-hover:scale-110 transition-all duration-300" />
 
                               {/* Top Badges Bar: Major Tag + Status Badge */}
                               <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
                                 {course._majorName ? (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-white/95 text-green-800 px-2.5 py-1 rounded-lg shadow-xs border border-green-200 backdrop-blur-xs min-w-0 max-w-[65%]">
-                                    <Layers className="w-3 h-3 text-green-700 shrink-0" />
+                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-white text-[#2F4A10] px-2.5 py-1 rounded-lg shadow-xs border border-[#C6E870] min-w-0 max-w-[65%]">
+                                    <Layers className="w-3 h-3 text-[#4A6B1A] shrink-0" />
                                     <span className="truncate">{course._majorName}</span>
                                   </span>
                                 ) : <div />}
@@ -952,8 +952,8 @@ export default function LMSPage() {
                                 <span
                                   className={`text-[9px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-xs border shrink-0 ${
                                     course.status === "active"
-                                      ? "bg-green-700 text-white border-green-600"
-                                      : "bg-slate-700 text-white border-slate-600"
+                                      ? "bg-[#4A6B1A] text-white border-[#4A6B1A]"
+                                      : "bg-slate-600 text-white border-slate-600"
                                   }`}
                                 >
                                   {course.status === "active" ? "PUBLISHED" : course.status?.toUpperCase() || "DRAFT"}
@@ -964,12 +964,12 @@ export default function LMSPage() {
                               <div className="absolute bottom-3 inset-x-3 z-10 flex items-center justify-between gap-1.5 pointer-events-none">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   {course.courseCode && (
-                                    <span className="text-[10px] font-bold bg-white/95 text-slate-700 px-2 py-0.5 rounded shadow-xs border border-slate-200">
+                                    <span className="text-[10px] font-bold bg-white text-slate-700 px-2 py-0.5 rounded shadow-xs border border-[#C6E870]">
                                       {course.courseCode}
                                     </span>
                                   )}
                                   {course.creditHours && (
-                                    <span className="text-[10px] font-bold bg-green-50 text-green-800 px-2 py-0.5 rounded shadow-xs border border-green-200">
+                                    <span className="text-[10px] font-bold bg-white text-[#2F4A10] px-2 py-0.5 rounded shadow-xs border border-[#C6E870]">
                                       {course.creditHours} Cr Hrs
                                     </span>
                                   )}
@@ -980,21 +980,21 @@ export default function LMSPage() {
                             {/* Details */}
                             <div className="p-5 flex-1 flex flex-col justify-between">
                               <div>
-                                <h4 className="font-bold text-slate-900 text-base leading-snug mb-1.5 group-hover:text-green-700 transition-colors line-clamp-2">
+                                <h4 className="font-bold text-slate-900 text-base leading-snug mb-1.5 group-hover:text-[#4A6B1A] transition-colors line-clamp-2">
                                   {course.title}
                                 </h4>
-                                <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                                   {course.description || "Comprehensive subject materials, lectures, and assignments."}
                                 </p>
                               </div>
 
-                              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                                <div className="flex items-center gap-1.5 text-slate-500">
-                                  <Users className="w-3.5 h-3.5 text-green-600" />
+                              <div className="mt-5 pt-4 border-t border-[#C6E870]/60 flex items-center justify-between text-xs">
+                                <div className="flex items-center gap-1.5 text-slate-600">
+                                  <Users className="w-3.5 h-3.5 text-[#4A6B1A]" />
                                   <span>{course.enrolledStudents?.length || 0} Enrolled</span>
                                 </div>
 
-                                <div className="flex items-center gap-1 text-green-700 font-bold group-hover:translate-x-0.5 transition-transform">
+                                <div className="flex items-center gap-1 text-[#4A6B1A] font-bold group-hover:translate-x-0.5 transition-transform">
                                   <span>{isTeacherOrAdmin ? "Manage" : "Study Material"}</span>
                                   <ArrowRight className="w-3.5 h-3.5" />
                                 </div>
@@ -1013,26 +1013,26 @@ export default function LMSPage() {
 
         {/* ── APPLY TO ENROLL MODAL ── */}
         {applyingCourse && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-            <div className="bg-white rounded-3xl border border-slate-200/80 shadow-2xl max-w-lg w-full overflow-hidden">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
+            <div className="bg-white rounded-3xl border border-[#C6E870] shadow-xl max-w-lg w-full overflow-hidden">
               {/* Modal Header */}
-              <div className="p-6 bg-gradient-to-r from-green-900 to-green-800 text-white flex items-start justify-between">
+              <div className="p-6 bg-[#4A6B1A] text-white flex items-start justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider mb-2">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-[#2F4A10] text-[10px] font-bold uppercase tracking-wider mb-2">
                     <Send className="w-3 h-3" /> Course Enrollment Application
                   </div>
                   <h3 className="text-xl font-bold text-white leading-tight">
                     {applyingCourse.title}
                   </h3>
                   {applyingCourse.courseCode && (
-                    <p className="text-xs text-green-200 mt-1 font-semibold">
+                    <p className="text-xs text-[#EAF9C8] mt-1 font-semibold">
                       Course Code: {applyingCourse.courseCode}
                     </p>
                   )}
                 </div>
                 <button
                   onClick={() => setApplyingCourse(null)}
-                  className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all ml-4 shrink-0"
+                  className="p-1.5 rounded-xl bg-[#3A5614] hover:bg-[#2F4A10] text-white transition-all ml-4 shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1040,12 +1040,12 @@ export default function LMSPage() {
 
               {/* Modal Form */}
               <form onSubmit={handleApplyCourse} className="p-6 space-y-4">
-                <div className="p-4 bg-green-50/70 border border-green-100 rounded-2xl text-xs text-green-900 leading-relaxed">
+                <div className="p-4 bg-[#EAF9C8] border border-[#C6E870] rounded-2xl text-xs text-[#2F4A10] leading-relaxed">
                   <p className="font-semibold mb-1 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-green-700" />
+                    <Sparkles className="w-4 h-4 text-[#4A6B1A]" />
                     How Enrollment Works:
                   </p>
-                  <p className="text-slate-600">
+                  <p className="text-slate-700">
                     Your application will be sent directly to your institution administrator for approval. As soon as approved, you will have instant full access to study materials, lectures, and assignments.
                   </p>
                 </div>
@@ -1059,7 +1059,7 @@ export default function LMSPage() {
                     value={applicationMessage}
                     onChange={(e) => setApplicationMessage(e.target.value)}
                     placeholder="e.g. I need this course to fulfill my academic requirements or for elective study..."
-                    className="w-full p-3 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-600/20 focus:border-green-600 transition-all resize-none"
+                    className="w-full p-3 text-xs border border-[#C6E870] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all resize-none"
                   />
                 </div>
 
@@ -1067,14 +1067,14 @@ export default function LMSPage() {
                   <button
                     type="button"
                     onClick={() => setApplyingCourse(null)}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all"
+                    className="px-4 py-2.5 rounded-xl border border-[#C6E870] text-xs font-bold text-[#2F4A10] hover:bg-[#EAF9C8] transition-all"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isApplying}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-green-700 hover:bg-green-800 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-xs font-bold shadow-md hover:shadow-lg transition-all disabled:opacity-50"
                   >
                     {isApplying ? (
                       <>

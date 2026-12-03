@@ -174,7 +174,7 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
     <div className="space-y-6 max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <Link href={`/lms/courses/${courseId}`} className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-xl shadow-md hover:bg-green-700 transition-all group active:scale-[0.98] shadow-green-500/20">
+          <Link href={`/lms/courses/${courseId}`} className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#C6E870] text-[#2F4A10] text-sm font-bold rounded-xl shadow-sm hover:bg-[#EAF9C8] transition-all group active:scale-[0.98]">
             <ChevronLeft className="w-4 h-4 transform group-hover:-translate-x-0.5 transition-transform" />
             Back to Course
           </Link>
@@ -182,7 +182,7 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
           {isTeacherOrAdmin && (
             <button 
               onClick={openCreateModal} 
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-bold rounded-xl shadow-md hover:bg-green-700 transition-all active:scale-[0.98] shadow-green-500/20"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFC31F] text-[#1A1A1A] text-sm font-bold rounded-xl shadow-md hover:bg-[#F0B000] transition-all active:scale-[0.98]"
             >
               <Plus className="w-4.5 h-4.5" />
               Create Session
@@ -192,7 +192,7 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
 
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Course Study Material & Sessions</h1>
-          <p className="text-slate-500 mt-1.5 text-[15px]">Access course study materials, lecture files, and track attendance.</p>
+          <p className="text-slate-600 mt-1.5 text-[15px]">Access course study materials, lecture files, and track attendance.</p>
         </div>
       </div>
 
@@ -200,15 +200,15 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
 
 
       {sessions.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
-          <Calendar className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+        <div className="bg-white border border-[#C6E870] rounded-xl p-12 text-center">
+          <Calendar className="w-12 h-12 text-[#C6E870] mx-auto mb-4" />
           <h3 className="text-lg font-medium text-slate-900">No sessions yet</h3>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-xl border border-[#C6E870] overflow-hidden">
           <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
+            <thead className="bg-[#EAF9C8]/60 text-slate-600 border-b border-[#C6E870]">
               <tr>
                 <th className="px-6 py-4 font-medium">Session Title</th>
                 <th className="px-6 py-4 font-medium">Date</th>
@@ -217,9 +217,9 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
                 <th className="px-6 py-4 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#C6E870]/40">
               {sessions.map((session) => (
-                <tr key={session._id} className="hover:bg-slate-50 transition-colors">
+                <tr key={session._id} className="hover:bg-[#EAF9C8]/30 transition-colors">
                   <td className="px-6 py-4 font-medium text-slate-900">{session.title}</td>
                   <td className="px-6 py-4 text-slate-600">
                     {new Date(session.date).toLocaleDateString()}
@@ -233,7 +233,7 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
                             href={getViewUrl(m.url)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-sm text-green-600 hover:text-green-800 hover:underline"
+                            className="flex items-center gap-1.5 text-sm text-[#4A6B1A] hover:text-[#2F4A10] hover:underline"
                             title={`View ${m.name}`}
                           >
                             <Eye className="w-3.5 h-3.5 flex-shrink-0" />
@@ -246,18 +246,18 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
                         href={getViewUrl(session.materialUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-sm text-green-600 hover:text-green-800 hover:underline"
+                        className="flex items-center gap-1.5 text-sm text-[#4A6B1A] hover:text-[#2F4A10] hover:underline"
                         title="View Material"
                       >
                         <Eye className="w-3.5 h-3.5 flex-shrink-0" />
                         <span>View Material</span>
                       </a>
                     ) : (
-                      <span className="text-sm text-slate-400">None</span>
+                      <span className="text-sm text-slate-600">None</span>
                     )}
                   </td>
                   <td className="px-6 py-4">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${isAttendanceActive(session) ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-slate-100 text-slate-700 border border-slate-200'}`}>
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${isAttendanceActive(session) ? 'bg-[#EAF9C8] text-[#2F4A10] border border-[#C6E870]' : 'bg-slate-100 text-slate-700 border border-slate-200'}`}>
                       {isAttendanceActive(session) ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
                       {isAttendanceActive(session) ? 'Open' : 'Closed'}
                     </span>
@@ -266,23 +266,23 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
                     {isTeacherOrAdmin ? (
                       <div className="flex flex-col items-end gap-1">
                         <div className="flex items-center gap-2">
-                          <button onClick={() => openEditModal(session)} className="p-1.5 text-slate-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all" title="Edit Session">
+                          <button onClick={() => openEditModal(session)} className="p-1.5 text-slate-500 hover:text-[#4A6B1A] hover:bg-[#EAF9C8] rounded-lg transition-all" title="Edit Session">
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
-                          <button onClick={() => handleDeleteClick(session._id)} disabled={isDeleting} className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all disabled:opacity-50" title="Delete Session">
+                          <button onClick={() => handleDeleteClick(session._id)} disabled={isDeleting} className="p-1.5 text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all disabled:opacity-50" title="Delete Session">
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => handleToggle(session._id)}
                             disabled={isToggling === session._id}
-                            className="flex items-center gap-1 text-green-600 hover:text-green-800 font-medium text-xs disabled:opacity-50"
+                            className="flex items-center gap-1 text-[#4A6B1A] hover:text-[#2F4A10] font-medium text-xs disabled:opacity-50"
                           >
                             {isToggling === session._id
                               ? <><Loader size="sm" /> Updating...</>
                               : session.isOpen ? 'Close Attendance' : 'Open Attendance'}
                           </button>
                         </div>
-                        <button onClick={() => handleViewAttendance(session._id, session.title)} className="text-green-600 hover:text-green-800 font-medium text-[11px] flex items-center gap-1">
+                        <button onClick={() => handleViewAttendance(session._id, session.title)} className="text-[#4A6B1A] hover:text-[#2F4A10] font-medium text-[11px] flex items-center gap-1">
                           <Users className="w-3 h-3" /> View List
                         </button>
                       </div>
@@ -292,10 +292,10 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
                         disabled={!isAttendanceActive(session) || session.isAttended || isMarking === session._id}
                         className={`px-3 py-1.5 rounded-md font-medium border transition-all ${
                           session.isAttended
-                            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                            ? 'bg-slate-100 text-slate-500 border-slate-200 cursor-not-allowed'
                             : isAttendanceActive(session)
-                              ? 'bg-green-600 text-white border-transparent hover:bg-green-700' 
-                              : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                              ? 'bg-[#FFC31F] text-[#1A1A1A] border-transparent hover:bg-[#F0B000]' 
+                              : 'bg-slate-100 text-slate-500 border-slate-200 cursor-not-allowed'
                         }`}
                       >
                         {isMarking === session._id
@@ -318,35 +318,35 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
 
       {/* Create Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
-            <div className="p-6 border-b border-slate-100 flex justify-between items-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden border border-[#C6E870]">
+            <div className="p-6 border-b border-[#C6E870]/60 flex justify-between items-center">
               <h2 className="text-xl font-bold text-slate-900">{isEditing ? 'Edit Session' : 'Create Session'}</h2>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowModal(false)} className="text-slate-500 hover:text-slate-700">
                 <XCircle className="w-6 h-6" />
               </button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Title</label>
-                <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none" placeholder="e.g. Lecture 1: Intro" />
+                <input required type="text" value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full rounded-lg border border-[#C6E870] px-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none" placeholder="e.g. Lecture 1: Intro" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Date</label>
-                <input required type="date" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none" />
+                <input required type="date" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} className="w-full rounded-lg border border-[#C6E870] px-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Attendance Close At (Optional)</label>
-                <input type="datetime-local" value={formData.attendanceCloseAt} onChange={e => setFormData({...formData, attendanceCloseAt: e.target.value})} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none" />
+                <input type="datetime-local" value={formData.attendanceCloseAt} onChange={e => setFormData({...formData, attendanceCloseAt: e.target.value})} className="w-full rounded-lg border border-[#C6E870] px-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Session Materials (Optional)</label>
-                <input type="file" multiple onChange={e => setMaterialFiles(Array.from(e.target.files || []))} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none bg-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100" />
-                <p className="text-xs text-slate-500 mt-1">Upload multiple PDFs, documents, or videos (max 20MB total).</p>
+                <input type="file" multiple onChange={e => setMaterialFiles(Array.from(e.target.files || []))} className="w-full rounded-lg border border-[#C6E870] px-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none bg-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#EAF9C8] file:text-[#2F4A10] hover:file:bg-[#C6E870]" />
+                <p className="text-xs text-slate-600 mt-1">Upload multiple PDFs, documents, or videos (max 20MB total).</p>
               </div>
               <div className="pt-4 flex justify-end gap-3">
-                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800">Cancel</button>
-                <button type="submit" disabled={isSubmitting} className="flex items-center gap-2 px-4 py-2 bg-green-600 text-sm font-medium text-white rounded-lg shadow-sm hover:bg-green-700 disabled:opacity-50">
+                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 text-sm font-medium text-[#2F4A10] hover:bg-[#EAF9C8] rounded-lg">Cancel</button>
+                <button type="submit" disabled={isSubmitting} className="flex items-center gap-2 px-4 py-2 bg-[#FFC31F] text-sm font-medium text-[#1A1A1A] rounded-lg shadow-sm hover:bg-[#F0B000] disabled:opacity-50">
                   {isSubmitting ? <><Loader size="sm" />{isEditing ? 'Updating...' : 'Creating...'}</> : (isEditing ? 'Update Session' : 'Create Session')}
                 </button>
               </div>
@@ -356,36 +356,36 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
       )}
       {/* Attendance List Modal */}
       {showAttendanceModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl w-full max-w-lg shadow-xl overflow-hidden flex flex-col max-h-[80vh]">
-            <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-xl overflow-hidden flex flex-col max-h-[80vh] border border-[#C6E870]">
+            <div className="p-6 border-b border-[#C6E870]/60 flex justify-between items-center bg-[#EAF9C8]/40">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">Attendance: {activeSessionName}</h2>
-                <p className="text-xs text-slate-500">{currentAttendanceList.length} Students Present</p>
+                <p className="text-xs text-slate-600">{currentAttendanceList.length} Students Present</p>
               </div>
-              <button onClick={() => setShowAttendanceModal(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowAttendanceModal(false)} className="text-slate-500 hover:text-slate-700">
                 <XCircle className="w-6 h-6" />
               </button>
             </div>
             <div className="p-4 overflow-y-auto">
               {currentAttendanceList.length === 0 ? (
-                <div className="text-center py-8 text-slate-400 text-sm">No attendance records found for this session.</div>
+                <div className="text-center py-8 text-slate-600 text-sm">No attendance records found for this session.</div>
               ) : (
                 <div className="space-y-2">
                   {currentAttendanceList.map((record, idx) => (
-                    <div key={idx} className="flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-100">
+                    <div key={idx} className="flex items-center justify-between p-3 rounded-lg bg-[#EAF9C8]/40 border border-[#C6E870]">
                       <div>
                         <p className="text-sm font-semibold text-slate-900">{record.studentId?.name || 'Unknown Student'}</p>
-                        <p className="text-[11px] text-slate-500">{record.studentId?.email || ''}</p>
+                        <p className="text-[11px] text-slate-600">{record.studentId?.email || ''}</p>
                       </div>
-                      <span className="text-[10px] text-slate-400">{new Date(record.markedAt || record.createdAt).toLocaleTimeString()}</span>
+                      <span className="text-[10px] text-slate-600">{new Date(record.markedAt || record.createdAt).toLocaleTimeString()}</span>
                     </div>
                   ))}
                 </div>
               )}
             </div>
-            <div className="p-4 border-t border-slate-100 bg-slate-50/30 flex justify-end">
-              <button onClick={() => setShowAttendanceModal(false)} className="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-lg hover:bg-slate-800 transition-all shadow-sm">
+            <div className="p-4 border-t border-[#C6E870]/60 bg-[#EAF9C8]/20 flex justify-end">
+              <button onClick={() => setShowAttendanceModal(false)} className="px-4 py-2 bg-[#4A6B1A] text-white text-xs font-bold rounded-lg hover:bg-[#2F4A10] transition-all shadow-sm">
                 Close
               </button>
             </div>
@@ -395,9 +395,9 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
-            <div className="p-6 border-b border-slate-100 flex items-center gap-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden border border-[#C6E870]">
+            <div className="p-6 border-b border-[#C6E870]/60 flex items-center gap-3">
               <div className="p-2 bg-red-100 rounded-lg text-red-600">
                 <Trash2 className="w-5 h-5" />
               </div>
@@ -406,11 +406,11 @@ export default function SessionsPage({ params }: { params: Promise<{ id: string 
             <div className="p-6">
               <p className="text-slate-600 text-sm">Are you sure you want to delete this session? This action cannot be undone and all attendance records for this session will be removed.</p>
             </div>
-            <div className="p-4 border-t border-slate-100 bg-slate-50/30 flex justify-end gap-3">
+            <div className="p-4 border-t border-[#C6E870]/60 bg-[#EAF9C8]/20 flex justify-end gap-3">
               <button 
                 onClick={() => setShowDeleteConfirm(false)} 
                 disabled={isDeleting}
-                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 disabled:opacity-50"
+                className="px-4 py-2 text-sm font-medium text-[#2F4A10] hover:bg-[#EAF9C8] rounded-lg disabled:opacity-50"
               >
                 Cancel
               </button>
