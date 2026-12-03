@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { useState } from "react";
@@ -80,24 +78,24 @@ export default function AdminRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex overflow-hidden font-sans">
-      {/* Left Side - Same Login Page Green Theme */}
-      <div className="hidden lg:flex lg:w-1/2 bg-[#70A73C] relative overflow-hidden items-center justify-center p-12 border-r border-[#70A73C]">
-        <div className="absolute top-0 left-0 w-full h-full opacity-40">
+    <div className="min-h-screen bg-white flex overflow-hidden font-sans">
+      {/* Left Side - Light Green Branding (same as login) */}
+      <div className="hidden lg:flex lg:w-1/2 bg-[#EAF9C8] relative overflow-hidden items-center justify-center p-12">
+        <div className="absolute top-0 left-0 w-full h-full opacity-60">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#8FBE55] rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#C6E870] rounded-full blur-3xl" />
         </div>
 
-        <div className="relative z-10 max-w-lg text-white text-center">
-          <div className="w-20 h-20 bg-white/80 backdrop-blur-md rounded-2xl border border-white/25 flex items-center justify-center text-white mb-8 mx-auto shadow-sm">
+        <div className="relative z-10 max-w-lg text-[#2F4A10] text-center">
+          <div className="w-20 h-20 bg-white rounded-2xl border border-[#C6E870] flex items-center justify-center text-[#4A6B1A] mb-8 mx-auto shadow-md">
             <Shield className="w-10 h-10" />
           </div>
 
-          <h2 className="text-4xl font-bold mb-6 tracking-tight text-[#2A6B25]">
+          <h2 className="text-4xl font-bold mb-6 tracking-tight text-[#2F4A10]">
             Institution Registration
           </h2>
 
-          <p className="text-xl text-white/85 leading-relaxed mb-12">
+          <p className="text-xl text-slate-700 leading-relaxed mb-12">
             Create your college admin account to set up and manage your
             institution on LMS ACROTYX Space.
           </p>
@@ -111,17 +109,17 @@ export default function AdminRegisterPage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="bg-white/80 border border-white/20 rounded-2xl p-4 shadow-sm backdrop-blur-sm"
+                className="bg-white border border-[#C6E870] rounded-2xl p-4 shadow-sm"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <CheckCircle2 className="w-4 h-4 text-[#2A6B25]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#4A6B1A]" />
 
-                  <span className="font-bold text-white text-sm">
+                  <span className="font-bold text-[#2F4A10] text-sm">
                     {item.title}
                   </span>
                 </div>
 
-                <p className="text-xs text-white/70">
+                <p className="text-xs text-slate-600">
                   {item.desc}
                 </p>
               </div>
@@ -137,9 +135,9 @@ export default function AdminRegisterPage() {
             <Link href="/" className="mb-6">
               <div className="flex justify-center">
                 <img
-                  src="/agree-logo.jpg"
-                  alt="Logo"
-                  className="h-10 w-auto object-contain drop-shadow-md"
+                  src="/SOA_logo.jpeg"
+                  alt="School of Agriculture"
+                  className="h-16 w-16 rounded-full object-contain border border-[#C6E870] bg-white shadow-sm"
                 />
               </div>
             </Link>
@@ -148,20 +146,20 @@ export default function AdminRegisterPage() {
               Institution Registration
             </h1>
 
-            <p className="text-slate-500 mt-2">
+            <p className="text-slate-600 mt-2">
               Create your college admin account
             </p>
           </div>
 
           {success ? (
-            <div className="bg-[#70A73C] border border-white/25 rounded-2xl p-6 text-center">
-              <CheckCircle2 className="w-12 h-12 text-[#2A6B25] mx-auto mb-3" />
+            <div className="bg-[#EAF9C8] border border-[#C6E870] rounded-2xl p-6 text-center">
+              <CheckCircle2 className="w-12 h-12 text-[#4A6B1A] mx-auto mb-3" />
 
-              <p className="text-[#2A6B25] font-bold text-lg">
+              <p className="text-[#2F4A10] font-bold text-lg">
                 Admin account created!
               </p>
 
-              <p className="text-[#2A6B25]/80 text-sm mt-1">
+              <p className="text-slate-700 text-sm mt-1">
                 Redirecting to login in 2 seconds...
               </p>
             </div>
@@ -184,7 +182,7 @@ export default function AdminRegisterPage() {
                 </label>
 
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2A6B25] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <User className="w-5 h-5" />
                   </div>
 
@@ -193,7 +191,7 @@ export default function AdminRegisterPage() {
                     required
                     value={form.name}
                     onChange={set("name")}
-                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-4 focus:ring-[#2A6B25]/15 focus:border-[#2A6B25] transition-all outline-none"
+                    className="block w-full pl-11 pr-4 py-3 bg-white border border-[#C6E870] rounded-xl text-slate-900 focus:ring-4 focus:ring-[#4A6B1A]/10 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="Dr. Jane Smith"
                   />
                 </div>
@@ -206,7 +204,7 @@ export default function AdminRegisterPage() {
                 </label>
 
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2A6B25] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <Mail className="w-5 h-5" />
                   </div>
 
@@ -215,7 +213,7 @@ export default function AdminRegisterPage() {
                     required
                     value={form.email}
                     onChange={set("email")}
-                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-4 focus:ring-[#2A6B25]/15 focus:border-[#2A6B25] transition-all outline-none"
+                    className="block w-full pl-11 pr-4 py-3 bg-white border border-[#C6E870] rounded-xl text-slate-900 focus:ring-4 focus:ring-[#4A6B1A]/10 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="admin@college.edu"
                   />
                 </div>
@@ -228,7 +226,7 @@ export default function AdminRegisterPage() {
                 </label>
 
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2A6B25] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <Building2 className="w-5 h-5" />
                   </div>
 
@@ -237,12 +235,12 @@ export default function AdminRegisterPage() {
                     required
                     value={form.tenantId}
                     onChange={set("tenantId")}
-                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-4 focus:ring-[#2A6B25]/15 focus:border-[#2A6B25] transition-all outline-none"
+                    className="block w-full pl-11 pr-4 py-3 bg-white border border-[#C6E870] rounded-xl text-slate-900 focus:ring-4 focus:ring-[#4A6B1A]/10 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="e.g. ncbae"
                   />
                 </div>
 
-                <p className="text-xs text-slate-400 ml-1">
+                <p className="text-xs text-slate-500 ml-1">
                   This code will be used by all your teachers and students to
                   register
                 </p>
@@ -257,7 +255,7 @@ export default function AdminRegisterPage() {
                   </label>
 
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2A6B25] transition-colors">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                       <Lock className="w-5 h-5" />
                     </div>
 
@@ -267,7 +265,7 @@ export default function AdminRegisterPage() {
                       minLength={8}
                       value={form.password}
                       onChange={set("password")}
-                      className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-4 focus:ring-[#2A6B25]/15 focus:border-[#2A6B25] transition-all outline-none"
+                      className="block w-full pl-11 pr-4 py-3 bg-white border border-[#C6E870] rounded-xl text-slate-900 focus:ring-4 focus:ring-[#4A6B1A]/10 focus:border-[#4A6B1A] transition-all outline-none"
                       placeholder="Min 8 chars"
                     />
                   </div>
@@ -280,7 +278,7 @@ export default function AdminRegisterPage() {
                   </label>
 
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2A6B25] transition-colors">
+                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                       <Lock className="w-5 h-5" />
                     </div>
 
@@ -289,7 +287,7 @@ export default function AdminRegisterPage() {
                       required
                       value={form.confirmPassword}
                       onChange={set("confirmPassword")}
-                      className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-4 focus:ring-[#2A6B25]/15 focus:border-[#2A6B25] transition-all outline-none"
+                      className="block w-full pl-11 pr-4 py-3 bg-white border border-[#C6E870] rounded-xl text-slate-900 focus:ring-4 focus:ring-[#4A6B1A]/10 focus:border-[#4A6B1A] transition-all outline-none"
                       placeholder="Repeat"
                     />
                   </div>
@@ -303,7 +301,7 @@ export default function AdminRegisterPage() {
                 </label>
 
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2A6B25] transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <Key className="w-5 h-5" />
                   </div>
 
@@ -312,12 +310,12 @@ export default function AdminRegisterPage() {
                     required
                     value={form.secretKey}
                     onChange={set("secretKey")}
-                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-4 focus:ring-[#2A6B25]/15 focus:border-[#2A6B25] transition-all outline-none"
+                    className="block w-full pl-11 pr-4 py-3 bg-white border border-[#C6E870] rounded-xl text-slate-900 focus:ring-4 focus:ring-[#4A6B1A]/10 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="••••••••••••"
                   />
                 </div>
 
-                <p className="text-xs text-slate-400 ml-1">
+                <p className="text-xs text-slate-500 ml-1">
                   Provided by the platform administrator
                 </p>
               </div>
@@ -327,7 +325,7 @@ export default function AdminRegisterPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex justify-center items-center gap-2 py-4 px-4 bg-[#2A6B25] text-white rounded-xl font-bold hover:bg-[#21541D] transition-all shadow-lg shadow-[#2A6B25]/20 disabled:opacity-50 disabled:shadow-none group"
+                  className="w-full flex justify-center items-center gap-2 py-4 px-4 bg-[#FFC31F] text-[#1A1A1A] rounded-xl font-bold hover:bg-[#F0B000] transition-all shadow-lg shadow-[#FFC31F]/30 disabled:opacity-50 disabled:shadow-none group"
                 >
                   {loading ? (
                     <>
@@ -346,11 +344,11 @@ export default function AdminRegisterPage() {
           )}
 
           <div className="mt-8 text-center space-y-3">
-            <p className="text-sm text-slate-500 font-medium">
+            <p className="text-sm text-slate-600 font-medium">
               Already registered?{" "}
               <Link
                 href="/login"
-                className="text-[#2A6B25] font-bold hover:text-[#21541D] transition-colors hover:underline underline-offset-4"
+                className="text-[#4A6B1A] font-bold hover:text-[#2F4A10] transition-colors hover:underline underline-offset-4"
               >
                 Sign in
               </Link>

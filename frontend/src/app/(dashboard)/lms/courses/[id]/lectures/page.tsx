@@ -275,7 +275,7 @@ export default function CourseVideoLecturesPage({
   const activeYtId = activeLecture ? activeLecture.youtubeVideoId || extractYouTubeId(activeLecture.videoUrl) : "";
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
+    <div className="min-h-screen bg-[#EAF9C8]/30 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         
         {/* Top Header Section */}
@@ -283,7 +283,7 @@ export default function CourseVideoLecturesPage({
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <Link
               href={`/lms/courses/${courseId}`}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-xl shadow-md hover:bg-green-700 transition-all group active:scale-[0.98] shadow-green-500/20"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#C6E870] text-[#2F4A10] text-sm font-bold rounded-xl shadow-sm hover:bg-[#EAF9C8] transition-all group active:scale-[0.98]"
             >
               <ChevronLeft className="w-4 h-4 transform group-hover:-translate-x-0.5 transition-transform" />
               Back to Course
@@ -292,7 +292,7 @@ export default function CourseVideoLecturesPage({
             {isTeacherOrAdmin && (
               <button
                 onClick={handleOpenCreateModal}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-lg shadow-green-500/20 active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-sm font-bold rounded-xl shadow-md hover:shadow-lg active:scale-[0.98] transition-all"
               >
                 <Plus className="w-4 h-4" />
                 Add Video Lecture
@@ -300,29 +300,29 @@ export default function CourseVideoLecturesPage({
             )}
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#C6E870] pb-4">
             <div>
               <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
                 {currentCourse?.title ? `${currentCourse.title} - Video Lectures` : "Course Video Lectures"}
               </h1>
-              <p className="text-slate-500 mt-1 text-[15px]">
+              <p className="text-slate-600 mt-1 text-[15px]">
                 Watch video lectures, tutorials, and track your learning progress.
               </p>
             </div>
 
             {/* Clean Stats Badges */}
             <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-slate-200 rounded-xl text-slate-700 text-xs font-semibold shadow-sm">
-                <Film className="w-4 h-4 text-green-600" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-[#C6E870] rounded-xl text-slate-700 text-xs font-semibold shadow-sm">
+                <Film className="w-4 h-4 text-[#4A6B1A]" />
                 <span>{lectures.length} Lectures</span>
               </div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-slate-200 rounded-xl text-slate-700 text-xs font-semibold shadow-sm">
-                <Clock className="w-4 h-4 text-green-600" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-[#C6E870] rounded-xl text-slate-700 text-xs font-semibold shadow-sm">
+                <Clock className="w-4 h-4 text-[#4A6B1A]" />
                 <span>{totalDurationMinutes} mins</span>
               </div>
               {!isTeacherOrAdmin && lectures.length > 0 && (
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-bold shadow-sm">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#EAF9C8] border border-[#C6E870] rounded-xl text-[#2F4A10] text-xs font-bold shadow-sm">
+                  <CheckCircle2 className="w-4 h-4 text-[#4A6B1A]" />
                   <span>{progressPercent}% Done</span>
                 </div>
               )}
@@ -336,12 +336,12 @@ export default function CourseVideoLecturesPage({
             <Loader size="lg" text="Loading video lectures..." />
           </div>
         ) : lectures.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center flex flex-col items-center justify-center shadow-sm">
-            <div className="w-20 h-20 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 mb-4 shadow-inner">
+          <div className="bg-white rounded-3xl border border-[#C6E870] p-12 text-center flex flex-col items-center justify-center shadow-sm">
+            <div className="w-20 h-20 bg-[#EAF9C8] rounded-2xl flex items-center justify-center text-[#4A6B1A] mb-4 border border-[#C6E870]">
               <Video className="w-10 h-10" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 mb-2">No Video Lectures Added Yet</h3>
-            <p className="text-slate-500 text-sm max-w-md mb-6">
+            <p className="text-slate-600 text-sm max-w-md mb-6">
               {isTeacherOrAdmin
                 ? "Upload or embed your first YouTube video lecture (listed or unlisted) for this course to help students study visually."
                 : "Your instructor hasn't uploaded any video lectures for this major yet. Check back soon!"}
@@ -349,7 +349,7 @@ export default function CourseVideoLecturesPage({
             {isTeacherOrAdmin && (
               <button
                 onClick={handleOpenCreateModal}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg shadow-green-500/20 transition-all active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition-all active:scale-[0.98]"
               >
                 <Plus className="w-4 h-4" />
                 Add First Video Lecture
@@ -365,7 +365,7 @@ export default function CourseVideoLecturesPage({
               {/* Left Column: Player & Active Lecture Details (8 cols) */}
               <div className="lg:col-span-8 space-y-6">
                 {activeLecture ? (
-                  <div className="bg-white rounded-3xl border border-slate-200/80 shadow-md overflow-hidden transition-all">
+                  <div className="bg-white rounded-3xl border border-[#C6E870] shadow-md overflow-hidden transition-all">
                     {/* Video Player Container (16:9 Aspect Ratio) */}
                     <div className="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden">
                       {activeYtId ? (
@@ -387,13 +387,13 @@ export default function CourseVideoLecturesPage({
                         </video>
                       ) : (
                         <div className="p-8 text-center text-white space-y-4">
-                          <Play className="w-16 h-16 text-green-400 mx-auto opacity-80" />
+                          <Play className="w-16 h-16 text-[#FFC31F] mx-auto opacity-80" />
                           <p className="text-sm font-semibold">{activeLecture.title}</p>
                           <a
                             href={activeLecture.videoUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white rounded-xl text-xs font-bold hover:bg-green-700 transition-all shadow-md"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFC31F] text-[#1A1A1A] rounded-xl text-xs font-bold hover:bg-[#F0B000] transition-all shadow-md"
                           >
                             <ExternalLink className="w-4 h-4" />
                             Open Video in New Tab
@@ -403,19 +403,19 @@ export default function CourseVideoLecturesPage({
                     </div>
 
                     {/* Player Controls Bar */}
-                    <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-4">
+                    <div className="p-6 border-b border-[#C6E870]/60 bg-[#EAF9C8]/40 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={handlePrevLecture}
                           disabled={activeIndex <= 0}
-                          className="px-3.5 py-2 bg-white border border-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold rounded-xl hover:bg-slate-100 transition-all shadow-sm"
+                          className="px-3.5 py-2 bg-white border border-[#C6E870] text-[#2F4A10] disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold rounded-xl hover:bg-[#EAF9C8] transition-all shadow-sm"
                         >
                           ◀ Previous
                         </button>
                         <button
                           onClick={handleNextLecture}
                           disabled={activeIndex >= filteredLectures.length - 1}
-                          className="px-3.5 py-2 bg-white border border-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold rounded-xl hover:bg-slate-100 transition-all shadow-sm"
+                          className="px-3.5 py-2 bg-white border border-[#C6E870] text-[#2F4A10] disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold rounded-xl hover:bg-[#EAF9C8] transition-all shadow-sm"
                         >
                           Next ▶
                         </button>
@@ -427,8 +427,8 @@ export default function CourseVideoLecturesPage({
                           disabled={isTogglingProgress}
                           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-[0.98] ${
                             activeLecture.isCompleted
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
-                              : "bg-green-600 text-white hover:bg-green-700 shadow-green-500/20"
+                              ? "bg-[#EAF9C8] text-[#2F4A10] border border-[#C6E870] hover:bg-[#C6E870]"
+                              : "bg-[#FFC31F] text-[#1A1A1A] hover:bg-[#F0B000]"
                           }`}
                         >
                           <CheckCircle2 className="w-4 h-4" />
@@ -440,14 +440,14 @@ export default function CourseVideoLecturesPage({
                         <div className="flex items-center gap-2">
                           <button
                             onClick={(e) => handleOpenEditModal(activeLecture, e)}
-                            className="p-2 text-slate-600 hover:text-green-600 bg-white border border-slate-200 rounded-xl hover:bg-green-50 transition-all"
+                            className="p-2 text-slate-600 hover:text-[#4A6B1A] bg-white border border-[#C6E870] rounded-xl hover:bg-[#EAF9C8] transition-all"
                             title="Edit Video Lecture"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={(e) => handleDeleteLecture(activeLecture._id, e)}
-                            className="p-2 text-slate-600 hover:text-red-600 bg-white border border-slate-200 rounded-xl hover:bg-red-50 transition-all"
+                            className="p-2 text-slate-600 hover:text-red-600 bg-white border border-[#C6E870] rounded-xl hover:bg-red-50 transition-all"
                             title="Delete Video Lecture"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -460,11 +460,11 @@ export default function CourseVideoLecturesPage({
                     <div className="p-6 sm:p-8 space-y-6">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 mb-2">
-                          <span className="px-2.5 py-1 bg-green-50 text-green-700 font-bold text-xs rounded-lg border border-green-200">
+                          <span className="px-2.5 py-1 bg-[#EAF9C8] text-[#2F4A10] font-bold text-xs rounded-lg border border-[#C6E870]">
                             {activeLecture.moduleName || "General Topic"}
                           </span>
                           {activeLecture.durationMinutes ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
                               <Clock className="w-3.5 h-3.5" />
                               {activeLecture.durationMinutes} minutes
                             </span>
@@ -482,9 +482,9 @@ export default function CourseVideoLecturesPage({
 
                       {/* Lecture Notes Section */}
                       {activeLecture.notes && (
-                        <div className="p-5 bg-amber-50/60 rounded-2xl border border-amber-200/80">
-                          <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5 mb-2">
-                            <BookOpen className="w-4 h-4 text-amber-700" />
+                        <div className="p-5 bg-white rounded-2xl border border-[#FFC31F]">
+                          <h4 className="text-xs font-bold text-[#2F4A10] uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                            <BookOpen className="w-4 h-4 text-[#4A6B1A]" />
                             Key Lecture Notes & Takeaways
                           </h4>
                           <div className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">
@@ -497,7 +497,7 @@ export default function CourseVideoLecturesPage({
                       {activeLecture.resources && activeLecture.resources.length > 0 && (
                         <div>
                           <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                            <FileText className="w-4 h-4 text-green-600" />
+                            <FileText className="w-4 h-4 text-[#4A6B1A]" />
                             Lecture Materials & Downloads
                           </h4>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -507,15 +507,15 @@ export default function CourseVideoLecturesPage({
                                 href={res.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center justify-between p-3.5 bg-slate-50 hover:bg-green-50 border border-slate-200 hover:border-green-300 rounded-xl transition-all group"
+                                className="flex items-center justify-between p-3.5 bg-white hover:bg-[#EAF9C8] border border-[#C6E870] hover:border-[#4A6B1A] rounded-xl transition-all group"
                               >
                                 <div className="flex items-center gap-2.5 min-w-0">
-                                  <FileText className="w-4 h-4 text-slate-400 group-hover:text-green-600 shrink-0" />
-                                  <span className="text-sm font-semibold text-slate-800 group-hover:text-green-600 truncate">
+                                  <FileText className="w-4 h-4 text-slate-500 group-hover:text-[#4A6B1A] shrink-0" />
+                                  <span className="text-sm font-semibold text-slate-800 group-hover:text-[#4A6B1A] truncate">
                                     {res.title}
                                   </span>
                                 </div>
-                                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-green-600 shrink-0" />
+                                <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-[#4A6B1A] shrink-0" />
                               </a>
                             ))}
                           </div>
@@ -528,15 +528,15 @@ export default function CourseVideoLecturesPage({
 
               {/* Right Column: Lecture Playlist & Module List (4 cols) */}
               <div className="lg:col-span-4 space-y-4">
-                <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4 sticky top-6">
+                <div className="bg-white rounded-3xl border border-[#C6E870] shadow-sm p-6 space-y-4 sticky top-6">
                   {/* Playlist Header */}
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                  <div className="flex items-center justify-between border-b border-[#C6E870]/60 pb-4">
                     <div>
                       <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
-                        <Layers className="w-5 h-5 text-green-600" />
+                        <Layers className="w-5 h-5 text-[#4A6B1A]" />
                         Course Playlist
                       </h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5">
                         {filteredLectures.length} of {lectures.length} lectures
                       </p>
                     </div>
@@ -550,7 +550,7 @@ export default function CourseVideoLecturesPage({
                       placeholder="Search lectures or topics..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none transition-all"
+                      className="w-full pl-9 pr-4 py-2 bg-white border border-[#C6E870] rounded-xl text-xs focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all"
                     />
                   </div>
 
@@ -563,8 +563,8 @@ export default function CourseVideoLecturesPage({
                           onClick={() => setSelectedModule(mod)}
                           className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                             selectedModule === mod
-                              ? "bg-green-600 text-white shadow-sm"
-                              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                              ? "bg-[#4A6B1A] text-white shadow-sm"
+                              : "bg-white border border-[#C6E870] text-[#2F4A10] hover:bg-[#EAF9C8]"
                           }`}
                         >
                           {mod}
@@ -576,7 +576,7 @@ export default function CourseVideoLecturesPage({
                   {/* Lecture Playlist Items */}
                   <div className="space-y-2.5 max-h-[580px] overflow-y-auto pr-1">
                     {filteredLectures.length === 0 ? (
-                      <div className="p-6 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-slate-500 text-xs font-medium">
+                      <div className="p-6 text-center bg-[#EAF9C8]/40 rounded-2xl border border-dashed border-[#C6E870] text-slate-600 text-xs font-medium">
                         No lectures match your search or filter.
                       </div>
                     ) : (
@@ -593,8 +593,8 @@ export default function CourseVideoLecturesPage({
                             onClick={() => setActiveLecture(lec)}
                             className={`group relative p-3 rounded-2xl border transition-all cursor-pointer flex gap-3 items-center ${
                               isActive
-                                ? "bg-green-50/70 border-green-300 ring-2 ring-green-500/20 shadow-sm"
-                                : "bg-white hover:bg-slate-50 border-slate-200/80"
+                                ? "bg-[#EAF9C8]/60 border-[#4A6B1A] ring-2 ring-[#4A6B1A]/20 shadow-sm"
+                                : "bg-white hover:bg-[#EAF9C8]/30 border-[#C6E870]"
                             }`}
                           >
                             {/* Thumbnail */}
@@ -605,7 +605,7 @@ export default function CourseVideoLecturesPage({
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                               />
                               <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                                <Play className={`w-5 h-5 ${isActive ? "text-green-400" : "text-white"}`} />
+                                <Play className={`w-5 h-5 ${isActive ? "text-[#FFC31F]" : "text-white"}`} />
                               </div>
                               {lec.durationMinutes ? (
                                 <span className="absolute bottom-1 right-1 bg-black/80 text-white text-[9px] font-bold px-1 rounded">
@@ -616,14 +616,14 @@ export default function CourseVideoLecturesPage({
 
                             {/* Title & Metadata */}
                             <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-1 text-[10px] font-bold text-green-600 uppercase tracking-tight">
+                              <div className="flex items-center gap-1 text-[10px] font-bold text-[#4A6B1A] uppercase tracking-tight">
                                 <span>#{idx + 1}</span>
                                 <span>•</span>
                                 <span className="truncate">{lec.moduleName || "General"}</span>
                               </div>
                               <h4
                                 className={`text-xs font-bold mt-0.5 line-clamp-1 transition-colors ${
-                                  isActive ? "text-green-950 font-bold" : "text-slate-800 group-hover:text-green-600"
+                                  isActive ? "text-[#2F4A10] font-bold" : "text-slate-800 group-hover:text-[#4A6B1A]"
                                 }`}
                               >
                                 {lec.title}
@@ -632,11 +632,11 @@ export default function CourseVideoLecturesPage({
                               {/* Completion indicator */}
                               <div className="mt-1.5 flex items-center gap-1.5">
                                 {lec.isCompleted ? (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
+                                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2F4A10] bg-[#EAF9C8] px-1.5 py-0.5 rounded-md">
                                     <Check className="w-3 h-3" /> Watched
                                   </span>
                                 ) : (
-                                  <span className="text-[10px] font-medium text-slate-400">
+                                  <span className="text-[10px] font-medium text-slate-600">
                                     Not watched
                                   </span>
                                 )}
@@ -648,7 +648,7 @@ export default function CourseVideoLecturesPage({
                               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                                 <button
                                   onClick={(e) => handleOpenEditModal(lec, e)}
-                                  className="p-1 text-slate-500 hover:text-green-600 rounded"
+                                  className="p-1 text-slate-500 hover:text-[#4A6B1A] rounded"
                                   title="Edit"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
@@ -675,13 +675,13 @@ export default function CourseVideoLecturesPage({
 
         {/* Create / Edit Video Lecture Modal */}
         {showModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-            <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+            <div className="bg-white rounded-3xl max-w-2xl w-full shadow-xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200 border border-[#C6E870]">
               
               {/* Modal Header */}
-              <div className="bg-green-600 px-6 py-4 flex items-center justify-between text-white">
+              <div className="bg-[#4A6B1A] px-6 py-4 flex items-center justify-between text-white">
                 <div className="flex items-center gap-2.5">
-                  <Video className="w-5 h-5 text-green-200" />
+                  <Video className="w-5 h-5 text-[#EAF9C8]" />
                   <h3 className="font-bold text-lg">
                     {editingLecture ? "Edit Video Lecture" : "Add New Video Lecture"}
                   </h3>
@@ -706,7 +706,7 @@ export default function CourseVideoLecturesPage({
                     placeholder="e.g. Introduction to Integrated Pest Management"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none"
                   />
                 </div>
 
@@ -720,7 +720,7 @@ export default function CourseVideoLecturesPage({
                       placeholder="e.g. Module 1: Crop Ecology"
                       value={formData.moduleName}
                       onChange={(e) => setFormData({ ...formData, moduleName: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                      className="w-full px-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none"
                     />
                   </div>
                   <div>
@@ -733,7 +733,7 @@ export default function CourseVideoLecturesPage({
                       placeholder="20"
                       value={formData.durationMinutes}
                       onChange={(e) => setFormData({ ...formData, durationMinutes: parseInt(e.target.value) || 0 })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                      className="w-full px-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none"
                     />
                   </div>
                 </div>
@@ -748,18 +748,18 @@ export default function CourseVideoLecturesPage({
                     placeholder="e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ (Listed / Unlisted links supported)"
                     value={formData.videoUrl}
                     onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none"
                   />
                   {formData.videoUrl && extractYouTubeId(formData.videoUrl) && (
-                    <div className="mt-2.5 p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex items-center gap-3">
+                    <div className="mt-2.5 p-3 bg-[#EAF9C8] rounded-xl border border-[#C6E870] flex items-center gap-3">
                       <img
                         src={`https://img.youtube.com/vi/${extractYouTubeId(formData.videoUrl)}/default.jpg`}
                         alt="Preview"
                         className="w-14 h-10 object-cover rounded-lg"
                       />
-                      <div className="text-xs text-emerald-800">
+                      <div className="text-xs text-[#2F4A10]">
                         <span className="font-bold">✓ YouTube Video Detected!</span>
-                        <p className="text-[11px] text-emerald-600 font-mono mt-0.5">ID: {extractYouTubeId(formData.videoUrl)}</p>
+                        <p className="text-[11px] text-[#3A5614] font-mono mt-0.5">ID: {extractYouTubeId(formData.videoUrl)}</p>
                       </div>
                     </div>
                   )}
@@ -774,7 +774,7 @@ export default function CourseVideoLecturesPage({
                     placeholder="Brief description of what is covered in this video lecture..."
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none"
                   ></textarea>
                 </div>
 
@@ -787,7 +787,7 @@ export default function CourseVideoLecturesPage({
                     placeholder="Add bullet points or key takeaways for students to study alongside the video..."
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none"
                   ></textarea>
                 </div>
 
@@ -802,19 +802,19 @@ export default function CourseVideoLecturesPage({
                       placeholder="Resource Title (e.g. Lecture Slides PDF)"
                       value={newResource.title}
                       onChange={(e) => setNewResource({ ...newResource, title: e.target.value })}
-                      className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                      className="flex-1 px-3 py-2 bg-white border border-[#C6E870] rounded-xl text-xs outline-none focus:border-[#4A6B1A]"
                     />
                     <input
                       type="text"
                       placeholder="URL (https://...)"
                       value={newResource.url}
                       onChange={(e) => setNewResource({ ...newResource, url: e.target.value })}
-                      className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                      className="flex-1 px-3 py-2 bg-white border border-[#C6E870] rounded-xl text-xs outline-none focus:border-[#4A6B1A]"
                     />
                     <button
                       type="button"
                       onClick={handleAddResource}
-                      className="px-3 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-black"
+                      className="px-3 py-2 bg-[#4A6B1A] text-white rounded-xl text-xs font-bold hover:bg-[#2F4A10]"
                     >
                       Add
                     </button>
@@ -823,7 +823,7 @@ export default function CourseVideoLecturesPage({
                   {formData.resources.length > 0 && (
                     <div className="space-y-1.5 mt-2">
                       {formData.resources.map((res, i) => (
-                        <div key={i} className="flex items-center justify-between p-2 bg-slate-100 rounded-lg text-xs">
+                        <div key={i} className="flex items-center justify-between p-2 bg-[#EAF9C8] rounded-lg text-xs">
                           <span className="font-semibold text-slate-800">{res.title}</span>
                           <button
                             type="button"
@@ -839,18 +839,18 @@ export default function CourseVideoLecturesPage({
                 </div>
 
                 {/* Modal Footer */}
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                <div className="pt-4 border-t border-[#C6E870]/60 flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="px-5 py-2.5 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                    className="px-5 py-2.5 border border-[#C6E870] rounded-xl text-sm font-semibold text-[#2F4A10] hover:bg-[#EAF9C8]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="px-6 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-bold shadow-md hover:shadow-lg shadow-green-500/20 disabled:opacity-50 transition-all active:scale-[0.98]"
+                    className="px-6 py-2.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] rounded-xl text-sm font-bold shadow-md hover:shadow-lg disabled:opacity-50 transition-all active:scale-[0.98]"
                   >
                     {isSaving ? "Saving..." : editingLecture ? "Update Lecture" : "Save & Publish"}
                   </button>

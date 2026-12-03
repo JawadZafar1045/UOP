@@ -117,22 +117,22 @@ function SignupForm() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex overflow-hidden font-sans">
+    <div className="min-h-screen bg-white flex overflow-hidden font-sans">
       {/* Left Side Feature Banner */}
-      <div className="hidden lg:flex lg:w-5/12 bg-green-700 relative overflow-hidden items-center justify-center p-12">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#14532D] via-[#166534] to-[#14532D]" />
-        <div className="absolute top-0 left-0 w-full h-full opacity-10">
+      <div className="hidden lg:flex lg:w-5/12 bg-[#EAF9C8] relative overflow-hidden items-center justify-center p-12">
+        <div className="absolute inset-0 bg-[#EAF9C8]" />
+        <div className="absolute top-0 left-0 w-full h-full opacity-60">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-green-300 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#C6E870] rounded-full blur-3xl" />
         </div>
-        <div className="relative z-10 max-w-md text-white text-center">
-          <div className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 flex items-center justify-center text-white mb-8 mx-auto shadow-xl">
-            <GraduationCap className="w-10 h-10 text-white" />
+        <div className="relative z-10 max-w-md text-[#2F4A10] text-center">
+          <div className="w-20 h-20 bg-white rounded-3xl border border-[#C6E870] flex items-center justify-center text-[#4A6B1A] mb-8 mx-auto shadow-md">
+            <GraduationCap className="w-10 h-10 text-[#4A6B1A]" />
           </div>
           <h2 className="text-3xl font-black mb-4 tracking-tight leading-snug">
             School of Agriculture
           </h2>
-          <p className="text-base text-green-100/90 leading-relaxed mb-8">
+          <p className="text-base text-slate-700 leading-relaxed mb-8">
             PPSC Competitive Exam & Agriculture Specialization Portal. Complete your admission form to request student enrollment.
           </p>
 
@@ -144,12 +144,12 @@ function SignupForm() {
               { title: "Mock Tests & Quizzes", desc: "Timed evaluations with instant performance feedback" },
               { title: "Verified Credentials", desc: "Admin verified enrollment & academic transcript tracking" }
             ].map((item, i) => (
-              <div key={i} className="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-sm">
+              <div key={i} className="bg-white border border-[#C6E870] rounded-2xl p-3.5 shadow-sm">
                 <div className="flex items-center gap-2 mb-0.5">
-                  <CheckCircle2 className="w-4 h-4 text-green-300 shrink-0" />
-                  <span className="font-bold text-white text-xs">{item.title}</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#4A6B1A] shrink-0" />
+                  <span className="font-bold text-[#2F4A10] text-xs">{item.title}</span>
                 </div>
-                <p className="text-[11px] text-green-100/80 pl-6">{item.desc}</p>
+                <p className="text-[11px] text-slate-600 pl-6">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -161,12 +161,12 @@ function SignupForm() {
         <div className="w-full max-w-xl py-8">
           <div className="flex flex-col items-center mb-8 text-center">
             <Link href="/" className="mb-4 hover:opacity-90 transition-opacity">
-              <img src="/agree-logo.jpg" alt="Logo" className="h-12 w-auto object-contain drop-shadow-sm" />
+              <img src="/SOA_logo.jpeg" alt="School of Agriculture" className="h-16 w-16 rounded-full object-contain border border-[#C6E870] bg-white shadow-sm" />
             </Link>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Student Admission & Registration
             </h1>
-            <p className="text-slate-500 text-sm mt-1.5 max-w-md">
+            <p className="text-slate-600 text-sm mt-1.5 max-w-md">
               Fill in your details below and select your target program track to apply.
             </p>
           </div>
@@ -182,7 +182,7 @@ function SignupForm() {
             {/* Program Track (Essential Field with Dropdown) */}
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-slate-800 uppercase tracking-wider ml-1 flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-green-700" />
+                <BookOpen className="w-3.5 h-3.5 text-[#4A6B1A]" />
                 Select Program Track *
               </label>
               <div className="relative group">
@@ -190,7 +190,7 @@ function SignupForm() {
                   required
                   value={programId}
                   onChange={(e) => setProgramId(e.target.value)}
-                  className="block w-full px-4 py-3 bg-green-50/60 border-2 border-green-200 rounded-xl text-slate-900 text-sm font-semibold focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none appearance-none cursor-pointer"
+                  className="block w-full px-4 py-3 bg-[#EAF9C8]/60 border-2 border-[#C6E870] rounded-xl text-slate-900 text-sm font-semibold focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] focus:bg-white transition-all outline-none appearance-none cursor-pointer"
                 >
                   <option value="">
                     {isProgramsLoading
@@ -205,7 +205,7 @@ function SignupForm() {
                     </option>
                   ))}
                 </select>
-                <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-green-800">
+                <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[#3A5614]">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                   </svg>
@@ -220,7 +220,7 @@ function SignupForm() {
                   Full Name *
                 </label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-green-700 transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <User className="w-4.5 h-4.5" />
                   </div>
                   <input
@@ -228,7 +228,7 @@ function SignupForm() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="e.g. Muhammad Ali"
                   />
                 </div>
@@ -239,7 +239,7 @@ function SignupForm() {
                   WhatsApp Number *
                 </label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-green-700 transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <Phone className="w-4.5 h-4.5" />
                   </div>
                   <input
@@ -247,7 +247,7 @@ function SignupForm() {
                     required
                     value={whatsappNumber}
                     onChange={(e) => setWhatsappNumber(e.target.value)}
-                    className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="e.g. 03001234567"
                   />
                 </div>
@@ -261,7 +261,7 @@ function SignupForm() {
                   Email Address *
                 </label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-green-700 transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <Mail className="w-4.5 h-4.5" />
                   </div>
                   <input
@@ -269,7 +269,7 @@ function SignupForm() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="e.g. ali@example.com"
                   />
                 </div>
@@ -280,7 +280,7 @@ function SignupForm() {
                   District *
                 </label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-green-700 transition-colors">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                     <MapPin className="w-4.5 h-4.5" />
                   </div>
                   <input
@@ -288,7 +288,7 @@ function SignupForm() {
                     required
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none"
+                    className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none"
                     placeholder="e.g. Faisalabad / Multan / Lahore"
                   />
                 </div>
@@ -301,7 +301,7 @@ function SignupForm() {
                 Degree / Qualification *
               </label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-green-700 transition-colors">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                   <GraduationCap className="w-4.5 h-4.5" />
                 </div>
                 <input
@@ -309,7 +309,7 @@ function SignupForm() {
                   required
                   value={degreeQualification}
                   onChange={(e) => setDegreeQualification(e.target.value)}
-                  className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none"
+                  className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none"
                   placeholder="e.g. B.Sc (Hons) Agriculture / M.Sc Entomology"
                 />
               </div>
@@ -321,13 +321,13 @@ function SignupForm() {
                 Work Experience *
               </label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-green-700 transition-colors">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                   <Briefcase className="w-4.5 h-4.5" />
                 </div>
                 <select
                   value={workExperience}
                   onChange={(e) => setWorkExperience(e.target.value)}
-                  className="block w-full pl-10 pr-8 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none appearance-none cursor-pointer"
+                  className="block w-full pl-10 pr-8 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none appearance-none cursor-pointer"
                 >
                   {WORK_EXPERIENCE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
@@ -347,13 +347,13 @@ function SignupForm() {
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                   Current Job Title (if employed)
                 </label>
-                <span className="text-[11px] text-slate-400">Write "N/A" if not employed</span>
+                <span className="text-[11px] text-slate-500">Write "N/A" if not employed</span>
               </div>
               <input
                 type="text"
                 value={currentJobTitle}
                 onChange={(e) => setCurrentJobTitle(e.target.value)}
-                className="block w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none"
+                className="block w-full px-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none"
                 placeholder='e.g. Field Officer / Agronomist or "N/A"'
               />
             </div>
@@ -364,7 +364,7 @@ function SignupForm() {
                 Account Password *
               </label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-green-700 transition-colors">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#4A6B1A] transition-colors">
                   <Lock className="w-4.5 h-4.5" />
                 </div>
                 <input
@@ -373,7 +373,7 @@ function SignupForm() {
                   minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-green-400 focus:border-green-600 focus:bg-white transition-all outline-none"
+                  className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#C6E870] rounded-xl text-slate-900 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] transition-all outline-none"
                   placeholder="Min 6 characters"
                 />
               </div>
@@ -384,7 +384,7 @@ function SignupForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex justify-center items-center gap-2 py-3.5 px-4 bg-green-700 text-white rounded-xl font-bold text-sm hover:bg-green-800 transition-all shadow-md shadow-green-700/20 active:scale-[0.98] disabled:opacity-50 group"
+                className="w-full flex justify-center items-center gap-2 py-3.5 px-4 bg-[#FFC31F] text-[#1A1A1A] rounded-xl font-bold text-sm hover:bg-[#F0B000] transition-all shadow-md shadow-[#FFC31F]/30 active:scale-[0.98] disabled:opacity-50 group"
               >
                 {loading ? (
                   <><Loader size="sm" /> Submitting Application...</>
@@ -399,9 +399,9 @@ function SignupForm() {
           </form>
 
           <div className="mt-6 text-center space-y-2">
-            <p className="text-sm text-slate-500 font-medium">
+            <p className="text-sm text-slate-600 font-medium">
               Already enrolled?{" "}
-              <Link href="/login" className="text-green-700 font-bold hover:text-green-800 transition-colors hover:underline">
+              <Link href="/login" className="text-[#4A6B1A] font-bold hover:text-[#2F4A10] transition-colors hover:underline">
                 Sign in to Student Portal
               </Link>
             </p>
@@ -412,20 +412,20 @@ function SignupForm() {
       {/* Registration Request Sent Popup Modal */}
       {showSuccessModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center relative animate-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#C6E870] text-center relative animate-in zoom-in-95 duration-200">
             {/* Close Button */}
             <button
               onClick={() => {
                 setShowSuccessModal(false);
                 router.push("/login");
               }}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100 transition-colors"
+              className="absolute top-4 right-4 p-2 text-slate-500 hover:text-slate-800 rounded-xl hover:bg-[#EAF9C8] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Icon Banner */}
-            <div className="w-20 h-20 bg-green-50 border border-green-100 rounded-3xl flex items-center justify-center text-green-700 mx-auto mb-5 shadow-inner">
+            <div className="w-20 h-20 bg-[#EAF9C8] border border-[#C6E870] rounded-3xl flex items-center justify-center text-[#4A6B1A] mx-auto mb-5 shadow-inner">
               <Clock className="w-10 h-10 animate-pulse" />
             </div>
 
@@ -440,8 +440,8 @@ function SignupForm() {
             </p>
 
             {/* Highlighted Notice */}
-            <div className="mt-5 p-4 bg-slate-50/80 border border-slate-200/80 rounded-2xl text-left flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-green-700 shrink-0 mt-0.5" />
+            <div className="mt-5 p-4 bg-[#EAF9C8]/50 border border-[#C6E870] rounded-2xl text-left flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-[#4A6B1A] shrink-0 mt-0.5" />
               <div className="text-xs text-slate-600 space-y-1">
                 <p className="font-bold text-slate-800">Admin Approval in Progress</p>
                 <p>
@@ -453,13 +453,13 @@ function SignupForm() {
             <div className="mt-6 flex flex-col gap-2">
               <button
                 onClick={() => router.push("/login")}
-                className="w-full py-3 bg-green-700 hover:bg-green-800 text-white rounded-xl text-sm font-bold shadow-md shadow-green-700/20 transition-all active:scale-[0.98]"
+                className="w-full py-3 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] rounded-xl text-sm font-bold shadow-md shadow-[#FFC31F]/30 transition-all active:scale-[0.98]"
               >
                 Go to Student Login
               </button>
               <Link
                 href="/"
-                className="w-full py-2.5 text-slate-500 hover:text-slate-800 text-xs font-semibold rounded-xl hover:bg-slate-50 transition-colors"
+                className="w-full py-2.5 text-slate-600 hover:text-slate-900 text-xs font-semibold rounded-xl hover:bg-[#EAF9C8] transition-colors"
               >
                 Return to Home Page
               </Link>
@@ -473,7 +473,7 @@ function SignupForm() {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-slate-50"><Loader size="lg" text="Loading form..." /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-white"><Loader size="lg" text="Loading form..." /></div>}>
       <SignupForm />
     </Suspense>
   );

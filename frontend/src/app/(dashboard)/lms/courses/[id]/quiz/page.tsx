@@ -439,7 +439,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
       {/* Header Section */}
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <Link href={`/lms/courses/${courseId}`} className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-xl shadow-md hover:bg-green-700 transition-all group active:scale-[0.98] shadow-green-500/20">
+          <Link href={`/lms/courses/${courseId}`} className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#C6E870] text-[#2F4A10] text-sm font-bold rounded-xl shadow-sm hover:bg-[#EAF9C8] transition-all group active:scale-[0.98]">
             <ChevronLeft className="w-4 h-4 transform group-hover:-translate-x-0.5 transition-transform" />
             Back to Course
           </Link>
@@ -448,14 +448,14 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setShowBulkUploadModal(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md transition-all active:scale-[0.98] shadow-emerald-600/20"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-sm font-bold rounded-xl shadow-md transition-all active:scale-[0.98]"
               >
                 <FileSpreadsheet className="w-4.5 h-4.5" />
                 Import from Excel
               </button>
               <button
                 onClick={openCreateQuizModal}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white text-sm font-bold rounded-xl shadow-md hover:bg-green-700 transition-all active:scale-[0.98] shadow-green-500/20"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFC31F] text-[#1A1A1A] text-sm font-bold rounded-xl shadow-md hover:bg-[#F0B000] transition-all active:scale-[0.98]"
               >
                 <Plus className="w-4.5 h-4.5" />
                 Create Quiz
@@ -466,68 +466,68 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Quizzes</h1>
-          <p className="text-slate-500 mt-1.5 text-[15px]">Assessment and evaluation management for students.</p>
+          <p className="text-slate-600 mt-1.5 text-[15px]">Assessment and evaluation management for students.</p>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50/50 text-red-600 rounded-xl border border-red-100 backdrop-blur-sm">
+        <div className="p-4 bg-red-50/50 text-red-600 rounded-xl border border-red-100 ">
           <p className="text-sm font-medium">{error}</p>
         </div>
       )}
 
       {quizzes.length === 0 ? (
-        <div className="bg-white border border-slate-200/60 rounded-3xl p-16 flex flex-col items-center justify-center text-center shadow-sm">
-          <div className="w-20 h-20 bg-slate-50 rounded-3xl flex items-center justify-center mb-6 shadow-inner">
-            <CheckCircle className="w-10 h-10 text-slate-300" />
+        <div className="bg-white border border-[#C6E870]/60 rounded-3xl p-16 flex flex-col items-center justify-center text-center shadow-sm">
+          <div className="w-20 h-20 bg-[#EAF9C8] rounded-3xl flex items-center justify-center mb-6 shadow-sm">
+            <CheckCircle className="w-10 h-10 text-slate-600" />
           </div>
           <h3 className="text-2xl font-bold text-slate-900 mb-2">No quizzes available</h3>
-          <p className="text-slate-500 text-base max-w-sm leading-relaxed">
+          <p className="text-slate-600 text-base max-w-sm leading-relaxed">
             Assess student knowledge by creating your first quiz for this course.
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {quizzes.map((quiz) => (
-            <div key={quiz._id} className="bg-white rounded-2xl border border-slate-200/60 hover:border-green-200/60 shadow-sm hover:shadow-xl hover:shadow-green-500/5 transition-all duration-300 flex flex-col group p-7 relative">
+            <div key={quiz._id} className="bg-white rounded-2xl border border-[#C6E870] hover:border-[#C6E870] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group p-7 relative">
               {/* Status Badge */}
               <div className="absolute top-7 right-7">
                 <span className={`text-[10px] font-bold tracking-[0.1em] px-3 py-1.5 rounded-full uppercase border ${
-                  quiz.status === 'published' ? 'text-emerald-700 bg-emerald-50 border-emerald-100' :
-                  quiz.status === 'closed' ? 'text-slate-600 bg-slate-50 border-slate-100' :
-                  'text-amber-700 bg-amber-50 border-amber-100'
+                  quiz.status === 'published' ? 'text-[#2F4A10] bg-[#EAF9C8] border-[#C6E870]' :
+                  quiz.status === 'closed' ? 'text-slate-600 bg-[#EAF9C8]/30 border-[#C6E870]/40' :
+                  'text-[#1A1A1A] bg-[#FFC31F] border-[#F0B000]'
                 }`}>
                   {quiz.status}
                 </span>
               </div>
 
               <div className="mb-5">
-                <h3 className="font-bold text-slate-900 text-xl leading-snug mb-3 group-hover:text-green-600 transition-colors">
+                <h3 className="font-bold text-slate-900 text-xl leading-snug mb-3 group-hover:text-[#4A6B1A] transition-colors">
                   {quiz.title}
                 </h3>
-                <p className="text-[15px] text-slate-500 line-clamp-2 leading-relaxed">
+                <p className="text-[15px] text-slate-600 line-clamp-2 leading-relaxed">
                   {quiz.instructions || 'Test your knowledge with this comprehensive assessment.'}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-5 mb-8">
-                <div className="flex items-center gap-2 text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100/60">
-                  <FileText className="w-4 h-4 text-green-400" />
+                <div className="flex items-center gap-2 text-slate-600 bg-[#EAF9C8]/30 px-3 py-1.5 rounded-lg border border-[#C6E870]/60">
+                  <FileText className="w-4 h-4 text-[#4A6B1A]" />
                   <span className="text-xs font-semibold">{quiz.questionCount || 0} Questions</span>
                 </div>
                 {quiz.timeLimit && (
-                  <div className="flex items-center gap-2 text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100/60">
-                    <Clock className="w-4 h-4 text-green-400" />
+                  <div className="flex items-center gap-2 text-slate-600 bg-[#EAF9C8]/30 px-3 py-1.5 rounded-lg border border-[#C6E870]/60">
+                    <Clock className="w-4 h-4 text-[#4A6B1A]" />
                     <span className="text-xs font-semibold">{quiz.timeLimit} mins</span>
                   </div>
                 )}
-                <div className="flex items-center gap-2 text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100/60">
-                  <Award className="w-4 h-4 text-green-400" />
+                <div className="flex items-center gap-2 text-slate-600 bg-[#EAF9C8]/30 px-3 py-1.5 rounded-lg border border-[#C6E870]/60">
+                  <Award className="w-4 h-4 text-[#4A6B1A]" />
                   <span className="text-xs font-semibold">Pass: {quiz.passMark}%</span>
                 </div>
                 {quiz.enableNegativeMarking && (
-                  <div className="flex items-center gap-1.5 text-amber-700 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-100">
-                    <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                  <div className="flex items-center gap-1.5 text-[#1A1A1A] bg-[#FFC31F] px-3 py-1.5 rounded-lg border border-[#F0B000]">
+                    <span className="w-2 h-2 rounded-full bg-[#FFC31F]0 animate-pulse"></span>
                     <span className="text-xs font-bold">PPSC: +{quiz.correctMark || 1} / -{quiz.negativeMark || 0.25}</span>
                   </div>
                 )}
@@ -547,14 +547,14 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             } catch (e) { console.error(e); }
                             setShowQuestionBuilder(true);
                           }}
-                          className="text-sm font-bold text-green-600 hover:text-green-700 flex items-center gap-1.5 transition-colors"
+                          className="text-sm font-bold text-[#4A6B1A] hover:text-[#2F4A10] flex items-center gap-1.5 transition-colors"
                         >
                           <Edit className="w-4 h-4" />
                           Questions
                         </button>
                         <button
                           onClick={() => openEditQuizModal(quiz)}
-                          className="text-sm font-bold text-slate-600 hover:text-slate-800 flex items-center gap-1.5 transition-colors"
+                          className="text-sm font-bold text-slate-600 hover:text-[#2F4A10] flex items-center gap-1.5 transition-colors"
                         >
                           <Settings className="w-4 h-4" />
                           Settings
@@ -563,7 +563,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           <button
                             onClick={() => handlePublishQuiz(quiz._id)}
                             disabled={publishingQuizId === quiz._id}
-                            className="text-sm font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                            className="text-sm font-bold text-[#2F4A10] hover:text-[#2F4A10] flex items-center gap-1.5 transition-colors disabled:opacity-50"
                           >
                             {publishingQuizId === quiz._id ? <><Loader size="sm" /> Publishing...</> : <><CheckCircle2 className="w-4 h-4" /> Publish</>}
                           </button>
@@ -574,7 +574,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                         <button
                           onClick={() => handleUnpublishQuiz(quiz._id)}
                           disabled={unpublishingQuizId === quiz._id}
-                          className="text-sm font-bold text-amber-600 hover:text-amber-700 flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                          className="text-sm font-bold text-[#1A1A1A] hover:text-[#1A1A1A] flex items-center gap-1.5 transition-colors disabled:opacity-50"
                         >
                           {unpublishingQuizId === quiz._id ? <><Loader size="sm" /> Reverting...</> : <><XCircle className="w-4 h-4" /> Revert to Draft</>}
                         </button>
@@ -582,7 +582,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           <button
                             onClick={() => handleViewResults(quiz)}
                             disabled={loadingResultsId === quiz._id}
-                            className="text-sm font-bold text-purple-600 hover:text-purple-700 flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                            className="text-sm font-bold text-[#4A6B1A] hover:text-[#2F4A10] flex items-center gap-1.5 transition-colors disabled:opacity-50"
                           >
                             {loadingResultsId === quiz._id ? <><Loader size="sm" /> Loading...</> : <><BarChart3 className="w-4 h-4" /> View Results</>}
                           </button>
@@ -607,8 +607,8 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           disabled={!canRetake}
                           className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm active:scale-[0.98] ${
                             canRetake
-                              ? 'bg-green-600 text-white hover:bg-green-700'
-                              : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                              ? 'bg-[#FFC31F] text-[#1A1A1A] hover:bg-[#F0B000]'
+                              : 'bg-[#EAF9C8]/30 text-slate-600 cursor-not-allowed'
                           }`}
                         >
                           {isRetake ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -633,9 +633,9 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             alert('Failed to load your results');
                           }
                         }}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white border border-slate-200 text-slate-700 text-sm font-bold rounded-xl hover:bg-slate-50 transition-all active:scale-[0.98]"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white border border-[#C6E870] text-slate-700 text-sm font-bold rounded-xl hover:bg-[#EAF9C8]/30 transition-all active:scale-[0.98]"
                       >
-                        <Eye className="w-4 h-4 text-slate-400" />
+                        <Eye className="w-4 h-4 text-slate-600" />
                         Result
                       </button>
                     )}
@@ -650,22 +650,22 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
       {/* Create / Edit Quiz Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl sm:rounded-3xl w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] shadow-2xl overflow-hidden flex flex-col border border-slate-100 animate-in fade-in zoom-in-95 duration-200 my-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl w-full max-w-2xl max-h-[92vh] sm:max-h-[88vh] shadow-md overflow-hidden flex flex-col border border-[#C6E870]/40 animate-in fade-in zoom-in-95 duration-200 my-auto">
             {/* Modal Header */}
-            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/90 flex-shrink-0">
+            <div className="px-5 sm:px-6 py-4 border-b border-[#C6E870]/40 flex justify-between items-center bg-[#EAF9C8]/30 flex-shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-green-50 text-green-600 flex items-center justify-center border border-green-100 shadow-sm flex-shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#EAF9C8] text-[#4A6B1A] flex items-center justify-center border border-[#C6E870] shadow-sm flex-shrink-0">
                   <Settings className="w-4.5 h-4.5" />
                 </div>
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-slate-900">{isEditingQuiz ? 'Edit Quiz Settings' : 'Create New Quiz'}</h2>
-                  <p className="text-xs text-slate-500">Configure quiz instructions, time limits, and scoring scheme</p>
+                  <p className="text-xs text-slate-600">Configure quiz instructions, time limits, and scoring scheme</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+                className="text-slate-600 hover:text-slate-600 p-1.5 rounded-lg hover:bg-[#EAF9C8]/30 transition-colors"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -681,7 +681,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                     type="text"
                     value={createForm.title}
                     onChange={(e) => setCreateForm({...createForm, title: e.target.value})}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-green-600 outline-none transition-all"
+                    className="w-full rounded-xl border border-[#C6E870] px-3.5 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] outline-none transition-all"
                     placeholder="e.g. Midterm Assessment"
                   />
                 </div>
@@ -691,7 +691,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                   <textarea
                     value={createForm.instructions}
                     onChange={(e) => setCreateForm({...createForm, instructions: e.target.value})}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-green-600 outline-none transition-all resize-none"
+                    className="w-full rounded-xl border border-[#C6E870] px-3.5 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] outline-none transition-all resize-none"
                     placeholder="Optional instructions for students..."
                     rows={2}
                   />
@@ -704,7 +704,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       type="number"
                       value={createForm.timeLimit}
                       onChange={(e) => setCreateForm({...createForm, timeLimit: e.target.value})}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                      className="w-full rounded-xl border border-[#C6E870] px-3 py-1.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                       placeholder="0 = Unlimited"
                       min="0"
                     />
@@ -715,7 +715,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       type="number"
                       value={createForm.passMark}
                       onChange={(e) => setCreateForm({...createForm, passMark: parseInt(e.target.value) || 60})}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                      className="w-full rounded-xl border border-[#C6E870] px-3 py-1.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                       min="0"
                       max="100"
                       required
@@ -730,18 +730,18 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       value={createForm.maxAttempts}
                       disabled={!createForm.allowRetake}
                       onChange={(e) => setCreateForm({...createForm, maxAttempts: parseInt(e.target.value) || 0})}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:ring-2 focus:ring-green-600 outline-none disabled:bg-slate-100 disabled:text-slate-400"
+                      className="w-full rounded-xl border border-[#C6E870] px-3 py-1.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none disabled:bg-[#EAF9C8]/30 disabled:text-slate-600"
                       min="0"
                       required
                     />
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 space-y-3">
+                <div className="pt-2 border-t border-[#C6E870]/40 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold text-slate-800">Allow Quiz Retakes</p>
-                      <p className="text-[11px] text-slate-500">Students can retake the quiz to improve their score</p>
+                      <p className="text-[11px] text-slate-600">Students can retake the quiz to improve their score</p>
                     </div>
                     <button
                       type="button"
@@ -749,16 +749,16 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       className="flex items-center"
                     >
                       {createForm.allowRetake ? (
-                        <ToggleRight className="w-8 h-5 text-green-600" />
+                        <ToggleRight className="w-8 h-5 text-[#4A6B1A]" />
                       ) : (
-                        <ToggleLeft className="w-8 h-5 text-slate-300" />
+                        <ToggleLeft className="w-8 h-5 text-slate-600" />
                       )}
                     </button>
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold text-slate-800">Shuffle Questions</p>
-                      <p className="text-[11px] text-slate-500">Randomize question order for each student attempt</p>
+                      <p className="text-[11px] text-slate-600">Randomize question order for each student attempt</p>
                     </div>
                     <button
                       type="button"
@@ -766,9 +766,9 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       className="flex items-center"
                     >
                       {createForm.shuffleQuestions ? (
-                        <ToggleRight className="w-8 h-5 text-green-600" />
+                        <ToggleRight className="w-8 h-5 text-[#4A6B1A]" />
                       ) : (
-                        <ToggleLeft className="w-8 h-5 text-slate-300" />
+                        <ToggleLeft className="w-8 h-5 text-slate-600" />
                       )}
                     </button>
                   </div>
@@ -776,7 +776,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold text-slate-800">Show Results Immediately</p>
-                      <p className="text-[11px] text-slate-500">Display score and explanations right after submission</p>
+                      <p className="text-[11px] text-slate-600">Display score and explanations right after submission</p>
                     </div>
                     <button
                       type="button"
@@ -784,24 +784,24 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       className="flex items-center"
                     >
                       {createForm.showResultImmediately ? (
-                        <ToggleRight className="w-8 h-5 text-green-600" />
+                        <ToggleRight className="w-8 h-5 text-[#4A6B1A]" />
                       ) : (
-                        <ToggleLeft className="w-8 h-5 text-slate-300" />
+                        <ToggleLeft className="w-8 h-5 text-slate-600" />
                       )}
                     </button>
                   </div>
 
                   {/* ── Negative Marking Configuration ── */}
-                  <div className="pt-3 border-t border-slate-100 space-y-3">
+                  <div className="pt-3 border-t border-[#C6E870]/40 space-y-3">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                           <span>PPSC-Style Negative Marking</span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFC31F] text-[#1A1A1A] border border-[#F0B000]">
                             Competitive
                           </span>
                         </p>
-                        <p className="text-[11px] text-slate-500">Deduct marks for wrong answers (e.g. +1 / -0.25 scheme)</p>
+                        <p className="text-[11px] text-slate-600">Deduct marks for wrong answers (e.g. +1 / -0.25 scheme)</p>
                       </div>
                       <button
                         type="button"
@@ -809,56 +809,56 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                         className="flex items-center"
                       >
                         {createForm.enableNegativeMarking ? (
-                          <ToggleRight className="w-8 h-5 text-green-600" />
+                          <ToggleRight className="w-8 h-5 text-[#4A6B1A]" />
                         ) : (
-                          <ToggleLeft className="w-8 h-5 text-slate-300" />
+                          <ToggleLeft className="w-8 h-5 text-slate-600" />
                         )}
                       </button>
                     </div>
 
                     {createForm.enableNegativeMarking && (
-                      <div className="p-3.5 bg-amber-50/70 border border-amber-200/80 rounded-xl space-y-2.5 animate-in fade-in duration-200">
+                      <div className="p-3.5 bg-[#FFC31F]/70 border border-[#F0B000]/80 rounded-xl space-y-2.5 animate-in fade-in duration-200">
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                           <div>
-                            <label className="block text-[11px] font-bold text-amber-900 mb-1">Correct Mark (+)</label>
+                            <label className="block text-[11px] font-bold text-[#1A1A1A] mb-1">Correct Mark (+)</label>
                             <input
                               type="number"
                               step="any"
                               value={createForm.correctMark}
                               onChange={(e) => setCreateForm({...createForm, correctMark: parseFloat(e.target.value) || 0})}
-                              className="w-full rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none"
+                              className="w-full rounded-lg border border-[#F0B000] bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-[#4A6B1A]/200 outline-none"
                               placeholder="1"
                               min="0"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-bold text-amber-900 mb-1">Wrong Penalty (-)</label>
+                            <label className="block text-[11px] font-bold text-[#1A1A1A] mb-1">Wrong Penalty (-)</label>
                             <input
                               type="number"
                               step="any"
                               value={createForm.negativeMark}
                               onChange={(e) => setCreateForm({...createForm, negativeMark: parseFloat(e.target.value) || 0})}
-                              className="w-full rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 focus:ring-2 focus:ring-amber-500 outline-none"
+                              className="w-full rounded-lg border border-[#F0B000] bg-white px-3 py-1.5 text-xs font-semibold text-red-700 focus:ring-2 focus:ring-[#4A6B1A]/200 outline-none"
                               placeholder="0.25"
                               min="0"
                             />
                           </div>
 
                           <div>
-                            <label className="block text-[11px] font-bold text-amber-900 mb-1">Unattempted Mark</label>
+                            <label className="block text-[11px] font-bold text-[#1A1A1A] mb-1">Unattempted Mark</label>
                             <input
                               type="number"
                               step="any"
                               value={createForm.unattemptedMark}
                               onChange={(e) => setCreateForm({...createForm, unattemptedMark: parseFloat(e.target.value) || 0})}
-                              className="w-full rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none"
+                              className="w-full rounded-lg border border-[#F0B000] bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-[#4A6B1A]/200 outline-none"
                               placeholder="0"
                             />
                           </div>
                         </div>
 
-                        <div className="text-[11px] font-medium text-amber-800 bg-amber-100/70 p-2 rounded-lg flex items-center justify-between">
+                        <div className="text-[11px] font-medium text-[#1A1A1A] bg-[#FFC31F]/70 p-2 rounded-lg flex items-center justify-between">
                           <span>Marking Scheme Formula:</span>
                           <span className="font-mono font-bold">
                             Score = (Correct × {createForm.correctMark || 1}) - (Wrong × {createForm.negativeMark || 0}) + (Unattempted × {createForm.unattemptedMark || 0})
@@ -871,18 +871,18 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
               </div>
 
               {/* Fixed Modal Footer */}
-              <div className="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/90 flex items-center justify-end gap-3 flex-shrink-0">
+              <div className="px-5 sm:px-6 py-3.5 border-t border-[#C6E870]/40 bg-[#EAF9C8]/30 flex items-center justify-end gap-3 flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition-all shadow-sm"
+                  className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-[#2F4A10] bg-white border border-[#C6E870] hover:bg-[#EAF9C8]/30 rounded-xl transition-all shadow-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || !createForm.title.trim()}
-                  className="inline-flex items-center gap-2 px-5 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl shadow-md transition-all shadow-green-500/20 disabled:opacity-50 active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 px-5 py-2 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-xs font-bold rounded-xl shadow-md transition-all disabled:opacity-50 active:scale-[0.98]"
                 >
                   {isSubmitting ? (
                     <>
@@ -904,17 +904,17 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
       {/* Question Builder Modal */}
       {showQuestionBuilder && currentQuiz && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl sm:rounded-3xl w-full max-w-5xl h-[88vh] max-h-[760px] min-h-[500px] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-slate-100 animate-in fade-in zoom-in-95 duration-200 my-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-2 sm:p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl sm:rounded-3xl w-full max-w-5xl h-[88vh] max-h-[760px] min-h-[500px] shadow-md overflow-hidden flex flex-col md:flex-row border border-[#C6E870]/40 animate-in fade-in zoom-in-95 duration-200 my-auto">
             {/* Left Side - Questions List */}
-            <div className="w-full md:w-80 lg:w-96 border-b md:border-b-0 md:border-r border-slate-100 flex flex-col bg-slate-50/50 flex-shrink-0 max-h-[35vh] md:max-h-full">
+            <div className="w-full md:w-80 lg:w-96 border-b md:border-b-0 md:border-r border-[#C6E870]/40 flex flex-col bg-[#EAF9C8]/30 flex-shrink-0 max-h-[35vh] md:max-h-full">
               {/* Header */}
-              <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-white flex-shrink-0">
+              <div className="p-4 border-b border-[#C6E870]/40 flex justify-between items-center bg-white flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4.5 h-4.5 text-green-600" />
+                  <FileText className="w-4.5 h-4.5 text-[#4A6B1A]" />
                   <h3 className="text-sm font-bold text-slate-900">Questions</h3>
                 </div>
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-100">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#EAF9C8] text-[#2F4A10] border border-[#C6E870]">
                   {quizQuestions.length} added
                 </span>
               </div>
@@ -922,10 +922,10 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
               {/* Scrollable Questions List */}
               <div className="flex-1 overflow-y-auto p-3 space-y-2">
                 {quizQuestions.length === 0 ? (
-                  <div className="text-center text-slate-400 py-10">
-                    <FileText className="w-8 h-8 mx-auto mb-2 opacity-40 text-slate-400" />
+                  <div className="text-center text-slate-600 py-10">
+                    <FileText className="w-8 h-8 mx-auto mb-2 opacity-40 text-slate-600" />
                     <p className="text-xs font-semibold">No questions added yet</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Use the form to add MCQs</p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">Use the form to add MCQs</p>
                   </div>
                 ) : (
                   quizQuestions.map((q, index) => (
@@ -934,13 +934,13 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       onClick={() => openEditQuestion(q)}
                       className={`p-3 rounded-xl border transition-all cursor-pointer group relative ${
                         editQuestionId === q._id
-                          ? 'bg-green-50/80 border-green-300 shadow-sm'
-                          : 'bg-white border-slate-200/70 hover:border-green-200 hover:shadow-sm'
+                          ? 'bg-[#EAF9C8]/80 border-[#C6E870] shadow-sm'
+                          : 'bg-white border-[#C6E870]/70 hover:border-[#C6E870] hover:shadow-sm'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2 pr-12">
                         <div className="flex items-start gap-2">
-                          <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 mt-0.5 flex-shrink-0">
+                          <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#EAF9C8]/30 text-slate-700 mt-0.5 flex-shrink-0">
                             Q{index + 1}
                           </span>
                           <p className="text-xs font-semibold text-slate-800 line-clamp-2 leading-relaxed">
@@ -949,8 +949,8 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
-                        <span className="font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-100">
+                      <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#C6E870]/40 text-[11px] text-slate-600">
+                        <span className="font-medium text-[#2F4A10] bg-[#EAF9C8] px-1.5 py-0.5 rounded border border-[#C6E870]">
                           Option {['A', 'B', 'C', 'D'][q.correctIndex || 0]}
                         </span>
                         <span className="font-semibold">{q.marks || 1} mark{(q.marks || 1) !== 1 ? 's' : ''}</span>
@@ -964,7 +964,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             e.stopPropagation();
                             openEditQuestion(q);
                           }}
-                          className="p-1 rounded-lg text-slate-400 hover:text-green-600 hover:bg-green-50 transition-colors"
+                          className="p-1 rounded-lg text-slate-600 hover:text-[#4A6B1A] hover:bg-[#EAF9C8] transition-colors"
                           title="Edit Question"
                         >
                           <Edit className="w-3.5 h-3.5" />
@@ -975,7 +975,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             e.stopPropagation();
                             handleDeleteQuestion(q._id);
                           }}
-                          className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          className="p-1 rounded-lg text-slate-600 hover:text-red-600 hover:bg-red-50 transition-colors"
                           title="Delete Question"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -987,7 +987,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
               </div>
 
               {/* Bottom Done Button */}
-              <div className="p-3 border-t border-slate-100 bg-white flex-shrink-0">
+              <div className="p-3 border-t border-[#C6E870]/40 bg-white flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => {
@@ -995,7 +995,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                     setCurrentQuiz(null);
                     fetchQuizzes(courseId);
                   }}
-                  className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition-all shadow-emerald-600/20 active:scale-[0.98]"
+                  className="w-full py-2 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-xs font-bold rounded-xl shadow-md transition-all active:scale-[0.98]"
                 >
                   Done Adding Questions ({quizQuestions.length})
                 </button>
@@ -1005,13 +1005,13 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
             {/* Right Side - Add/Edit Question Form */}
             <div className="flex-1 flex flex-col overflow-hidden bg-white">
               {/* Header */}
-              <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-white flex-shrink-0">
+              <div className="px-5 sm:px-6 py-4 border-b border-[#C6E870]/40 flex justify-between items-center bg-white flex-shrink-0">
                 <div className="flex items-center gap-2">
                   <h3 className="text-sm sm:text-base font-bold text-slate-900">
                     {isEditingQuestion ? 'Edit Question' : 'Add New Question'}
                   </h3>
                   {isEditingQuestion && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFC31F] text-[#1A1A1A]">
                       Editing
                     </span>
                   )}
@@ -1028,7 +1028,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           correctIndex: 0, explanation: '', marks: 1
                         });
                       }}
-                      className="text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors"
+                      className="text-xs font-bold text-slate-600 hover:text-[#2F4A10] bg-[#EAF9C8]/30 hover:bg-[#C6E870]/40 px-3 py-1.5 rounded-lg transition-colors"
                     >
                       + New Question
                     </button>
@@ -1036,7 +1036,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                   <button
                     type="button"
                     onClick={() => setShowQuestionBuilder(false)}
-                    className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors"
+                    className="text-slate-600 hover:text-slate-600 p-1 rounded-lg hover:bg-[#EAF9C8]/30 transition-colors"
                   >
                     <XCircle className="w-5 h-5" />
                   </button>
@@ -1055,7 +1055,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       required
                       value={questionForm.question}
                       onChange={(e) => setQuestionForm({...questionForm, question: e.target.value})}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-green-600 outline-none transition-all resize-none"
+                      className="w-full rounded-xl border border-[#C6E870] px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 focus:border-[#4A6B1A] outline-none transition-all resize-none"
                       placeholder="Type your multiple-choice question here..."
                       rows={2}
                     />
@@ -1069,7 +1069,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <div className="relative">
-                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-green-600 bg-green-50 px-1.5 py-0.5 rounded border border-green-100">
+                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-[#4A6B1A] bg-[#EAF9C8] px-1.5 py-0.5 rounded border border-[#C6E870]">
                             A
                           </span>
                           <input
@@ -1077,7 +1077,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             type="text"
                             value={questionForm.optionA}
                             onChange={(e) => setQuestionForm({...questionForm, optionA: e.target.value})}
-                            className="w-full rounded-xl border border-slate-300 pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                            className="w-full rounded-xl border border-[#C6E870] pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                             placeholder="Option A text..."
                           />
                         </div>
@@ -1085,7 +1085,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
                       <div>
                         <div className="relative">
-                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-green-600 bg-green-50 px-1.5 py-0.5 rounded border border-green-100">
+                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-[#4A6B1A] bg-[#EAF9C8] px-1.5 py-0.5 rounded border border-[#C6E870]">
                             B
                           </span>
                           <input
@@ -1093,7 +1093,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             type="text"
                             value={questionForm.optionB}
                             onChange={(e) => setQuestionForm({...questionForm, optionB: e.target.value})}
-                            className="w-full rounded-xl border border-slate-300 pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                            className="w-full rounded-xl border border-[#C6E870] pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                             placeholder="Option B text..."
                           />
                         </div>
@@ -1101,7 +1101,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
                       <div>
                         <div className="relative">
-                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-green-600 bg-green-50 px-1.5 py-0.5 rounded border border-green-100">
+                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-[#4A6B1A] bg-[#EAF9C8] px-1.5 py-0.5 rounded border border-[#C6E870]">
                             C
                           </span>
                           <input
@@ -1109,7 +1109,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             type="text"
                             value={questionForm.optionC}
                             onChange={(e) => setQuestionForm({...questionForm, optionC: e.target.value})}
-                            className="w-full rounded-xl border border-slate-300 pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                            className="w-full rounded-xl border border-[#C6E870] pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                             placeholder="Option C text..."
                           />
                         </div>
@@ -1117,7 +1117,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
                       <div>
                         <div className="relative">
-                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-green-600 bg-green-50 px-1.5 py-0.5 rounded border border-green-100">
+                          <span className="absolute left-3 top-2.5 text-xs font-extrabold text-[#4A6B1A] bg-[#EAF9C8] px-1.5 py-0.5 rounded border border-[#C6E870]">
                             D
                           </span>
                           <input
@@ -1125,7 +1125,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             type="text"
                             value={questionForm.optionD}
                             onChange={(e) => setQuestionForm({...questionForm, optionD: e.target.value})}
-                            className="w-full rounded-xl border border-slate-300 pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                            className="w-full rounded-xl border border-[#C6E870] pl-11 pr-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                             placeholder="Option D text..."
                           />
                         </div>
@@ -1151,8 +1151,8 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           onClick={() => setQuestionForm({...questionForm, correctIndex: opt.value})}
                           className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-1.5 ${
                             questionForm.correctIndex === opt.value
-                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                              ? 'bg-[#4A6B1A] text-white border-[#C6E870] shadow-sm'
+                              : 'bg-[#EAF9C8]/30 text-slate-700 border-[#C6E870] hover:bg-[#EAF9C8]/30'
                           }`}
                         >
                           {questionForm.correctIndex === opt.value && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -1172,7 +1172,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                         type="number"
                         value={questionForm.marks}
                         onChange={(e) => setQuestionForm({...questionForm, marks: parseInt(e.target.value) || 1})}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                        className="w-full rounded-xl border border-[#C6E870] px-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                         min="1"
                         required
                       />
@@ -1185,7 +1185,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                         type="text"
                         value={questionForm.explanation}
                         onChange={(e) => setQuestionForm({...questionForm, explanation: e.target.value})}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
+                        className="w-full rounded-xl border border-[#C6E870] px-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/20 outline-none"
                         placeholder="Explanation shown to students after attempt..."
                       />
                     </div>
@@ -1193,11 +1193,11 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                 </div>
 
                 {/* Footer Action */}
-                <div className="px-5 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50/90 flex items-center justify-end gap-3 flex-shrink-0">
+                <div className="px-5 sm:px-6 py-3.5 border-t border-[#C6E870]/40 bg-[#EAF9C8]/30 flex items-center justify-end gap-3 flex-shrink-0">
                   <button
                     type="submit"
                     disabled={isSubmitting || !questionForm.question.trim()}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl shadow-md transition-all shadow-green-500/20 disabled:opacity-50 active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-xs font-bold rounded-xl shadow-md transition-all disabled:opacity-50 active:scale-[0.98]"
                   >
                     {isSubmitting ? (
                       <>
@@ -1220,21 +1220,21 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
       {/* Results Modal */}
       {showResults && currentQuiz && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl w-full max-w-6xl h-[90vh] shadow-xl overflow-hidden">
-            <div className="p-6 border-b border-slate-100 flex justify-between items-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-6xl h-[90vh] shadow-md overflow-hidden">
+            <div className="p-6 border-b border-[#C6E870]/40 flex justify-between items-center">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">Quiz Results: {currentQuiz.title}</h2>
-                <p className="text-sm text-slate-500 mt-1">Student performance overview</p>
+                <p className="text-sm text-slate-600 mt-1">Student performance overview</p>
               </div>
-              <button onClick={() => setShowResults(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setShowResults(false)} className="text-slate-600 hover:text-slate-600">
                 <XCircle className="w-6 h-6" />
               </button>
             </div>
 
             <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
               {quizResults.length === 0 ? (
-                <div className="text-center text-slate-500 py-12">
+                <div className="text-center text-slate-600 py-12">
                   <BarChart3 className="w-12 h-12 mx-auto mb-4 opacity-50" />
                   <p className="text-lg font-medium">No results yet</p>
                   <p className="text-sm">Students haven't taken this quiz yet.</p>
@@ -1243,11 +1243,11 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200">
+                      <tr className="border-b border-[#C6E870]">
                         <th className="text-left py-3 px-4 font-semibold text-slate-900">Student</th>
-                        <th className="text-center py-3 px-4 font-semibold text-emerald-600">Correct</th>
-                        <th className="text-center py-3 px-4 font-semibold text-rose-600">Wrong</th>
-                        <th className="text-center py-3 px-4 font-semibold text-slate-500">Unattempted</th>
+                        <th className="text-center py-3 px-4 font-semibold text-[#2F4A10]">Correct</th>
+                        <th className="text-center py-3 px-4 font-semibold text-red-600">Wrong</th>
+                        <th className="text-center py-3 px-4 font-semibold text-slate-600">Unattempted</th>
                         <th className="text-center py-3 px-4 font-semibold text-slate-900">Score</th>
                         <th className="text-center py-3 px-4 font-semibold text-slate-900">Passed</th>
                         <th className="text-center py-3 px-4 font-semibold text-slate-900">Time Taken</th>
@@ -1257,25 +1257,25 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                     </thead>
                     <tbody>
                       {quizResults.map((result: any, index: number) => (
-                        <tr key={index} className="border-b border-slate-100 hover:bg-slate-50">
+                        <tr key={index} className="border-b border-[#C6E870]/40 hover:bg-[#EAF9C8]/30">
                           <td className="py-3 px-4 text-slate-900 font-medium">{result.studentId?.name || 'Unknown Student'}</td>
-                          <td className="py-3 px-4 text-center font-bold text-emerald-600">
+                          <td className="py-3 px-4 text-center font-bold text-[#2F4A10]">
                             {result.correctCount !== undefined ? result.correctCount : '-'}
                           </td>
-                          <td className="py-3 px-4 text-center font-bold text-rose-600">
+                          <td className="py-3 px-4 text-center font-bold text-red-600">
                             {result.wrongCount !== undefined ? result.wrongCount : '-'}
                           </td>
-                          <td className="py-3 px-4 text-center font-semibold text-slate-500">
+                          <td className="py-3 px-4 text-center font-semibold text-slate-600">
                             {result.unattemptedCount !== undefined ? result.unattemptedCount : '-'}
                           </td>
                           <td className="py-3 px-4 text-center">
-                            <span className={`font-bold ${result.percentScore >= currentQuiz.passMark ? 'text-emerald-600' : 'text-red-600'}`}>
+                            <span className={`font-bold ${result.percentScore >= currentQuiz.passMark ? 'text-[#2F4A10]' : 'text-red-600'}`}>
                               {result.totalMarks !== undefined ? `${result.totalMarks}/${result.maxMarks || result.totalQuestions || 100} (${result.percentScore}%)` : `${result.percentScore}%`}
                             </span>
                           </td>
                           <td className="py-3 px-4 text-center">
                             {result.passed ? (
-                              <CheckCircle className="w-5 h-5 text-emerald-600 mx-auto" />
+                              <CheckCircle className="w-5 h-5 text-[#2F4A10] mx-auto" />
                             ) : (
                               <XCircle className="w-5 h-5 text-red-600 mx-auto" />
                             )}
@@ -1299,49 +1299,49 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
       )}
       {/* ── Quiz Player Modal ── */}
       {showQuizPlayer && quizPlayerQuiz && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-2xl shadow-md overflow-hidden flex flex-col max-h-[92vh]">
 
             {/* LANDING */}
             {quizPlayerPhase === 'landing' && (
               <>
-                <div className="p-6 border-b border-slate-100 flex justify-between items-start bg-gradient-to-r from-green-600 to-indigo-600 text-white">
+                <div className="p-6 border-b border-[#C6E870]/40 flex justify-between items-start bg-[#EAF9C8] text-[#2F4A10]">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-green-200 mb-1">Ready to begin?</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#4A6B1A] mb-1">Ready to begin?</p>
                     <h2 className="text-xl font-bold">{quizPlayerQuiz.title}</h2>
                   </div>
-                  <button onClick={() => setShowQuizPlayer(false)} className="text-white/70 hover:text-white mt-1"><XCircle className="w-6 h-6" /></button>
+                  <button onClick={() => setShowQuizPlayer(false)} className="text-[#2F4A10] hover:text-[#4A6B1A] mt-1"><XCircle className="w-6 h-6" /></button>
                 </div>
                 <div className="p-6 overflow-y-auto space-y-5">
                   {quizPlayerQuiz.instructions && (
-                    <div className="bg-green-50 border border-green-100 rounded-xl p-4">
-                      <p className="text-xs font-bold text-green-500 uppercase tracking-widest mb-1">Instructions</p>
-                      <p className="text-sm text-green-800">{quizPlayerQuiz.instructions}</p>
+                    <div className="bg-[#EAF9C8] border border-[#C6E870] rounded-xl p-4">
+                      <p className="text-xs font-bold text-[#4A6B1A] uppercase tracking-widest mb-1">Instructions</p>
+                      <p className="text-sm text-[#2F4A10]">{quizPlayerQuiz.instructions}</p>
                     </div>
                   )}
 
                   {/* Negative Marking Alert */}
                   {quizPlayerQuiz.enableNegativeMarking && (
-                    <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4.5 space-y-2">
-                      <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
-                        <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                    <div className="bg-[#FFC31F] border border-[#F0B000] rounded-2xl p-4.5 space-y-2">
+                      <div className="flex items-center gap-2 text-[#1A1A1A] font-bold text-sm">
+                        <AlertCircle className="w-4 h-4 text-[#1A1A1A] flex-shrink-0" />
                         <span>PPSC-Style Negative Marking Active</span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-xs text-center">
-                        <div className="bg-white/80 border border-amber-200 rounded-lg p-2">
-                          <p className="font-bold text-emerald-700">+{quizPlayerQuiz.correctMark || 1}</p>
-                          <p className="text-[10px] text-slate-500">Correct Answer</p>
+                        <div className="bg-white border border-[#F0B000] rounded-lg p-2">
+                          <p className="font-bold text-[#2F4A10]">+{quizPlayerQuiz.correctMark || 1}</p>
+                          <p className="text-[10px] text-slate-600">Correct Answer</p>
                         </div>
-                        <div className="bg-white/80 border border-amber-200 rounded-lg p-2">
-                          <p className="font-bold text-rose-700">-{quizPlayerQuiz.negativeMark || 0.25}</p>
-                          <p className="text-[10px] text-slate-500">Wrong Answer</p>
+                        <div className="bg-white border border-[#F0B000] rounded-lg p-2">
+                          <p className="font-bold text-red-700">-{quizPlayerQuiz.negativeMark || 0.25}</p>
+                          <p className="text-[10px] text-slate-600">Wrong Answer</p>
                         </div>
-                        <div className="bg-white/80 border border-amber-200 rounded-lg p-2">
+                        <div className="bg-white border border-[#F0B000] rounded-lg p-2">
                           <p className="font-bold text-slate-700">{quizPlayerQuiz.unattemptedMark || 0}</p>
-                          <p className="text-[10px] text-slate-500">Unattempted</p>
+                          <p className="text-[10px] text-slate-600">Unattempted</p>
                         </div>
                       </div>
-                      <p className="text-[11px] text-amber-800 italic pt-1">
+                      <p className="text-[11px] text-[#1A1A1A] italic pt-1">
                         💡 Tip: You can clear your selected answer anytime during the quiz to leave a question unattempted and avoid negative marking penalties.
                       </p>
                     </div>
@@ -1363,20 +1363,20 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                         ? (quizPlayerQuiz.maxAttempts || 1) 
                         : (quizPlayerQuiz.maxAttempts > 1 ? quizPlayerQuiz.maxAttempts : 'Unlimited')
                     }].map(s=>(
-                      <div key={s.label} className="bg-slate-50 rounded-xl p-4 text-center border border-slate-100">
+                      <div key={s.label} className="bg-[#EAF9C8]/30 rounded-xl p-4 text-center border border-[#C6E870]/40">
                         <p className="text-xl font-bold text-slate-900">{s.val}</p>
-                        <p className="text-[10px] text-slate-500 mt-0.5 uppercase tracking-wider">{s.label}</p>
+                        <p className="text-[10px] text-slate-600 mt-0.5 uppercase tracking-wider">{s.label}</p>
                       </div>
                     ))}
                   </div>
-                  <div className="bg-green-50 border border-green-100 rounded-lg p-3 flex items-start gap-2">
-                    <Clock className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <p className="text-xs text-green-700">Once you start, the timer will begin. Make sure you have enough time before proceeding.</p>
+                  <div className="bg-[#EAF9C8] border border-[#C6E870] rounded-lg p-3 flex items-start gap-2">
+                    <Clock className="w-4 h-4 text-[#4A6B1A] mt-0.5 flex-shrink-0" />
+                    <p className="text-xs text-[#2F4A10]">Once you start, the timer will begin. Make sure you have enough time before proceeding.</p>
                   </div>
                 </div>
-                <div className="p-5 border-t border-slate-100 flex justify-end gap-3">
-                  <button onClick={() => setShowQuizPlayer(false)} className="px-4 py-2 text-sm text-slate-600 hover:text-slate-800">Cancel</button>
-                  <button onClick={handleBeginAttempt} disabled={isSubmitting} className="flex items-center gap-2 px-6 py-2.5 bg-green-600 text-white text-sm font-bold rounded-xl hover:bg-green-700 disabled:opacity-60 shadow-md transition-all">
+                <div className="p-5 border-t border-[#C6E870]/40 flex justify-end gap-3">
+                  <button onClick={() => setShowQuizPlayer(false)} className="px-4 py-2 text-sm text-slate-600 hover:text-[#2F4A10]">Cancel</button>
+                  <button onClick={handleBeginAttempt} disabled={isSubmitting} className="flex items-center gap-2 px-6 py-2.5 bg-[#FFC31F] text-[#1A1A1A] text-sm font-bold rounded-xl hover:bg-[#F0B000] disabled:opacity-60 shadow-md transition-all">
                     {isSubmitting ? <><Loader size="sm" /> Starting...</> : <><Play className="w-4 h-4" /> Begin Attempt</>}
                   </button>
                 </div>
@@ -1392,23 +1392,23 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
               return (
                 <>
                   {/* Header */}
-                  <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80 gap-3">
+                  <div className="p-4 border-b border-[#C6E870]/40 flex items-center justify-between bg-[#EAF9C8]/30 gap-3">
                     <div>
                       <span className="text-sm font-bold text-slate-800">
                         Question {quizPlayerIndex + 1} of {quizPlayerQuestions.length}
                       </span>
-                      <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-500">
-                        <span className="text-emerald-700 font-semibold">{answered} answered</span>
+                      <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-600">
+                        <span className="text-[#2F4A10] font-semibold">{answered} answered</span>
                         <span>•</span>
-                        <span className="text-slate-500">{unattempted} unattempted</span>
+                        <span className="text-slate-600">{unattempted} unattempted</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 sm:gap-3">
                       {quizTimeLeft !== null && (
                         <span className={`flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl border ${
                           quizTimeLeft < 60
-                            ? 'bg-rose-50 border-rose-200 text-rose-600 animate-pulse'
-                            : 'bg-white border-slate-200 text-slate-700 shadow-sm'
+                            ? 'bg-red-50 border-red-200 text-red-600 animate-pulse'
+                            : 'bg-white border-[#C6E870] text-slate-700 shadow-sm'
                         }`}>
                           <Clock className="w-3.5 h-3.5" />
                           {Math.floor(quizTimeLeft/60)}:{String(quizTimeLeft%60).padStart(2,'0')}
@@ -1417,7 +1417,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       <button
                         type="button"
                         onClick={() => setShowSubmitConfirm(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-all active:scale-95"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#2F4A10] bg-[#EAF9C8] hover:bg-[#EAF9C8] border border-[#C6E870] rounded-xl transition-all active:scale-95"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span className="hidden sm:inline">Finish &</span> Submit
@@ -1426,9 +1426,9 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                   </div>
 
                   {/* Progress bar */}
-                  <div className="w-full bg-slate-100 h-1.5">
+                  <div className="w-full bg-[#EAF9C8]/30 h-1.5">
                     <div
-                      className="bg-gradient-to-r from-green-600 to-indigo-600 h-1.5 transition-all duration-300"
+                      className="   h-1.5 transition-all duration-300"
                       style={{width:`${((quizPlayerIndex+1)/quizPlayerQuestions.length)*100}%`}}
                     />
                   </div>
@@ -1447,19 +1447,19 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           onClick={() => handleToggleReadQuestion(q, quizPlayerIndex)}
                           className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border transition-all shadow-sm active:scale-95 ${
                             isSpeaking
-                              ? 'bg-purple-100 border-purple-300 text-purple-700 animate-pulse'
-                              : 'bg-white hover:bg-purple-50 border-slate-200 hover:border-purple-200 text-slate-700 hover:text-purple-700'
+                              ? 'bg-[#EAF9C8] border-[#C6E870] text-[#2F4A10] animate-pulse'
+                              : 'bg-white hover:bg-[#EAF9C8] border-[#C6E870] hover:border-[#C6E870] text-slate-700 hover:text-[#2F4A10]'
                           }`}
                           title="Click to hear question and options read aloud"
                         >
                           {isSpeaking ? (
                             <>
-                              <VolumeX className="w-3.5 h-3.5 text-purple-600" />
+                              <VolumeX className="w-3.5 h-3.5 text-[#4A6B1A]" />
                               <span>Stop Audio</span>
                             </>
                           ) : (
                             <>
-                              <Volume2 className="w-3.5 h-3.5 text-purple-600" />
+                              <Volume2 className="w-3.5 h-3.5 text-[#4A6B1A]" />
                               <span>Read Aloud</span>
                             </>
                           )}
@@ -1469,7 +1469,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           <button
                             type="button"
                             onClick={() => handleSelectAnswer(-1)}
-                            className="text-xs font-bold text-slate-500 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 px-3 py-1.5 rounded-lg transition-all active:scale-95 shadow-sm"
+                            className="text-xs font-bold text-slate-600 hover:text-red-600 bg-white hover:bg-red-50 border border-[#C6E870] hover:border-red-200 px-3 py-1.5 rounded-lg transition-all active:scale-95 shadow-sm"
                           >
                             ✕ Clear Choice
                           </button>
@@ -1488,16 +1488,16 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             onClick={() => handleSelectAnswer(idx)}
                             className={`w-full text-left px-4 py-3.5 rounded-xl border-2 text-sm font-medium transition-all flex items-center justify-between group ${
                               isSelected
-                                ? 'border-purple-600 bg-purple-50/70 text-purple-950 shadow-sm ring-1 ring-purple-400/30'
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-green-300 hover:bg-slate-50'
+                                ? 'border-[#C6E870] bg-[#EAF9C8]/70 text-[#2F4A10] shadow-sm ring-1 ring-[#4A6B1A]/20'
+                                : 'border-[#C6E870] bg-white text-slate-700 hover:border-[#C6E870] hover:bg-[#EAF9C8]/30'
                             }`}
                           >
                             <div className="flex items-center gap-3">
                               <span
                                 className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold transition-colors ${
                                   isSelected
-                                    ? 'bg-purple-600 text-white shadow-sm'
-                                    : 'bg-slate-100 text-slate-600 group-hover:bg-green-100 group-hover:text-green-700'
+                                    ? 'bg-[#4A6B1A] text-white shadow-sm'
+                                    : 'bg-[#EAF9C8]/30 text-slate-600 group-hover:bg-[#EAF9C8] group-hover:text-[#2F4A10]'
                                 }`}
                               >
                                 {optionLetter}
@@ -1505,7 +1505,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                               <span className="font-semibold">{opt}</span>
                             </div>
                             {isSelected && (
-                              <CheckCircle2 className="w-4 h-4 text-purple-600 flex-shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-[#4A6B1A] flex-shrink-0" />
                             )}
                           </button>
                         );
@@ -1514,12 +1514,12 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                   </div>
 
                   {/* Navigation Bar */}
-                  <div className="p-4 border-t border-slate-100 flex items-center justify-between gap-2 bg-white">
+                  <div className="p-4 border-t border-[#C6E870]/40 flex items-center justify-between gap-2 bg-white">
                     {/* Previous Button */}
                     <button
                       onClick={() => setQuizPlayerIndex(i => Math.max(0, i - 1))}
                       disabled={quizPlayerIndex === 0}
-                      className="inline-flex items-center gap-1 px-3.5 py-2 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-30 disabled:hover:bg-slate-100 rounded-xl transition-all active:scale-95 shrink-0"
+                      className="inline-flex items-center gap-1 px-3.5 py-2 text-sm font-bold text-slate-700 bg-[#EAF9C8]/30 hover:bg-[#C6E870]/40 disabled:opacity-30 disabled:hover:bg-[#EAF9C8]/30 rounded-xl transition-all active:scale-95 shrink-0"
                     >
                       <ChevronLeft className="w-4 h-4" /> Previous
                     </button>
@@ -1532,10 +1532,10 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           onClick={() => setQuizPlayerIndex(i)}
                           className={`w-7 h-7 shrink-0 rounded-full text-xs font-bold transition-all ${
                             i === quizPlayerIndex
-                              ? 'bg-purple-900 text-white ring-2 ring-purple-300 shadow-sm scale-105'
+                              ? 'bg-[#2F4A10] text-white ring-2 ring-[#4A6B1A]/20 shadow-sm scale-105'
                               : quizPlayerAnswers[i]?.selectedIndex >= 0
-                              ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                              : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                              ? 'bg-[#EAF9C8] text-[#2F4A10] hover:bg-[#EAF9C8]'
+                              : 'bg-[#EAF9C8]/30 text-slate-600 hover:bg-[#C6E870]/40'
                           }`}
                         >
                           {i + 1}
@@ -1548,7 +1548,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       {quizPlayerIndex < quizPlayerQuestions.length - 1 ? (
                         <button
                           onClick={() => setQuizPlayerIndex(i => i + 1)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-white bg-green-600 hover:bg-green-700 rounded-xl shadow-md shadow-green-500/20 transition-all active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] rounded-xl shadow-md transition-all active:scale-95"
                         >
                           Next <ChevronRight className="w-4 h-4" />
                         </button>
@@ -1556,7 +1556,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                         <button
                           onClick={() => setShowSubmitConfirm(true)}
                           disabled={isSubmitting}
-                          className="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-md shadow-emerald-500/20 transition-all active:scale-95 disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] rounded-xl shadow-md transition-all active:scale-95 disabled:opacity-60"
                         >
                           <CheckCircle2 className="w-4 h-4" /> Submit Quiz
                         </button>
@@ -1566,36 +1566,36 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
                   {/* Submit Confirmation Modal Overlay */}
                   {showSubmitConfirm && (
-                    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-                      <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-100 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 p-4">
+                      <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-md border border-[#C6E870]/40 space-y-4 animate-in fade-in zoom-in-95 duration-150">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                          <div className="w-10 h-10 rounded-xl bg-[#EAF9C8] text-[#2F4A10] flex items-center justify-center font-bold">
                             <CheckCircle2 className="w-6 h-6" />
                           </div>
                           <div>
                             <h3 className="text-lg font-bold text-slate-900">Ready to Submit?</h3>
-                            <p className="text-xs text-slate-500">Review your progress before final submission</p>
+                            <p className="text-xs text-slate-600">Review your progress before final submission</p>
                           </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 py-1">
-                          <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-center">
-                            <p className="text-2xl font-black text-emerald-700">{answered}</p>
-                            <p className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Answered</p>
+                          <div className="bg-[#EAF9C8] border border-[#C6E870] rounded-xl p-3 text-center">
+                            <p className="text-2xl font-black text-[#2F4A10]">{answered}</p>
+                            <p className="text-[11px] font-bold text-[#2F4A10] uppercase tracking-wider">Answered</p>
                           </div>
-                          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                          <div className="bg-[#EAF9C8]/30 border border-[#C6E870] rounded-xl p-3 text-center">
                             <p className="text-2xl font-black text-slate-700">{unattempted}</p>
-                            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Unattempted</p>
+                            <p className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Unattempted</p>
                           </div>
                         </div>
 
                         {quizPlayerQuiz.enableNegativeMarking && (
-                          <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
+                          <div className="p-3 bg-[#FFC31F] border border-[#F0B000] rounded-xl text-xs text-[#1A1A1A]">
                             ⚠️ <strong>Negative Marking:</strong> Wrong answers deduct {quizPlayerQuiz.negativeMark || 0.25} marks. Unattempted questions receive 0 penalty.
                           </div>
                         )}
 
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-slate-600">
                           Once submitted, your answers will be graded immediately and cannot be modified.
                         </p>
 
@@ -1603,7 +1603,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                           <button
                             type="button"
                             onClick={() => setShowSubmitConfirm(false)}
-                            className="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all"
+                            className="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-[#2F4A10] bg-[#EAF9C8]/30 hover:bg-[#C6E870]/40 rounded-xl transition-all"
                           >
                             Back to Quiz
                           </button>
@@ -1611,7 +1611,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                             type="button"
                             onClick={handleSubmitQuiz}
                             disabled={isSubmitting}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-md shadow-emerald-500/20 transition-all active:scale-95 disabled:opacity-60"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-[#1A1A1A] bg-[#FFC31F] hover:bg-[#F0B000] rounded-xl shadow-md transition-all active:scale-95 disabled:opacity-60"
                           >
                             {isSubmitting ? (
                               <><Loader size="sm" /> Submitting...</>
@@ -1630,8 +1630,8 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
             {/* RESULT */}
             {quizPlayerPhase === 'result' && quizResult && (
               <>
-                <div className={`p-6 text-center ${ quizResult.passed ? 'bg-gradient-to-br from-emerald-500 to-green-600' : 'bg-gradient-to-br from-red-500 to-rose-600'} text-white`}>
-                  <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3">
+                <div className={`p-6 text-center ${quizResult.passed ? 'bg-[#EAF9C8] text-[#2F4A10]' : 'bg-red-50 text-red-700'}`}>
+                  <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-3">
                     {quizResult.passed ? <Award className="w-8 h-8" /> : <XCircle className="w-8 h-8" />}
                   </div>
                   <p className="text-4xl font-black mb-0.5">{quizResult.score ?? quizResult.percentScore}%</p>
@@ -1642,43 +1642,43 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                 <div className="overflow-y-auto p-5 space-y-4 flex-1">
                   {/* Summary Metric Counters */}
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
-                      <p className="text-xl font-black text-emerald-700">{quizResult.correctCount ?? 0}</p>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 mt-0.5">Correct</p>
+                    <div className="bg-[#EAF9C8] border border-[#C6E870] rounded-xl p-3 text-center">
+                      <p className="text-xl font-black text-[#2F4A10]">{quizResult.correctCount ?? 0}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#2F4A10] mt-0.5">Correct</p>
                     </div>
-                    <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 text-center">
-                      <p className="text-xl font-black text-rose-700">{quizResult.wrongCount ?? 0}</p>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-rose-600 mt-0.5">Wrong</p>
+                    <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-center">
+                      <p className="text-xl font-black text-red-700">{quizResult.wrongCount ?? 0}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-red-600 mt-0.5">Wrong</p>
                     </div>
-                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                    <div className="bg-[#EAF9C8]/30 border border-[#C6E870] rounded-xl p-3 text-center">
                       <p className="text-xl font-black text-slate-700">{quizResult.unattemptedCount ?? 0}</p>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Unattempted</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600 mt-0.5">Unattempted</p>
                     </div>
                   </div>
 
                   {/* Mathematical Calculation Card */}
                   {quizResult.markingScheme?.enableNegativeMarking && (
-                    <div className="p-3.5 bg-slate-900 text-white rounded-xl space-y-2 text-xs">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                    <div className="p-3.5 bg-[#EAF9C8] text-[#2F4A10] border border-[#C6E870] rounded-xl space-y-2 text-xs">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center justify-between">
                         <span>PPSC Marking Calculation</span>
-                        <span className="text-emerald-400">Total: {quizResult.totalMarks} / {quizResult.maxMarks}</span>
+                        <span className="text-[#4A6B1A]">Total: {quizResult.totalMarks} / {quizResult.maxMarks}</span>
                       </p>
-                      <div className="font-mono text-[11px] bg-slate-800 p-2.5 rounded-lg space-y-1">
+                      <div className="font-mono text-[11px] bg-white border border-[#C6E870]/40 p-2.5 rounded-lg space-y-1">
                         <div className="flex justify-between">
-                          <span className="text-emerald-400">Correct ({quizResult.correctCount} × +{quizResult.markingScheme.correctMark})</span>
+                          <span className="text-[#4A6B1A]">Correct ({quizResult.correctCount} × +{quizResult.markingScheme.correctMark})</span>
                           <span>+{((quizResult.correctCount || 0) * (quizResult.markingScheme.correctMark || 1)).toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-rose-400">Wrong ({quizResult.wrongCount} × -{quizResult.markingScheme.negativeMark})</span>
+                          <span className="text-red-600">Wrong ({quizResult.wrongCount} × -{quizResult.markingScheme.negativeMark})</span>
                           <span>-{((quizResult.wrongCount || 0) * (quizResult.markingScheme.negativeMark || 0)).toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-400">Unattempted ({quizResult.unattemptedCount} × {quizResult.markingScheme.unattemptedMark})</span>
+                          <span className="text-slate-600">Unattempted ({quizResult.unattemptedCount} × {quizResult.markingScheme.unattemptedMark})</span>
                           <span>+{((quizResult.unattemptedCount || 0) * (quizResult.markingScheme.unattemptedMark || 0)).toFixed(2)}</span>
                         </div>
                         <div className="pt-1.5 border-t border-slate-700 flex justify-between font-bold text-white">
                           <span>Final Score:</span>
-                          <span className="text-emerald-400">{quizResult.totalMarks} Marks ({quizResult.percentScore}%)</span>
+                          <span className="text-[#4A6B1A]">{quizResult.totalMarks} Marks ({quizResult.percentScore}%)</span>
                         </div>
                       </div>
                     </div>
@@ -1702,7 +1702,7 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       return (
                         <div className="space-y-3 pt-2">
                           <div className="flex items-center justify-between">
-                            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <p className="text-xs font-bold text-slate-600 uppercase tracking-widest flex items-center gap-1.5">
                               <span>📝</span> Detailed Question Review & Explanations ({breakdown.length})
                             </p>
                           </div>
@@ -1726,33 +1726,33 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                                 key={idx}
                                 className={`p-4 rounded-2xl border transition-all ${
                                   isCorrect
-                                    ? 'bg-emerald-50/60 border-emerald-200'
+                                    ? 'bg-[#EAF9C8]/60 border-[#C6E870]'
                                     : isWrong
-                                    ? 'bg-rose-50/60 border-rose-200'
-                                    : 'bg-slate-50 border-slate-200'
+                                    ? 'bg-red-50/60 border-red-200'
+                                    : 'bg-[#EAF9C8]/30 border-[#C6E870]'
                                 }`}
                               >
                                 {/* Question Title Header */}
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="flex-1 space-y-1.5">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                      <span className="text-[11px] font-bold text-slate-700 bg-white px-2.5 py-0.5 rounded-md border border-slate-200 shadow-xs">
+                                      <span className="text-[11px] font-bold text-slate-700 bg-white px-2.5 py-0.5 rounded-md border border-[#C6E870] shadow-xs">
                                         Q{idx + 1}
                                       </span>
                                       {isCorrect && (
-                                        <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-md flex items-center gap-1">
-                                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                                        <span className="text-[11px] font-bold text-[#2F4A10] bg-[#EAF9C8] px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                                          <CheckCircle2 className="w-3 h-3 text-[#2F4A10]" />
                                           +{item.marksAwarded ?? 1} Correct
                                         </span>
                                       )}
                                       {isWrong && (
-                                        <span className="text-[11px] font-bold text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-md flex items-center gap-1">
-                                          <XCircle className="w-3 h-3 text-rose-600" />
+                                        <span className="text-[11px] font-bold text-red-800 bg-red-100 px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                                          <XCircle className="w-3 h-3 text-red-600" />
                                           {item.marksAwarded !== undefined ? item.marksAwarded : '-0.25'} Wrong
                                         </span>
                                       )}
                                       {isUnattempted && (
-                                        <span className="text-[11px] font-bold text-slate-700 bg-slate-200 px-2.5 py-0.5 rounded-md">
+                                        <span className="text-[11px] font-bold text-slate-700 bg-[#C6E870]/40 px-2.5 py-0.5 rounded-md">
                                           0 Unattempted
                                         </span>
                                       )}
@@ -1764,15 +1764,15 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
                                   <div className="shrink-0">
                                     {isCorrect ? (
-                                      <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                      <div className="w-8 h-8 rounded-full bg-[#EAF9C8] text-[#2F4A10] flex items-center justify-center">
                                         <CheckCircle2 className="w-5 h-5" />
                                       </div>
                                     ) : isWrong ? (
-                                      <div className="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+                                      <div className="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
                                         <XCircle className="w-5 h-5" />
                                       </div>
                                     ) : (
-                                      <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-xs">
+                                      <div className="w-8 h-8 rounded-full bg-[#C6E870]/40 text-slate-600 flex items-center justify-center font-bold text-xs">
                                         -
                                       </div>
                                     )}
@@ -1791,19 +1791,19 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                                           key={optIdx}
                                           className={`text-xs px-3 py-2 rounded-xl flex items-center justify-between border ${
                                             isActualCorrect
-                                              ? 'bg-emerald-100/80 border-emerald-300 text-emerald-950 font-semibold'
+                                              ? 'bg-[#EAF9C8]/80 border-[#C6E870] text-[#2F4A10] font-semibold'
                                               : isStudentChoice && !isActualCorrect
-                                              ? 'bg-rose-100/80 border-rose-300 text-rose-950 font-semibold'
-                                              : 'bg-white/80 border-slate-200 text-slate-600'
+                                              ? 'bg-red-100/80 border-red-200 text-red-700 font-semibold'
+                                              : 'bg-white border-[#C6E870] text-slate-600'
                                           }`}
                                         >
                                           <div className="flex items-center gap-2">
                                             <span className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-bold ${
                                               isActualCorrect
-                                                ? 'bg-emerald-600 text-white'
+                                                ? 'bg-[#4A6B1A] text-white'
                                                 : isStudentChoice
-                                                ? 'bg-rose-600 text-white'
-                                                : 'bg-slate-100 text-slate-500'
+                                                ? 'bg-red-600 text-white'
+                                                : 'bg-[#EAF9C8]/30 text-slate-600'
                                             }`}>
                                               {optionLetters[optIdx] || optIdx + 1}
                                             </span>
@@ -1812,12 +1812,12 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
                                           <div className="flex items-center gap-1.5 shrink-0 text-[11px] font-bold">
                                             {isStudentChoice && (
-                                              <span className={`px-2 py-0.5 rounded ${isActualCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}`}>
+                                              <span className={`px-2 py-0.5 rounded ${isActualCorrect ? 'bg-[#EAF9C8] text-[#2F4A10]' : 'bg-red-100 text-red-900'}`}>
                                                 Your Answer
                                               </span>
                                             )}
                                             {isActualCorrect && (
-                                              <span className="bg-emerald-600 text-white px-2 py-0.5 rounded flex items-center gap-1">
+                                              <span className="bg-[#4A6B1A] text-white px-2 py-0.5 rounded flex items-center gap-1">
                                                 <CheckCircle2 className="w-3 h-3" /> Correct Answer
                                               </span>
                                             )}
@@ -1830,17 +1830,17 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
 
                                 {/* Answer Explanation Card */}
                                 {explanation ? (
-                                  <div className="mt-3 p-3 bg-amber-50/90 border border-amber-200 rounded-xl text-xs space-y-1">
-                                    <div className="flex items-center gap-1.5 font-bold text-amber-900">
+                                  <div className="mt-3 p-3 bg-[#FFC31F]/90 border border-[#F0B000] rounded-xl text-xs space-y-1">
+                                    <div className="flex items-center gap-1.5 font-bold text-[#1A1A1A]">
                                       <span>💡</span>
                                       <span className="uppercase tracking-wider text-[10px]">Explanation</span>
                                     </div>
-                                    <p className="text-amber-950 font-medium leading-relaxed pl-5">
+                                    <p className="text-[#1A1A1A] font-medium leading-relaxed pl-5">
                                       {explanation}
                                     </p>
                                   </div>
                                 ) : (
-                                  <div className="mt-2 text-[11px] text-slate-400 italic">
+                                  <div className="mt-2 text-[11px] text-slate-600 italic">
                                     No specific explanation provided for this question.
                                   </div>
                                 )}
@@ -1851,24 +1851,24 @@ export default function QuizzesPage({ params }: { params: Promise<{ id: string }
                       );
                     }
                     return (
-                      <div className="text-center text-slate-500 py-6 text-sm bg-slate-50 rounded-xl border border-slate-200">
+                      <div className="text-center text-slate-600 py-6 text-sm bg-[#EAF9C8]/30 rounded-xl border border-[#C6E870]">
                         Detailed breakdown is not available for this attempt.
                       </div>
                     );
                   })()}
                 </div>
-                <div className="p-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="p-4 border-t border-[#C6E870]/40 flex items-center justify-between gap-3">
                   {quizPlayerQuiz && (quizPlayerQuiz.allowRetake !== false || (quizPlayerQuiz.myAttempts || 0) < (quizPlayerQuiz.maxAttempts || 1)) ? (
                     <button
                       onClick={handleBeginAttempt}
                       disabled={isSubmitting}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-xl shadow-sm transition-all active:scale-95 disabled:opacity-60"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FFC31F] hover:bg-[#F0B000] text-[#1A1A1A] text-sm font-bold rounded-xl shadow-sm transition-all active:scale-95 disabled:opacity-60"
                     >
                       <RotateCcw className="w-4 h-4" />
                       Retake Quiz
                     </button>
                   ) : <div />}
-                  <button onClick={() => setShowQuizPlayer(false)} className="px-6 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-xl hover:bg-slate-800 transition-all shadow-sm">Close</button>
+                  <button onClick={() => setShowQuizPlayer(false)} className="px-6 py-2.5 bg-white border border-[#C6E870] text-[#2F4A10] text-sm font-bold rounded-xl hover:bg-[#EAF9C8] transition-all shadow-sm">Close</button>
                 </div>
               </>
             )}

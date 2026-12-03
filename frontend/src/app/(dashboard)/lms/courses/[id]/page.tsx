@@ -197,7 +197,7 @@ export default function CourseOverviewPage({
                 currentCourse.stats?.assignments || 0,
                 currentCourse.stats?.quizzes || 0,
               ],
-              backgroundColor: ["#3b82f6", "#10b981", "#f59e0b"],
+              backgroundColor: ["#4A6B1A", "#FFC31F", "#C6E870"],
               borderColor: "#ffffff",
               borderWidth: 2,
             },
@@ -257,31 +257,31 @@ export default function CourseOverviewPage({
       name: "Video Lectures",
       icon: Video,
       href: `/lms/courses/${courseId}/lectures`,
-      color: "from-green-600 to-green-700",
+      color: "bg-[#4A6B1A]",
     },
     {
       name: "Study Material",
       icon: BookOpen,
       href: `/lms/courses/${courseId}/sessions`,
-      color: "from-green-600 to-green-700",
+      color: "bg-[#4A6B1A]",
     },
     {
       name: "Assignments",
       icon: FileText,
       href: `/lms/courses/${courseId}/assignments`,
-      color: "from-green-600 to-green-700",
+      color: "bg-[#4A6B1A]",
     },
     {
       name: "Quizzes",
       icon: CheckCircle,
       href: `/lms/courses/${courseId}/quiz`,
-      color: "from-green-600 to-green-700",
+      color: "bg-[#4A6B1A]",
     },
     {
       name: "Performance",
       icon: BarChart3,
       href: `/lms/courses/${courseId}/performance`,
-      color: "from-green-600 to-green-700",
+      color: "bg-[#4A6B1A]",
     },
   ];
 
@@ -290,7 +290,7 @@ export default function CourseOverviewPage({
     <div className="flex items-center mb-6">
       <Link
         href="/lms"
-        className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-xl shadow-md hover:bg-green-700 transition-all group active:scale-[0.98] shadow-green-500/20"
+        className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#C6E870] text-[#2F4A10] text-sm font-bold rounded-xl shadow-sm hover:bg-[#EAF9C8] transition-all group active:scale-[0.98]"
       >
         <ChevronLeft className="w-4 h-4 transform group-hover:-translate-x-0.5 transition-transform" />
         Back to Courses
@@ -299,45 +299,21 @@ export default function CourseOverviewPage({
     <div className="space-y-8">
     
       {/* Abstract Hero Section */}
-      <div className="relative w-full min-h-80 rounded-2xl overflow-hidden bg-white border border-slate-200">
+      <div className="relative w-full min-h-80 rounded-2xl overflow-hidden bg-white border border-[#C6E870]">
         {/* Abstract background patterns */}
         <svg
           className="absolute inset-0 w-full h-full"
           viewBox="0 0 1200 400"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Animated background circles */}
-          <defs>
-            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop
-                offset="0%"
-                style={{ stopColor: "#16a34a", stopOpacity: 0.1 }}
-              />
-              <stop
-                offset="100%"
-                style={{ stopColor: "#15803d", stopOpacity: 0.05 }}
-              />
-            </linearGradient>
-            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop
-                offset="0%"
-                style={{ stopColor: "#22c55e", stopOpacity: 0.08 }}
-              />
-              <stop
-                offset="100%"
-                style={{ stopColor: "#16a34a", stopOpacity: 0.05 }}
-              />
-            </linearGradient>
-          </defs>
-
           {/* Large circles */}
-          <circle cx="100" cy="80" r="120" fill="url(#grad1)" />
-          <circle cx="1100" cy="320" r="150" fill="url(#grad2)" />
+          <circle cx="100" cy="80" r="120" fill="#EAF9C8" opacity="0.7" />
+          <circle cx="1100" cy="320" r="150" fill="#EAF9C8" opacity="0.7" />
 
           {/* Wave patterns */}
           <path
             d="M 0 200 Q 300 100 600 200 T 1200 200 L 1200 400 L 0 400 Z"
-            fill="#f0fdf4"
+            fill="#EAF9C8"
             opacity="0.3"
           />
 
@@ -348,13 +324,13 @@ export default function CourseOverviewPage({
             width="80"
             height="80"
             rx="12"
-            fill="url(#grad1)"
-            opacity="0.6"
+            fill="#C6E870"
+            opacity="0.4"
           />
           <polygon
             points="200,350 250,280 300,350"
-            fill="url(#grad2)"
-            opacity="0.5"
+            fill="#C6E870"
+            opacity="0.4"
           />
         </svg>
 
@@ -367,7 +343,7 @@ export default function CourseOverviewPage({
                 <span
                   className={`text-xs font-bold tracking-wider px-3 py-1.5 rounded-full uppercase ${
                     currentCourse.status === "active"
-                      ? "bg-green-100 text-green-700 border border-green-200"
+                      ? "bg-[#EAF9C8] text-[#2F4A10] border border-[#C6E870]"
                       : currentCourse.status === "draft"
                         ? "bg-slate-100 text-slate-700 border border-slate-300"
                         : "bg-slate-100 text-slate-700 border border-slate-300"
@@ -408,14 +384,14 @@ export default function CourseOverviewPage({
               <div className="flex gap-3">
                 <button
                   onClick={openEditModal}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-slate-200 text-slate-700 font-semibold rounded-lg hover:bg-slate-50 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-[#C6E870] text-[#2F4A10] font-semibold rounded-lg hover:bg-[#EAF9C8] transition-colors shadow-sm"
                 >
                   <Settings className="w-5 h-5" />
                   Edit Course
                 </button>
                 <button
                   onClick={() => setShowEnrollModal(true)}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors shadow-md hover:shadow-lg"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#FFC31F] text-[#1A1A1A] font-semibold rounded-lg hover:bg-[#F0B000] transition-colors shadow-md hover:shadow-lg"
                 >
                   <UserPlus className="w-5 h-5" />
                   Enroll Student
@@ -434,9 +410,9 @@ export default function CourseOverviewPage({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {navigationTabs.map((tab) => (
             <Link key={tab.name} href={tab.href}>
-              <div className="group bg-white border border-slate-200 rounded-lg p-5 hover:shadow-md hover:border-slate-300 transition-all h-full cursor-pointer hover:bg-slate-50/50">
+              <div className="group bg-white border border-[#C6E870] rounded-lg p-5 hover:shadow-md hover:border-[#4A6B1A] transition-all h-full cursor-pointer hover:bg-[#EAF9C8]/30">
                 <div
-                  className={`w-11 h-11 rounded-lg bg-gradient-to-br ${tab.color} text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}
+                  className={`w-11 h-11 rounded-lg ${tab.color} text-white flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}
                 >
                   <tab.icon className="w-5 h-5" />
                 </div>
@@ -455,21 +431,20 @@ export default function CourseOverviewPage({
       </div>
 
       {/* Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent my-8"></div>
+      <div className="h-px bg-[#C6E870]/60 my-8"></div>
 
       {/* Analytics Section - 4 Column Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Instructor Card */}
-        <div className="lg:col-span-1 bg-white border border-slate-200 rounded-lg p-6 flex flex-col hover:shadow-md hover:border-slate-300 transition-all">
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-6">
+        <div className="lg:col-span-1 bg-white border border-[#C6E870] rounded-lg p-6 flex flex-col hover:shadow-md hover:border-[#4A6B1A] transition-all">
+          <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-6">
             Instructor
           </p>
 
           <div className="flex flex-col items-center text-center flex-1">
-            {/* Avatar with gradient ring */}
+            {/* Avatar */}
             <div className="relative mb-4">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-full blur-md opacity-50"></div>
-              <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-bold text-2xl shadow-md border-2 border-white">
+              <div className="relative w-20 h-20 rounded-full bg-[#4A6B1A] flex items-center justify-center text-white font-bold text-2xl shadow-md border-2 border-white">
                 {currentCourse.instructor?.name?.charAt(0) || "I"}
               </div>
             </div>
@@ -478,45 +453,45 @@ export default function CourseOverviewPage({
             <h3 className="text-sm font-bold text-slate-900 mb-1 leading-snug">
               {currentCourse.instructor?.name || "Unassigned"}
             </h3>
-            <p className="text-xs text-slate-500 break-all line-clamp-2 mb-4">
+            <p className="text-xs text-slate-600 break-all line-clamp-2 mb-4">
               {currentCourse.instructor?.email || "No email provided"}
             </p>
 
             {/* Divider */}
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent my-4"></div>
+            <div className="w-full h-px bg-[#C6E870]/60 my-4"></div>
 
             {/* Quick Stats */}
             <div className="w-full space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                  <div className="w-2 h-2 rounded-full bg-[#4A6B1A]"></div>
                   <span className="text-xs text-slate-600 font-medium">
                     Students
                   </span>
                 </div>
-                <span className="text-sm font-bold text-green-600">
+                <span className="text-sm font-bold text-[#4A6B1A]">
                   {currentCourse.enrolledStudents?.length || 0}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-600"></div>
+                  <div className="w-2 h-2 rounded-full bg-[#4A6B1A]"></div>
                   <span className="text-xs text-slate-600 font-medium">
                     Study Material
                   </span>
                 </div>
-                <span className="text-sm font-bold text-green-600">
+                <span className="text-sm font-bold text-[#4A6B1A]">
                   {currentCourse.stats?.sessions || 0}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-700"></div>
+                  <div className="w-2 h-2 rounded-full bg-[#4A6B1A]"></div>
                   <span className="text-xs text-slate-600 font-medium">
                     Assignments
                   </span>
                 </div>
-                <span className="text-sm font-bold text-green-600">
+                <span className="text-sm font-bold text-[#4A6B1A]">
                   {currentCourse.stats?.assignments || 0}
                 </span>
               </div>
@@ -525,17 +500,17 @@ export default function CourseOverviewPage({
         </div>
 
         {/* Content Distribution Chart */}
-        <div className="lg:col-span-1 bg-white border border-slate-200 rounded-lg p-6 flex flex-col">
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-6">
+        <div className="lg:col-span-1 bg-white border border-[#C6E870] rounded-lg p-6 flex flex-col">
+          <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-6">
             Content Distribution
           </p>
           {(currentCourse.stats?.sessions || 0) + (currentCourse.stats?.assignments || 0) + (currentCourse.stats?.quizzes || 0) === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center gap-3 min-h-[200px]">
-              <div className="w-16 h-16 rounded-full border-4 border-dashed border-slate-200 flex items-center justify-center">
-                <BookOpen className="w-7 h-7 text-slate-300" />
+              <div className="w-16 h-16 rounded-full border-4 border-dashed border-[#C6E870] flex items-center justify-center">
+                <BookOpen className="w-7 h-7 text-[#C6E870]" />
               </div>
-              <p className="text-sm font-medium text-slate-400">No content added yet</p>
-              <p className="text-xs text-slate-300">Sessions, assignments and quizzes will appear here</p>
+              <p className="text-sm font-medium text-slate-600">No content added yet</p>
+              <p className="text-xs text-slate-500">Sessions, assignments and quizzes will appear here</p>
             </div>
           ) : (
             <div style={{ height: "240px", position: "relative", width: "100%", flex: 1 }}>
@@ -545,38 +520,38 @@ export default function CourseOverviewPage({
         </div>
 
         {/* Quick Stats - 2 columns */}
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-6">
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-6">
+        <div className="lg:col-span-2 bg-white border border-[#C6E870] rounded-lg p-6">
+          <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-6">
             Course Statistics
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-            <div className="p-3 bg-green-50 rounded-lg border border-green-100">
-              <p className="text-2xl font-bold text-green-700">
+            <div className="p-3 bg-[#EAF9C8] rounded-lg border border-[#C6E870]">
+              <p className="text-2xl font-bold text-[#4A6B1A]">
                 {currentCourse.enrolledStudents?.length || 0}
               </p>
               <p className="text-xs text-slate-600 mt-1 font-medium uppercase leading-tight">
                 {isTeacherOrAdmin ? "Students" : "Learners"}
               </p>
             </div>
-            <div className="p-3 bg-green-50 rounded-lg border border-green-100">
-              <p className="text-2xl font-bold text-green-700">
+            <div className="p-3 bg-[#EAF9C8] rounded-lg border border-[#C6E870]">
+              <p className="text-2xl font-bold text-[#4A6B1A]">
                 {currentCourse.stats?.sessions || 0}
               </p>
               <p className="text-xs text-slate-600 mt-1 font-medium uppercase leading-tight">
                 Sessions
               </p>
             </div>
-            <div className="p-3 bg-green-50 rounded-lg border border-green-100">
-              <p className="text-2xl font-bold text-green-700">
+            <div className="p-3 bg-[#EAF9C8] rounded-lg border border-[#C6E870]">
+              <p className="text-2xl font-bold text-[#4A6B1A]">
                 {currentCourse.stats?.assignments || 0}
               </p>
               <p className="text-xs text-slate-600 mt-1 font-medium uppercase leading-tight">
                 Assignments
               </p>
             </div>
-            <div className="p-3 bg-green-50 rounded-lg border border-green-100">
-              <p className="text-2xl font-bold text-green-700">
+            <div className="p-3 bg-[#EAF9C8] rounded-lg border border-[#C6E870]">
+              <p className="text-2xl font-bold text-[#4A6B1A]">
                 {currentCourse.stats?.quizzes || 0}
               </p>
               <p className="text-xs text-slate-600 mt-1 font-medium uppercase leading-tight">
@@ -586,22 +561,22 @@ export default function CourseOverviewPage({
           </div>
 
           {/* Progress bars */}
-          <div className="space-y-4 border-t border-slate-100 pt-6">
+          <div className="space-y-4 border-t border-[#C6E870]/60 pt-6">
             {[
               {
                 label: "Study Material",
                 value: currentCourse.stats?.sessions || 0,
-                color: "bg-green-600",
+                color: "bg-[#4A6B1A]",
               },
               {
                 label: "Assignments",
                 value: currentCourse.stats?.assignments || 0,
-                color: "bg-green-500",
+                color: "bg-[#FFC31F]",
               },
               {
                 label: "Quizzes",
                 value: currentCourse.stats?.quizzes || 0,
-                color: "bg-green-700",
+                color: "bg-[#C6E870]",
               },
             ].map((item) => {
               const total =
@@ -621,7 +596,7 @@ export default function CourseOverviewPage({
                       {percentage}%
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#EAF9C8] rounded-full overflow-hidden">
                     <div
                       className={`h-full ${item.color} rounded-full transition-all duration-500`}
                       style={{ width: `${percentage}%` }}
@@ -636,11 +611,11 @@ export default function CourseOverviewPage({
 
       {/* Edit Course Modal */}
       {showEditModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="bg-gradient-to-r from-slate-800 to-slate-900 px-6 py-4 flex justify-between items-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh] border border-[#C6E870]">
+            <div className="bg-[#4A6B1A] px-6 py-4 flex justify-between items-center">
               <div className="flex items-center gap-2">
-                <Settings className="w-5 h-5 text-green-400" />
+                <Settings className="w-5 h-5 text-[#EAF9C8]" />
                 <h2 className="text-xl font-bold text-white">Edit Course Settings</h2>
               </div>
               <button
@@ -660,7 +635,7 @@ export default function CourseOverviewPage({
                       type="text"
                       value={editFormData.title}
                       onChange={(e) => setEditFormData({ ...editFormData, title: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all"
+                      className="w-full rounded-lg border border-[#C6E870] px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all"
                     />
                   </div>
                   <div>
@@ -669,7 +644,7 @@ export default function CourseOverviewPage({
                       rows={4}
                       value={editFormData.description}
                       onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
-                      className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all"
+                      className="w-full rounded-lg border border-[#C6E870] px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -680,7 +655,7 @@ export default function CourseOverviewPage({
                     type="text"
                     value={editFormData.duration}
                     onChange={(e) => setEditFormData({ ...editFormData, duration: e.target.value })}
-                    className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all"
+                    className="w-full rounded-lg border border-[#C6E870] px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all"
                   />
                 </div>
 
@@ -689,7 +664,7 @@ export default function CourseOverviewPage({
                   <select
                     value={editFormData.status}
                     onChange={(e) => setEditFormData({ ...editFormData, status: e.target.value as any })}
-                    className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all bg-white"
+                    className="w-full rounded-lg border border-[#C6E870] px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all bg-white"
                   >
                     <option value="draft">Draft</option>
                     <option value="active">Active</option>
@@ -699,14 +674,14 @@ export default function CourseOverviewPage({
 
 
 
-                <div className="md:col-span-2 pt-4 border-t border-slate-100">
+                <div className="md:col-span-2 pt-4 border-t border-[#C6E870]/60">
                   <h3 className="text-sm font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <CheckCircle className="w-4 h-4 text-[#4A6B1A]" />
                     Completion Criteria
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-500 mb-1.5 uppercase">Min Attendance %</label>
+                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Min Attendance %</label>
                       <input
                         type="number"
                         min="0"
@@ -716,11 +691,11 @@ export default function CourseOverviewPage({
                           ...editFormData,
                           completionCriteria: { ...editFormData.completionCriteria, minAttendancePercent: parseInt(e.target.value) }
                         })}
-                        className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all"
+                        className="w-full rounded-lg border border-[#C6E870] px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-500 mb-1.5 uppercase">Min Assignment Score %</label>
+                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Min Assignment Score %</label>
                       <input
                         type="number"
                         min="0"
@@ -730,11 +705,11 @@ export default function CourseOverviewPage({
                           ...editFormData,
                           completionCriteria: { ...editFormData.completionCriteria, minAssignmentScore: parseInt(e.target.value) }
                         })}
-                        className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all"
+                        className="w-full rounded-lg border border-[#C6E870] px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-500 mb-1.5 uppercase">Min Quiz Score %</label>
+                      <label className="block text-xs font-semibold text-slate-600 mb-1.5 uppercase">Min Quiz Score %</label>
                       <input
                         type="number"
                         min="0"
@@ -744,25 +719,25 @@ export default function CourseOverviewPage({
                           ...editFormData,
                           completionCriteria: { ...editFormData.completionCriteria, minQuizScore: parseInt(e.target.value) }
                         })}
-                        className="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all"
+                        className="w-full rounded-lg border border-[#C6E870] px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all"
                       />
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-slate-100 flex justify-end gap-3">
+              <div className="pt-6 border-t border-[#C6E870]/60 flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setShowEditModal(false)}
-                  className="px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                  className="px-6 py-2.5 text-sm font-semibold text-[#2F4A10] hover:bg-[#EAF9C8] rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-6 py-2.5 bg-green-600 text-sm font-semibold text-white rounded-lg hover:bg-green-700 disabled:opacity-50 transition-colors shadow-md"
+                  className="px-6 py-2.5 bg-[#FFC31F] text-sm font-semibold text-[#1A1A1A] rounded-lg hover:bg-[#F0B000] disabled:opacity-50 transition-colors shadow-md"
                 >
                   {isUpdating ? <><Loader size="sm" /> Saving...</> : "Save Changes"}
                 </button>
@@ -774,9 +749,9 @@ export default function CourseOverviewPage({
 
       {/* Enroll Modal */}
       {showEnrollModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4 flex justify-between items-center shrink-0">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-3xl shadow-xl overflow-hidden flex flex-col max-h-[90vh] border border-[#C6E870]">
+            <div className="bg-[#4A6B1A] px-6 py-4 flex justify-between items-center shrink-0">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <Users className="w-5 h-5" />
                 Manage Course Students
@@ -791,9 +766,9 @@ export default function CourseOverviewPage({
 
             <div className="flex flex-col md:flex-row h-full overflow-hidden">
               {/* Left Side: Enroll by Email */}
-              <div className="w-full md:w-1/3 p-6 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50 shrink-0">
+              <div className="w-full md:w-1/3 p-6 border-b md:border-b-0 md:border-r border-[#C6E870] bg-[#EAF9C8]/40 shrink-0">
                 <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-green-600" />
+                  <UserPlus className="w-4 h-4 text-[#4A6B1A]" />
                   Quick Enroll
                 </h3>
                 <form onSubmit={handleEnroll} className="space-y-4">
@@ -806,14 +781,14 @@ export default function CourseOverviewPage({
                       type="email"
                       value={studentEmail}
                       onChange={(e) => setStudentEmail(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition-all bg-white"
+                      className="w-full rounded-lg border border-[#C6E870] px-3 py-2 text-sm focus:ring-2 focus:ring-[#4A6B1A]/30 focus:border-[#4A6B1A] outline-none transition-all bg-white"
                       placeholder="name@example.com"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={isEnrolling}
-                    className="w-full py-2 bg-green-600 text-sm font-semibold text-white rounded-lg hover:bg-green-700 disabled:opacity-50 transition-colors shadow-sm flex justify-center items-center gap-2"
+                    className="w-full py-2 bg-[#FFC31F] text-sm font-semibold text-[#1A1A1A] rounded-lg hover:bg-[#F0B000] disabled:opacity-50 transition-colors shadow-sm flex justify-center items-center gap-2"
                   >
                     {isEnrolling ? <><Loader size="sm" /> Enrolling...</> : "Enroll via Email"}
                   </button>
@@ -823,7 +798,7 @@ export default function CourseOverviewPage({
               {/* Right Side: Student List */}
               <div className="w-full md:w-2/3 p-6 flex flex-col overflow-hidden">
                 <h3 className="font-semibold text-slate-800 mb-1">Registered Students</h3>
-                <p className="text-xs text-slate-500 mb-4">Students registered in {user?.tenantId || 'this college'}</p>
+                <p className="text-xs text-slate-600 mb-4">Students registered in {user?.tenantId || 'this college'}</p>
 
                 <div className="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
                   {isLoadingStudents ? (
@@ -831,7 +806,7 @@ export default function CourseOverviewPage({
                       <Loader size="md" text="Loading students..." />
                     </div>
                   ) : tenantStudents.length === 0 ? (
-                    <div className="text-center py-8 text-slate-500 text-sm">
+                    <div className="text-center py-8 text-slate-600 text-sm">
                       No students found in this college.
                     </div>
                   ) : (
@@ -842,16 +817,16 @@ export default function CourseOverviewPage({
                       const isToggling = togglingStudentId === student._id;
 
                       return (
-                        <div key={student._id} className={`flex items-center justify-between p-3 rounded-xl border transition-all ${isEnrolled ? 'bg-green-50/50 border-green-100' : 'bg-white border-slate-200 hover:border-slate-300'}`}>
+                        <div key={student._id} className={`flex items-center justify-between p-3 rounded-xl border transition-all ${isEnrolled ? 'bg-[#EAF9C8]/50 border-[#C6E870]' : 'bg-white border-[#C6E870] hover:border-[#4A6B1A]'}`}>
                           <div className="flex items-center gap-3 overflow-hidden">
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${isEnrolled ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-600'}`}>
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${isEnrolled ? 'bg-[#4A6B1A] text-white' : 'bg-[#EAF9C8] text-[#2F4A10]'}`}>
                               {student.name?.charAt(0) || student.email?.charAt(0)}
                             </div>
                             <div className="min-w-0">
                               <p className="font-semibold text-sm text-slate-900 truncate">
                                 {student.name || "Unnamed Student"}
                               </p>
-                              <p className="text-xs text-slate-500 truncate">
+                              <p className="text-xs text-slate-600 truncate">
                                 {student.email}
                               </p>
                             </div>
@@ -863,7 +838,7 @@ export default function CourseOverviewPage({
                             className={`ml-3 shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                               isEnrolled
                                 ? 'bg-red-100 text-red-700 hover:bg-red-200'
-                                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                                : 'bg-[#FFC31F] text-[#1A1A1A] hover:bg-[#F0B000]'
                             } disabled:opacity-50`}
                           >
                             {isToggling ? (
